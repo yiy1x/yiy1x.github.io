@@ -343,10 +343,10 @@ function entryList(entries, pageKey, showTopic = true) {
       : null;
     const resourcesHtml = entry.topic === 'papers' && entry.resources.length
       ? `<p class="paper-resources" lang="en">${entry.resources.map(resource => externalLink(resource.url, resource.label, 'resource-pill')).join('')}</p>`
-      : primaryProjectResource
-        ? `<p class="entry-resources">${externalLink(primaryProjectResource.url, locale === 'en' ? primaryProjectResource.labelEn : primaryProjectResource.label, 'resource-pill')}</p>`
+      : primaryProjectResource || projectDate
+        ? `<p class="entry-resources">${primaryProjectResource ? externalLink(primaryProjectResource.url, locale === 'en' ? primaryProjectResource.labelEn : primaryProjectResource.label, 'resource-pill') : ''}${projectDate}</p>`
         : '';
-    return `<li data-entry-key="${entryKey(entry.slug)}">${showTopic ? `<span class="entry-type">${escapeHtml(topicLabels(entry.topic, locale).name)}</span>` : ''}<span${entry.topic === 'papers' ? ' lang="en"' : ''}>${link(pageKey, entryRouteKey(entry), entryTitle(entry, locale), 'entry-title')}</span>${projectDate}${authorLine(entry)}${publicationDetails(entry)}<p class="entry-summary" lang="${summary.lang}">${escapeHtml(summary.text)}</p>${resourcesHtml}</li>`;
+    return `<li data-entry-key="${entryKey(entry.slug)}">${showTopic ? `<span class="entry-type">${escapeHtml(topicLabels(entry.topic, locale).name)}</span>` : ''}<span${entry.topic === 'papers' ? ' lang="en"' : ''}>${link(pageKey, entryRouteKey(entry), entryTitle(entry, locale), 'entry-title')}</span>${authorLine(entry)}${publicationDetails(entry)}<p class="entry-summary" lang="${summary.lang}">${escapeHtml(summary.text)}</p>${resourcesHtml}</li>`;
   }).join('')}</ul>`;
 }
 

@@ -219,7 +219,7 @@ h2 { font-size: 23px; line-height: 1.6; }
 .entry-list li { margin: 14px 0; }
 .entry-list .entry-title { text-decoration: none; }
 .entry-list .entry-title:hover { text-decoration: underline; }
-.entry-type { color: var(--muted); font: 12px/1.6 var(--interface); margin-right: 10px; }
+.entry-type { display: inline-block; padding: 1px 7px; margin-right: 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--muted); font: 12px/1.45 var(--interface); vertical-align: 1px; }
 .entry-summary { font-size: 16px; color: var(--muted); margin: 4px 0 0; line-height: 1.8; }
 .paper-authors { margin: 9px 0 16px; color: var(--muted); font: 15px/1.8 Georgia, "Times New Roman", serif; }
 .author-list { margin: 0; }
@@ -227,12 +227,12 @@ h2 { font-size: 23px; line-height: 1.6; }
 .author-name strong { color: var(--ink); font-weight: 700; }
 .author-name sup { font-size: .75em; line-height: 0; }
 .entry-list .paper-authors { margin-bottom: 6px; }
-.entry-date { display: inline-block; margin-left: 10px; color: var(--muted); font: 12.5px/1.6 var(--interface); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.entry-date { color: var(--muted); font: 12.5px/1.5 var(--interface); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .publication-status { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 8px; font: 13px/1.5 var(--interface); margin: 12px 0 20px; }
 .entry-list .publication-status { margin: 8px 0 10px; }
 .venue-pill { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; background: rgba(60, 99, 60, 0.11); border: 1px solid rgba(60, 99, 60, 0.24); color: #274827; font-weight: 500; text-decoration: none; }
 a.venue-pill:hover { background: rgba(60, 99, 60, 0.18); border-color: var(--link); color: #1d3a1d; text-decoration: none; }
-.paper-resources, .entry-resources { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 10px 0 0; font: 12.5px/1.5 var(--interface); }
+.paper-resources, .entry-resources { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 11px; margin: 10px 0 0; font: 12.5px/1.5 var(--interface); }
 .resource-pill { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); text-decoration: none; white-space: nowrap; }
 .resource-pill:hover { border-color: var(--link); color: var(--link); background: rgba(60, 99, 60, 0.08); text-decoration: none; }
 .entry-list li + li { margin-top: 27px; }
