@@ -56,7 +56,7 @@ function updateList(updates, pageKey) {
     const text = locale === 'en' ? update.textEn : update.text;
     const message = update.entrySlug ? link(pageKey, entryKey(update.entrySlug), text) : update.url ? externalLink(update.url, text) : escapeHtml(text);
     const category = update.topicId ? link(pageKey, topicKey(update.topicId), topicLabels(update.topicId, locale).name) : labels.generalUpdate;
-    return `<li data-update-key="${escapeHtml(update.id)}"><p><span class="update-topic">${category}<span aria-hidden="true"> · </span></span>${message}</p><time datetime="${escapeHtml(update.date)}">${escapeHtml(update.date.replaceAll('-', '.'))}</time></li>`;
+    return `<li data-update-key="${escapeHtml(update.id)}"><p><span class="entry-type update-topic">${category}</span>${message}</p><time datetime="${escapeHtml(update.date)}">${escapeHtml(update.date.replaceAll('-', '.'))}</time></li>`;
   }).join('')}</ul>`;
 }
 
@@ -117,7 +117,7 @@ function renderExplorerNodes(nodes, pageKey, activeFolderPath, activeNoteSlug, d
       }).join('')}</ul>`
       : '';
     const folderTargetKey = model.localize(noteFolderKey(folder.path), locale);
-    return `<li class="explorer-folder"><details${shouldOpen ? ' open' : ''}><summary>${CHEVRON_ICON}<a href="${escapeHtml(model.href(pageKey, folderTargetKey))}" data-route-key="${escapeHtml(folderTargetKey)}"${isActiveFolder ? ' aria-current="page"' : ''}>${escapeHtml(folderLabel(folder, locale))}</a><span class="folder-count">${folder.totalCount}</span></summary>${childrenHtml}${filesHtml}</details></li>`;
+    return `<li class="explorer-folder"><details${shouldOpen ? ' open' : ''}><summary>${CHEVRON_ICON}<a href="${escapeHtml(model.href(pageKey, folderTargetKey))}" data-route-key="${escapeHtml(folderTargetKey)}"${isActiveFolder ? ' aria-current="page"' : ''}>${escapeHtml(folderLabel(folder, locale))}</a></summary>${childrenHtml}${filesHtml}</details></li>`;
   }).join('')}</ul>`;
 }
 
@@ -130,7 +130,7 @@ function notesExplorer(pageKey) {
   const isRoot = route.kind === 'topic' && route.topicId === 'notes';
   return `<aside class="notes-sidebar" id="notes-sidebar" aria-labelledby="notes-explorer-heading">
     <div class="sidebar-header">
-      <h2 id="notes-explorer-heading">${labels.notesExplorer}<span class="sidebar-total">${model.notes.length}</span></h2>
+      <h2 id="notes-explorer-heading">${labels.notesExplorer}<span class="sidebar-count"> · ${model.notes.length}</span></h2>
       <button type="button" class="sidebar-collapse-btn" data-sidebar-close aria-label="${escapeHtml(labels.collapseSidebar)}" title="${escapeHtml(labels.collapseSidebar)}">${SIDEBAR_CLOSE_ICON}</button>
     </div>
     <div class="sidebar-nav-root">
@@ -186,7 +186,7 @@ function noteOutlineSidebar(pageKey, headings) {
       ${renderOutlineNodes(outlineTree)}
     </nav>
     <details class="sidebar-switch">
-      <summary>${CHEVRON_ICON}<span>${labels.switchNotes}</span><span class="sidebar-total">${model.notes.length}</span></summary>
+      <summary>${CHEVRON_ICON}<span>${labels.switchNotes}</span></summary>
       <div class="sidebar-switch-body">
         ${renderExplorerNodes(model.noteTree, pageKey, route.folderPath || '', route.noteSlug || '')}
       </div>

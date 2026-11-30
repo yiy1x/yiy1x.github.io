@@ -56,8 +56,12 @@ test('markdown parser handles headings, TOC ids, fenced code, blockquotes, lists
 test('rendered notes pages include explorer tree and Chinese-only notice on English route', async () => {
   const zhNotesHome = await readFile(resolve(root, 'site/topics/notes/index.html'), 'utf8');
   assert.ok(zhNotesHome.includes('class="notes-sidebar"'));
+  assert.ok(!zhNotesHome.includes('class="folder-count"'));
   assert.ok(zhNotesHome.includes('深度学习'));
   assert.ok(zhNotesHome.includes('git学习笔记'));
+  const zhHome = await readFile(resolve(root, 'site/index.html'), 'utf8');
+  assert.ok(zhHome.includes('class="entry-type update-topic"'));
+  assert.ok(!zhHome.includes('> · </span>'));
   const enNote = await readFile(resolve(root, 'site/en/posts/lc-437-path-sum-iii/index.html'), 'utf8');
   assert.ok(enNote.includes('This note is currently written in Chinese.'));
   assert.ok(enNote.includes('class="code-block"'));

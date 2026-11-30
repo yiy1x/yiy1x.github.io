@@ -48,7 +48,7 @@ main { grid-area: main; min-width: 0; padding: 0 8px; }
 .notes-sidebar { grid-area: explorer; min-width: 0; padding: 2px 18px 20px 0; border-right: 1px solid var(--line); font: 14px/1.55 var(--interface); position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 .sidebar-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
 .sidebar-header h2 { margin: 0; font-size: 14px; font-weight: 600; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; letter-spacing: 0.02em; }
-.sidebar-total { font-size: 11.5px; font-weight: 500; background: rgba(45, 51, 42, 0.07); color: var(--muted); border-radius: 999px; padding: 0 6px; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.sidebar-count { font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
 .sidebar-collapse-btn { appearance: none; border: 1px solid transparent; background: transparent; color: var(--muted); border-radius: 6px; width: 28px; height: 28px; padding: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
 .sidebar-collapse-btn:hover { background: rgba(60, 99, 60, 0.08); color: var(--link); border-color: var(--line); }
 .sidebar-nav-root { margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
@@ -72,7 +72,6 @@ main { grid-area: main; min-width: 0; padding: 0 8px; }
 .sidebar-switch > summary { display: flex; align-items: center; gap: 6px; list-style: none; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--muted); padding: 4px 4px; border-radius: 6px; user-select: none; }
 .sidebar-switch > summary::-webkit-details-marker { display: none; }
 .sidebar-switch > summary:hover { color: var(--ink); background: rgba(60, 99, 60, 0.06); }
-.sidebar-switch > summary .sidebar-total { margin-left: auto; }
 .sidebar-switch[open] > summary .folder-chevron { transform: rotate(90deg); color: var(--link); }
 .sidebar-switch-body { margin-top: 8px; }
 .explorer-all { display: block; font-size: 13.5px; text-decoration: none; color: var(--ink); padding: 5px 8px; border-radius: 6px; }
@@ -93,7 +92,6 @@ main { grid-area: main; min-width: 0; padding: 0 8px; }
 .explorer-folder details[open] > summary .folder-chevron { transform: rotate(90deg); color: var(--link); }
 .explorer-folder summary a { color: var(--ink); font-weight: 600; text-decoration: none; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .explorer-folder summary a[aria-current="page"] { color: var(--link); text-decoration: underline; }
-.folder-count { color: var(--muted); font-size: 11.5px; font-variant-numeric: tabular-nums; background: rgba(45, 51, 42, 0.06); border-radius: 999px; padding: 0 6px; line-height: 1.65; }
 .explorer-files { padding-left: 14px; margin: 3px 0 6px 8px; border-left: 1px solid rgba(60, 99, 60, 0.2); }
 .explorer-files li { margin: 2px 0; padding: 0; }
 .explorer-files a { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; padding: 5px 8px; border-radius: 6px; color: var(--ink); text-decoration: none; font-size: 13px; line-height: 1.48; }
@@ -192,12 +190,13 @@ main { grid-area: main; min-width: 0; padding: 0 8px; }
 .home-page .updates { padding-inline: 8px; margin-bottom: 36px; }
 .home-page .updates-heading h2 { font-size: 27px; }
 .home-page .updates li p { font-size: 18px; line-height: 1.8; }
-.home-page .updates .update-topic, .home-page .updates-more { font-size: 14px; }
+.home-page .updates-more { font-size: 14px; }
 .home-page .updates time { font-size: 13px; }
 .updates a, .update-list a { text-decoration: none; }
 .updates a:hover, .update-list a:hover { text-decoration: underline; }
-.update-topic { color: var(--muted); font: 13px/1.8 var(--interface); white-space: nowrap; }
-.update-topic a { color: inherit; }
+.update-topic { white-space: nowrap; vertical-align: 1.5px; }
+.update-topic a { color: inherit; text-decoration: none; }
+.update-topic a:hover { color: var(--link); text-decoration: none; }
 .update-list time { display: block; margin-top: 3px; text-align: right; color: var(--muted); font: 12px/1.7 var(--interface); font-variant-numeric: tabular-nums; }
 .updates-archive section + section { margin-top: 36px; }
 .updates-archive h2 { margin: 24px 0 18px; }
