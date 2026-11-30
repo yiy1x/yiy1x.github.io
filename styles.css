@@ -118,7 +118,7 @@ main { grid-area: main; min-width: 0; padding: 0 8px; }
 .subtopic-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); text-decoration: none; white-space: nowrap; }
 .subtopic-pill:hover { border-color: var(--link); color: var(--link); background: rgba(60, 99, 60, 0.08); }
 .pill-count { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-.subtopic-nested { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.subtopic-nested { color: var(--muted); font-size: 13px; }
 .subtopic-nested a { color: var(--link); text-decoration: none; }
 .subtopic-nested a:hover { text-decoration: underline; }
 .note-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
@@ -126,8 +126,8 @@ main { grid-area: main; min-width: 0; padding: 0 8px; }
 .note-row-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px; }
 .note-title { font-size: 18px; font-weight: 600; line-height: 1.5; text-decoration: none; color: var(--ink); flex: 1 1 320px; min-width: 0; overflow-wrap: anywhere; }
 .note-title:hover { color: var(--link); text-decoration: underline; }
-.note-row-meta { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
-.note-folder-chip { font: 12px/1.5 var(--interface); color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; text-decoration: none; white-space: nowrap; }
+.note-row-meta { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; max-width: 100%; }
+.note-folder-chip { font: 12px/1.5 var(--interface); color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; text-decoration: none; max-width: 100%; overflow-wrap: anywhere; }
 .note-folder-chip:hover { color: var(--link); border-color: var(--link); }
 .note-row-meta time { color: var(--muted); font: 12.5px/1.6 var(--interface); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .note-stats, .meta-stats { color: var(--muted); font: 12.5px/1.6 var(--interface); font-variant-numeric: tabular-nums; white-space: nowrap; }

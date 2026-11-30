@@ -31,6 +31,26 @@
   const narrowQuery = window.matchMedia('(max-width: 679px)');
   const storageKey = 'notesSidebarCollapsed';
 
+  function readSession(key) {
+    try {
+      return sessionStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  }
+
+  function writeSession(key, value) {
+    try {
+      sessionStorage.setItem(key, value);
+    } catch {}
+  }
+
+  function removeSession(key) {
+    try {
+      sessionStorage.removeItem(key);
+    } catch {}
+  }
+
   function syncAria() {
     const isOpen = narrowQuery.matches
       ? document.body.classList.contains('drawer-open')
@@ -45,7 +65,7 @@
   }
 
   if (sidebar) {
-    if (!narrowQuery.matches && sessionStorage.getItem(storageKey) === '1') {
+    if (!narrowQuery.matches && readSession(storageKey) === '1') {
       document.body.classList.add('sidebar-collapsed');
     }
     syncAria();
@@ -56,7 +76,7 @@
           setDrawer(true);
         } else {
           document.body.classList.remove('sidebar-collapsed');
-          sessionStorage.removeItem(storageKey);
+          removeSession(storageKey);
           syncAria();
         }
       });
@@ -68,7 +88,7 @@
           setDrawer(false);
         } else {
           document.body.classList.add('sidebar-collapsed');
-          sessionStorage.setItem(storageKey, '1');
+          writeSession(storageKey, '1');
           syncAria();
         }
       });
@@ -82,19 +102,20 @@
 
     narrowQuery.addEventListener('change', () => {
       setDrawer(false);
-      if (!narrowQuery.matches && sessionStorage.getItem(storageKey) === '1') {
+      if (!narrowQuery.matches && readSession(storageKey) === '1') {
         document.body.classList.add('sidebar-collapsed');
       }
       syncAria();
     });
 
     const branches = [...sidebar.querySelectorAll('details.explorer-branch')];
+    const topBranches = branches.filter(branch => !branch.parentElement?.closest('details.explorer-branch'));
     const treeToggle = sidebar.querySelector('[data-tree-toggle]');
     const treeStorageKey = 'notesExplorerCollapsed';
 
     function readCollapsedPaths() {
       try {
-        const saved = JSON.parse(sessionStorage.getItem(treeStorageKey) || '[]');
+        const saved = JSON.parse(readSession(treeStorageKey) || '[]');
         return new Set(Array.isArray(saved) ? saved.filter(item => typeof item === 'string') : []);
       } catch {
         return new Set();
@@ -102,19 +123,21 @@
     }
 
     function writeCollapsedPaths() {
-      try {
-        const collapsed = branches.filter(branch => !branch.open).map(branch => branch.dataset.folderPath).filter(Boolean);
-        if (collapsed.length) {
-          sessionStorage.setItem(treeStorageKey, JSON.stringify(collapsed));
-        } else {
-          sessionStorage.removeItem(treeStorageKey);
-        }
-      } catch {}
+      const collapsed = branches.filter(branch => !branch.open).map(branch => branch.dataset.folderPath).filter(Boolean);
+      if (collapsed.length) {
+        writeSession(treeStorageKey, JSON.stringify(collapsed));
+      } else {
+        removeSession(treeStorageKey);
+      }
+    }
+
+    function hasVisibleOpenBranch() {
+      return (topBranches.length ? topBranches : branches).some(branch => branch.open);
     }
 
     function syncTreeToggle() {
       if (!treeToggle || !branches.length) return;
-      const anyOpen = branches.some(branch => branch.open);
+      const anyOpen = hasVisibleOpenBranch();
       treeToggle.textContent = anyOpen ? labels.collapseAll : labels.expandAll;
       const title = anyOpen ? labels.collapseAllTitle : labels.expandAllTitle;
       treeToggle.setAttribute('aria-label', title);
@@ -138,14 +161,16 @@
       });
       syncTreeToggle();
       treeToggle?.addEventListener('click', () => {
-        const nextOpen = !branches.some(branch => branch.open);
+        const nextOpen = !hasVisibleOpenBranch();
         batchUpdating = true;
         branches.forEach(branch => {
           branch.open = nextOpen;
         });
-        batchUpdating = false;
         writeCollapsedPaths();
         syncTreeToggle();
+        setTimeout(() => {
+          batchUpdating = false;
+        }, 0);
       });
     }
   }
