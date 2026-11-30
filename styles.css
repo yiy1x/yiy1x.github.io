@@ -35,7 +35,7 @@ li { padding-left: 2px; margin: 8px 0; }
 .topic-navigation a:hover { text-decoration: underline; }
 .topic-navigation [aria-current] { color: var(--ink); font-weight: 700; text-decoration: underline; }
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) 210px; grid-template-areas: "main about"; column-gap: 54px; align-items: start; padding: 26px 0 42px; }
-.home-page .layout { grid-template-columns: minmax(0, 1fr) 300px; grid-template-areas: "updates updates" "main about"; grid-template-rows: auto 1fr; column-gap: 42px; }
+.home-page .layout { grid-template-columns: minmax(0, 1fr) 210px; grid-template-areas: "updates about" "main about"; grid-template-rows: auto 1fr; column-gap: 54px; }
 .notes-workspace .shell { width: min(1100px, calc(100% - 64px)); }
 .notes-workspace .layout { grid-template-columns: 256px minmax(0, 1fr); grid-template-areas: "explorer main"; column-gap: 44px; }
 @media (min-width: 680px) {
@@ -192,9 +192,11 @@ main { grid-area: main; min-width: 0; padding: 0 8px; }
 .update-row { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: baseline; }
 .update-body { margin: 0; min-width: 0; }
 .updates li p { font-size: 15px; line-height: 1.85; margin: 0; }
-.home-page .updates { padding-inline: 8px; margin-bottom: 36px; }
-.home-page .updates-heading h2 { font-size: 27px; }
-.home-page .updates li p { font-size: 18px; line-height: 1.8; }
+.home-page .updates { padding-inline: 8px; margin-bottom: 38px; }
+.home-page .updates-heading { margin: 0 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.home-page .updates-heading h2 { font-size: 24px; line-height: 1.5; font-weight: 700; }
+.home-page main h1 { font-size: 24px; line-height: 1.5; margin: 0 0 8px; }
+.home-page .updates li p { font-size: 16.5px; line-height: 1.8; }
 .home-page .updates-more { font-size: 14px; }
 .home-page .updates time { font-size: 13px; }
 .updates a, .update-list a { text-decoration: none; }
@@ -210,7 +212,8 @@ html[lang="en"] .update-row .update-topic { min-width: 68px; }
 .updates-archive .update-list { font-size: 17px; }
 .overview-list { list-style: none; padding: 0; margin: 0; }
 .overview-list li { padding: 0; margin: 0 0 23px; }
-.overview-list h2 { margin: 0 0 4px; font-size: 20px; line-height: 1.6; }
+.overview-list h2 { margin: 0 0 5px; font-size: 18px; line-height: 1.6; font-weight: 600; }
+.overview-list h2 .entry-venue { font-weight: 400; }
 .overview-list h2 a { text-decoration: none; }
 .overview-list h2 a:hover { text-decoration: underline; }
 .overview-list p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.8; }

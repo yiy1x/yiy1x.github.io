@@ -387,7 +387,9 @@ function overviewList(pageKey) {
   const { locale } = model.route(pageKey);
   return `<ul class="overview-list">${model.orderedEntries.map(entry => {
     const summary = entry.brief ? { text: locale === 'en' ? entry.brief.summary : entry.brief.summaryZh, lang: locale } : summaryFor(entry, locale);
-    return `<li data-entry-key="${entryKey(entry.slug)}"><h2>${link(pageKey, entryRouteKey(entry), briefTitleFor(entry, locale))}</h2><p lang="${summary.lang}">${escapeHtml(summary.text)}</p></li>`;
+    const badge = `<span class="entry-type">${escapeHtml(topicLabels(entry.topic, locale).name)}</span>`;
+    const title = `<span${entry.topic === 'papers' ? ' lang="en"' : ''}>${link(pageKey, entryRouteKey(entry), briefTitleFor(entry, locale))}</span>`;
+    return `<li data-entry-key="${entryKey(entry.slug)}"><h2>${badge}${title}${publicationInlineTag(entry)}</h2><p lang="${summary.lang}">${escapeHtml(summary.text)}</p></li>`;
   }).join('')}</ul>`;
 }
 
