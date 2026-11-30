@@ -316,6 +316,33 @@ function publicationDetails(entry) {
   return `<p class="publication-status" lang="en">${url ? externalLink(url, text, 'venue-pill') : `<span class="venue-pill">${escapeHtml(text)}</span>`}</p>`;
 }
 
+function compactVenueText(publication) {
+  const { status, venue, year } = publication;
+  if (status === 'preprint') {
+    if (!venue) return 'Preprint';
+    return venue.toLowerCase() === 'arxiv' ? 'arXiv' : venue;
+  }
+  const normalized = (venue || '')
+    .replace(/^EMNLP main conference$/i, 'EMNLP')
+    .replace(/^NeurIPS Datasets and Benchmarks Track$/i, 'NeurIPS D&B')
+    .replace(/^ACM Transactions on Knowledge Discovery from Data \(TKDD\)$/i, 'ACM TKDD');
+  return `${normalized}${year ? ` ${year}` : ''}`.trim();
+}
+
+function publicationInlineTag(entry) {
+  if (entry.topic !== 'papers' || !entry.publication) return '';
+  const text = compactVenueText(entry.publication);
+  const { url } = entry.publication;
+  return `<span class="entry-venue" lang="en"> (${url ? externalLink(url, text, 'venue-link') : escapeHtml(text)})</span>`;
+}
+
+function compactPaperResourceLabel(label) {
+  if (label === 'Paper PDF') return 'PDF';
+  if (label === 'GitHub repository') return 'GitHub';
+  if (/\bdataset$/i.test(label)) return 'Dataset';
+  return label;
+}
+
 function authorLine(entry) {
   if (entry.topic !== 'papers') return '';
   const authors = entry.authors.map(author => {
@@ -342,11 +369,11 @@ function entryList(entries, pageKey, showTopic = true) {
       ? (entry.resources.find(resource => resource.url.includes('github.com')) || entry.resources[0])
       : null;
     const resourcesHtml = entry.topic === 'papers' && entry.resources.length
-      ? `<p class="paper-resources" lang="en">${entry.resources.map(resource => externalLink(resource.url, resource.label, 'resource-pill')).join('')}</p>`
+      ? `<p class="paper-resources" lang="en">${entry.resources.map(resource => externalLink(resource.url, compactPaperResourceLabel(resource.label), 'resource-pill')).join('')}</p>`
       : primaryProjectResource || projectDate
         ? `<p class="entry-resources">${primaryProjectResource ? externalLink(primaryProjectResource.url, locale === 'en' ? primaryProjectResource.labelEn : primaryProjectResource.label, 'resource-pill') : ''}${projectDate}</p>`
         : '';
-    return `<li data-entry-key="${entryKey(entry.slug)}">${showTopic ? `<span class="entry-type">${escapeHtml(topicLabels(entry.topic, locale).name)}</span>` : ''}<span${entry.topic === 'papers' ? ' lang="en"' : ''}>${link(pageKey, entryRouteKey(entry), entryTitle(entry, locale), 'entry-title')}</span>${authorLine(entry)}${publicationDetails(entry)}<p class="entry-summary" lang="${summary.lang}">${escapeHtml(summary.text)}</p>${resourcesHtml}</li>`;
+    return `<li data-entry-key="${entryKey(entry.slug)}">${showTopic ? `<span class="entry-type">${escapeHtml(topicLabels(entry.topic, locale).name)}</span>` : ''}<span${entry.topic === 'papers' ? ' lang="en"' : ''}>${link(pageKey, entryRouteKey(entry), entryTitle(entry, locale), 'entry-title')}</span>${publicationInlineTag(entry)}${authorLine(entry)}<p class="entry-summary" lang="${summary.lang}">${escapeHtml(summary.text)}</p>${resourcesHtml}</li>`;
   }).join('')}</ul>`;
 }
 

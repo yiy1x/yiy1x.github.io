@@ -220,13 +220,16 @@ h2 { font-size: 23px; line-height: 1.6; }
 .entry-list .entry-title { text-decoration: none; }
 .entry-list .entry-title:hover { text-decoration: underline; }
 .entry-type { display: inline-block; padding: 1px 7px; margin-right: 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--muted); font: 12px/1.45 var(--interface); vertical-align: 1px; }
+.entry-venue { color: var(--muted); font: 14px/1.6 var(--interface); white-space: nowrap; }
+.venue-link { color: var(--link); text-decoration: none; }
+.venue-link:hover { text-decoration: underline; }
 .entry-summary { font-size: 16px; color: var(--muted); margin: 4px 0 0; line-height: 1.8; }
 .paper-authors { margin: 9px 0 16px; color: var(--muted); font: 15px/1.8 Georgia, "Times New Roman", serif; }
 .author-list { margin: 0; }
 .author-name { display: inline-block; max-width: 100%; }
 .author-name strong { color: var(--ink); font-weight: 700; }
 .author-name sup { font-size: .75em; line-height: 0; }
-.entry-list .paper-authors { margin-bottom: 6px; }
+.entry-list .paper-authors { margin: 6px 0 8px; }
 .entry-date { color: var(--muted); font: 12.5px/1.5 var(--interface); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .publication-status { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 8px; font: 13px/1.5 var(--interface); margin: 12px 0 20px; }
 .entry-list .publication-status { margin: 8px 0 10px; }

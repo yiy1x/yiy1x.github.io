@@ -338,3 +338,16 @@ test('v1.6 news updates the same-day record while nearby manager maintenance sta
     }
   }
 });
+test('paper lists show concise inline venues and a single bottom resource row', async () => {
+  for (const page of ['topics/papers/index.html', 'en/topics/papers/index.html', 'archive/index.html']) {
+    const html = await readFile(new URL(`site/${page}`, import.meta.url), 'utf8');
+    assert.ok(!html.includes('class="publication-status"'), `${page} should not render a middle venue pill row`);
+    assert.ok(html.includes('class="venue-link">arXiv</a>'), page);
+    assert.ok(html.includes('class="venue-link">EMNLP 2026</a>'), page);
+    assert.ok(html.includes('class="venue-link">Findings of EMNLP 2026</a>'), page);
+    assert.ok(html.includes('class="venue-link">NeurIPS D&amp;B 2025</a>'), page);
+    assert.ok(html.includes('class="venue-link">ACM TKDD 2026</a>'), page);
+    assert.ok(html.includes('class="resource-pill">PDF</a>'), page);
+    assert.ok(html.includes('class="resource-pill">GitHub</a>'), page);
+  }
+});
