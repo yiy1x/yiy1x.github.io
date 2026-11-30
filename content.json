@@ -63,11 +63,11 @@
     {
       "id": "papers",
       "name": "论文",
-      "description": "AI Agent 与法律人工智能方向的论文，附全文、代码与数据入口。",
+      "description": "AI Agent 方向论文。",
       "empty": "暂无论文条目。",
       "en": {
         "name": "Papers",
-        "description": "Research on AI agents and AI for law, with links to papers, code, and datasets.",
+        "description": "Papers on AI agents.",
         "empty": "No paper entries yet."
       }
     },
