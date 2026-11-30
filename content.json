@@ -109,8 +109,8 @@
       "originalTitle": "Health Journal",
       "relation": "个人项目",
       "publishedAt": "2026-11-22",
-      "updatedAt": "2026-11-25",
-      "sourceCheckedAt": "2026-11-25",
+      "updatedAt": "2026-11-30",
+      "sourceCheckedAt": "2026-11-30",
       "summary": "A Chinese-first, local personal health record tool. Version 1.6 places Apple Health ZIP/XML exports alongside daily meals by date, consolidates 12 sidebar links into Daily Log and Medical Records, adds native DeepSeek API support, and hardens concurrency and UI copy. Data stays local, AI calls require confirmation each time, and the tool does not diagnose or prescribe.",
       "summaryZh": "本地运行、中文界面的个人健康记录工具。v1.6 支持按天对照 Apple 健康导出的步数、睡眠与实际饮食，将原先 12 个平铺入口精简为「日常记录」和「医疗档案」两大板块，补齐 DeepSeek 官方 API 适配，并对前后端并发状态与界面文案做了整理。数据保存在本地，AI 分析需逐次确认，不用于诊断或开药。",
       "sections": [
@@ -137,7 +137,8 @@
             "信息架构精简：根据试用反馈，将 12 个侧边栏入口整合为「日常记录」和「医疗档案」，页内通过子标签切换；模型配置移至底部，默认展示常用 API Key 表单，本地 Codex 按需展开。",
             "日常手记与 Apple 健康导入：整合了同日合并的 Apple 健康 ZIP/XML 导入与独立记餐功能，支持照片关联与按日回顾（不涉及 Apple ID 或 iCloud，也不是实时 HealthKit 同步）。",
             "DeepSeek 官方 API 适配：新增官方预设，规范化纯文字消息格式，关闭默认思考模式并启用 JSON 输出与 120 秒超时，同时细化了 402 余额不足、404 模型名错误与空响应提示。",
-            "稳定性与界面打磨：排查了前后端并发锁、嵌套数据库连接、删除记录后的越界与空值状态，以及数据来源失效时的自动重置；全站统一为松绿/灰白配色，精简了界面文案并修正手机窄屏排版。"
+            "稳定性与界面打磨：排查了前后端并发锁、嵌套数据库连接、删除记录后的越界与空值状态，以及数据来源失效时的自动重置；全站统一为松绿/灰白配色，精简了界面文案并修正手机窄屏排版。",
+            "11 月 30 日边界修复（24ddd76）：消除原件合并时的嵌套数据库连接，把 AI 草稿纳入原件引用计数，并为 ZIP 备份恢复增加流式解压字节上限；支持连续导入 Apple 健康数据、趋势筛选失败时保留用户输入；切换模型服务商自动重置旧模型与图片能力勾选项并放宽 JSON 输出容错；补全手机窄屏对「档案总览」与「就医摘要」的直达入口，并修正手机随记长标题截断 emoji 导致的报错。"
           ]
         },
         {
@@ -152,7 +153,7 @@
         {
           "title": "当前阶段与限制",
           "items": [
-            "当前状态：公开仓库最新提交为 9d2b203（源码包版本号仍标为 1.5.0，包含本次 v1.6 全部改动）。跨平台 GitHub Actions 6/6 通过，更新日志记录 350 项自动化回归通过（博客维护中未重跑项目测试）。",
+            "当前状态：公开仓库最新提交为 24ddd76（源码包版本号仍标为 1.5.0，包含 v1.6 与 11 月 30 日稳定性修复）。跨平台 GitHub Actions 6/6 通过，更新日志记录 367 项自动化回归通过（博客维护中未重跑项目测试）。",
             "待持续验证：不同真机导出的 Apple 健康数据差异以及真实模型的整理质量，仍需在更多实际场景下检验；将活动与饮食同日呈现仅用于回顾，不构成因果分析或健康评分。",
             "医疗边界：不用于确诊、预测患病概率、开具处方、调整用药剂量或排除急症，不替代专业医生判断。",
             "使用建议：AI 摘录与草稿应结合原始报告核对，重要医疗资料建议另存独立备份。"
@@ -183,7 +184,8 @@
             "Navigation consolidation: informed by early user feedback, grouped 12 sidebar links into Daily Log and Medical Records with in-page sub-tabs, and moved model settings to the bottom with API key fields visible by default and local Codex collapsible.",
             "Daily journal and Apple Health import: integrates the same-day Apple Health ZIP/XML import and standalone meal logging with photo references (no Apple ID, iCloud access, or live HealthKit sync).",
             "Official DeepSeek API support: added the DeepSeek preset, normalized plain-text message content, disabled default thinking mode with json_object output and a 120-second timeout, and added specific error guidance for HTTP 402, 404, 422, and empty responses.",
-            "Reliability and UI polish: tightened backend concurrency locks, removed nested database connections in FoodJournal.save, added missing-item and stale-source recovery in the frontend, unified the pine-green palette, refined UI copy, and fixed narrow-screen layouts."
+            "Reliability and UI polish: tightened backend concurrency locks, removed nested database connections in FoodJournal.save, added missing-item and stale-source recovery in the frontend, unified the pine-green palette, refined UI copy, and fixed narrow-screen layouts.",
+            "November 30 maintenance fixes (24ddd76): removed nested SQLite connections during attachment merging, included AI drafts in attachment reference counts, and added streaming byte limits on ZIP backup restore; enabled consecutive Apple Health imports without false 409 conflicts and preserved trend filters on error; cleared stale model settings on provider switch and broadened JSON response parsing; added mobile sub-tab access to Overview and Visit Summary, and switched mobile note title truncation to Unicode code points for emoji safety."
           ]
         },
         {
@@ -198,7 +200,7 @@
         {
           "title": "Current scope and limitations",
           "items": [
-            "Status: verified commit 9d2b203 (the repository package metadata still reads 1.5.0 while carrying these v1.6 changes). Cross-platform GitHub Actions passed 6/6, and the release notes report 350 passing automated tests (not rerun during this blog update).",
+            "Status: verified commit 24ddd76 (the repository package metadata still reads 1.5.0 while carrying v1.6 and the November 30 stability fixes). Cross-platform GitHub Actions passed 6/6, and the release notes report 367 passing automated tests (not rerun during this blog update).",
             "Ongoing verification: export variations across real devices and real-model output quality require continued testing. Viewing activity and meals on the same day supports personal review, not causal inference or health scoring.",
             "Medical boundary: not intended for diagnosis, disease risk prediction, prescribing, dose adjustment, or emergency exclusion, and does not replace professional medical judgment.",
             "Recommendation: verify AI extracts and drafts against original reports and keep independent backups of important medical records."
@@ -227,7 +229,7 @@
           "urlKey": "health-journal-changelog"
         }
       ],
-      "sourceNote": "2026-11-25 核对最新提交 9d2b203b874ff8763daa0450d24b5ed352d1e661、README、CHANGELOG 及 API 说明（源码包版本号仍标为 1.5.0，含本次 v1.6 全部改动）；350 项测试与 GitHub Actions 45620444423 6/6 通过由开发者更新日志提供，博客任务未重跑项目测试，也未读取私人档案。 / Verified commit 9d2b203b874ff8763daa0450d24b5ed352d1e661, README, CHANGELOG, and API notes on 2026-11-25 (package metadata still reads 1.5.0 while carrying these v1.6 changes); the 350 passing tests and CI run 45620444423 are reported in the release notes and were not rerun here."
+      "sourceNote": "2026-11-30 核对公开提交 24ddd76d27301143fd6d119d76a2f1d92397ebca 与成功 CI 46382095332（源码包版本号仍标为 1.5.0，含 v1.6 与 11 月 30 日稳定性修复）；367 项自动化回归由开发者更新日志提供，博客任务未重跑项目测试，也未读取私人档案。 / Verified public commit 24ddd76d27301143fd6d119d76a2f1d92397ebca and passing CI run 46382095332 on 2026-11-30 (package metadata still reads 1.5.0 while carrying v1.6 and these stability fixes); the 367 passing tests are reported in the release notes and were not rerun here."
     },
     {
       "slug": "project-manager",
@@ -1134,8 +1136,8 @@
     {
       "id": "health-journal-v150",
       "date": "2026-11-25",
-      "text": "知己 · 健康手记更新至 v1.6：支持导入 Apple 健康官方 ZIP/XML 并按天对照活动、睡眠与实际饮食（记餐可直接关联照片）；结合试用反馈，将 12 个侧边栏入口收拢为「日常记录」和「医疗档案」两大板块，完整适配 DeepSeek 官方 API，并集中修复了前后端并发状态与界面细节。仍为本地记录与就医准备工具，不用于诊断或开药。",
-      "textEn": "Health Journal updated to v1.6: imports official Apple Health ZIP/XML exports alongside daily meals and meal photos, consolidates 12 sidebar entries into Daily Log and Medical Records, adds full DeepSeek official API support, and hardens concurrency handling and UI details. It remains a local record and visit-preparation tool, not for diagnosis or prescriptions.",
+      "text": "知己 · 健康手记更新至 v1.6：支持导入 Apple 健康官方 ZIP/XML 并按天对照活动、睡眠与实际饮食（记餐可直接关联照片）；结合试用反馈，将 12 个侧边栏入口收拢为「日常记录」和「医疗档案」两大板块，完整适配 DeepSeek 官方 API，并集中修复了前后端并发状态与界面细节。11 月 30 日维护补充：继续加固 SQLite 原件合并与 ZIP 流式恢复上限，补齐 AI 草稿引用计数、连续健康导入、服务商切换重置与手机窄屏全入口导航（367 项回归通过）。仍为本地记录与就医准备工具，不用于诊断或开药。",
+      "textEn": "Health Journal updated to v1.6: imports official Apple Health ZIP/XML exports alongside daily meals and meal photos, consolidates 12 sidebar entries into Daily Log and Medical Records, adds full DeepSeek official API support, and hardens concurrency handling and UI details. Maintenance note, November 30: hardened SQLite attachment merging and streaming ZIP restore limits, included AI drafts in reference counts, enabled consecutive Apple Health imports, reset model fields on provider switch, and completed narrow-screen navigation (367 tests passing). It remains a local record and visit-preparation tool, not for diagnosis or prescriptions.",
       "entrySlug": "health-journal"
     },
     {

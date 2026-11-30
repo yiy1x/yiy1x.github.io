@@ -98,7 +98,10 @@ test('project manager uses separate translations and leads same-day homepage add
   const update = model.orderedUpdates.find(update => update.entrySlug === project.slug);
   assert.equal(update.topicId, 'projects');
   assert.ok(update.text && update.textEn);
-  assert.ok(model.orderedEntries.indexOf(project) < model.orderedEntries.indexOf(model.entry('health-journal')));
+  const sameDay = structuredClone(content);
+  sameDay.entries.find(entry => entry.slug === 'health-journal').updatedAt = project.updatedAt;
+  const sameDayModel = createSiteModel(sameDay);
+  assert.ok(sameDayModel.orderedEntries.indexOf(sameDayModel.entry('project-manager')) < sameDayModel.orderedEntries.indexOf(sameDayModel.entry('health-journal')));
   const next = structuredClone(content);
   const newest = next.entries.find(entry => entry.slug === model.orderedEntries[0].slug);
   next.entries.push({ ...structuredClone(newest), slug: 'next-same-day-project' });
@@ -308,22 +311,25 @@ test('project update dates are validated without changing original publication d
   assert.throws(() => createSiteModel(paperInput));
 });
 
-test('v1.6 news updates the same-day record while nearby manager maintenance stays folded', async () => {
+test('v1.6 news folds nearby maintenance while preserving original dates and manager notes', async () => {
   const model = createSiteModel(content);
   const health = model.entry('health-journal');
   const manager = model.entry('project-manager');
   assert.equal(health.publishedAt, '2026-11-22');
   assert.equal(manager.publishedAt, '2026-11-22');
-  assert.equal(health.updatedAt, '2026-11-25');
+  assert.equal(health.updatedAt, '2026-11-30');
   assert.equal(manager.updatedAt, '2026-11-25');
+  assert.equal(model.orderedEntries[0].slug, health.slug);
   const recent = model.orderedUpdates.find(update => update.id === 'health-journal-v150');
   assert.equal(recent.entrySlug, health.slug);
   assert.equal(recent.date, '2026-11-25');
   assert.equal(recent.topicId, 'projects');
   assert.match(recent.text, /v1\.6/);
   assert.match(recent.text, /DeepSeek/);
+  assert.match(recent.text, /11 月 30 日/);
   assert.match(recent.textEn, /v1\.6/);
   assert.match(recent.textEn, /DeepSeek/);
+  assert.match(recent.textEn, /November 30/);
   assert.equal(model.orderedUpdates.filter(update => update.entrySlug === health.slug).length, 2);
   assert.equal(model.orderedUpdates.filter(update => update.entrySlug === manager.slug).length, 1);
   const maintenance = model.orderedUpdates.find(update => update.entrySlug === manager.slug);
@@ -331,10 +337,10 @@ test('v1.6 news updates the same-day record while nearby manager maintenance sta
   assert.equal(maintenance.date, '2026-11-22');
   assert.match(maintenance.text, /11 月 25 日/);
   for (const [prefix, label] of [['', '更新于'], ['en/', 'Updated']]) {
-    for (const slug of [health.slug, manager.slug]) {
+    for (const [slug, updated] of [[health.slug, '2026-11-30'], [manager.slug, '2026-11-25']]) {
       const html = await readFile(new URL(`site/${prefix}posts/${slug}/index.html`, import.meta.url), 'utf8');
       assert.ok(html.includes('<time datetime="2026-11-22">2026-11-22</time>'));
-      assert.ok(html.includes(`${label} <time datetime="2026-11-25">2026-11-25</time>`));
+      assert.ok(html.includes(`${label} <time datetime="${updated}">${updated}</time>`));
     }
   }
 });
@@ -345,7 +351,8 @@ test('paper lists show concise inline venues and a single bottom resource row', 
     assert.ok(html.includes('class="venue-link">arXiv</a>'), page);
     assert.ok(html.includes('class="venue-link">EMNLP 2026</a>'), page);
     assert.ok(html.includes('class="venue-link">Findings of EMNLP 2026</a>'), page);
-    assert.ok(html.includes('class="venue-link">NeurIPS D&amp;B 2025</a>'), page);
+    assert.ok(html.includes('class="venue-link">NeurIPS 2025</a>'), page);
+    assert.ok(!html.includes('NeurIPS D&amp;B'), page);
     assert.ok(html.includes('class="venue-link">ACM TKDD 2026</a>'), page);
     assert.ok(html.includes('class="resource-pill">PDF</a>'), page);
     assert.ok(html.includes('class="resource-pill">GitHub</a>'), page);

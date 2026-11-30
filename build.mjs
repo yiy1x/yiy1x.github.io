@@ -324,7 +324,7 @@ function compactVenueText(publication) {
   }
   const normalized = (venue || '')
     .replace(/^EMNLP main conference$/i, 'EMNLP')
-    .replace(/^NeurIPS Datasets and Benchmarks Track$/i, 'NeurIPS D&B')
+    .replace(/^NeurIPS Datasets and Benchmarks Track$/i, 'NeurIPS')
     .replace(/^ACM Transactions on Knowledge Discovery from Data \(TKDD\)$/i, 'ACM TKDD');
   return `${normalized}${year ? ` ${year}` : ''}`.trim();
 }
