@@ -331,6 +331,9 @@ test('v1.6 news folds nearby maintenance while preserving original dates and man
   assert.match(recent.textEn, /DeepSeek/);
   assert.match(recent.textEn, /November 30/);
   assert.equal(model.orderedUpdates.filter(update => update.entrySlug === health.slug).length, 2);
+  assert.equal(model.homeUpdates.filter(update => update.entrySlug === health.slug).length, 1);
+  assert.equal(model.homeUpdates[0].id, 'health-journal-v150');
+  assert.ok(!model.homeUpdates.some(update => update.id === 'health-journal-introduction'));
   assert.equal(model.orderedUpdates.filter(update => update.entrySlug === manager.slug).length, 1);
   const maintenance = model.orderedUpdates.find(update => update.entrySlug === manager.slug);
   assert.equal(maintenance.id, 'project-manager-introduction');

@@ -1136,8 +1136,8 @@
     {
       "id": "health-journal-v150",
       "date": "2026-11-25",
-      "text": "知己 · 健康手记更新至 v1.6：支持导入 Apple 健康官方 ZIP/XML 并按天对照活动、睡眠与实际饮食（记餐可直接关联照片）；结合试用反馈，将 12 个侧边栏入口收拢为「日常记录」和「医疗档案」两大板块，完整适配 DeepSeek 官方 API，并集中修复了前后端并发状态与界面细节。11 月 30 日维护补充：继续加固 SQLite 原件合并与 ZIP 流式恢复上限，补齐 AI 草稿引用计数、连续健康导入、服务商切换重置与手机窄屏全入口导航（367 项回归通过）。仍为本地记录与就医准备工具，不用于诊断或开药。",
-      "textEn": "Health Journal updated to v1.6: imports official Apple Health ZIP/XML exports alongside daily meals and meal photos, consolidates 12 sidebar entries into Daily Log and Medical Records, adds full DeepSeek official API support, and hardens concurrency handling and UI details. Maintenance note, November 30: hardened SQLite attachment merging and streaming ZIP restore limits, included AI drafts in reference counts, enabled consecutive Apple Health imports, reset model fields on provider switch, and completed narrow-screen navigation (367 tests passing). It remains a local record and visit-preparation tool, not for diagnosis or prescriptions.",
+      "text": "知己 · 健康手记更新至 v1.6：支持导入 Apple 健康数据并与日常饮食按天对照，将导航精简为「日常记录」和「医疗档案」两大板块，并完整适配 DeepSeek 官方 API。11 月 30 日补充了存储备份、连续导入与手机端导航的稳定性修复。",
+      "textEn": "Health Journal updated to v1.6: imports Apple Health exports alongside daily meals, streamlines navigation into Daily Log and Medical Records, and adds official DeepSeek API support. Maintenance on November 30 further hardened storage, backup restore, consecutive imports, and mobile navigation.",
       "entrySlug": "health-journal"
     },
     {

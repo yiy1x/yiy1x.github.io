@@ -307,7 +307,15 @@ export function createSiteModel(input, notesLibrary = { notes: [], folders: new 
     if (update.url !== undefined && update.entrySlug !== undefined) throw new Error('An update must not have both an entry and an external URL');
   }
   const orderedUpdates = [...content.updates].reverse().sort((first, second) => second.date.localeCompare(first.date));
-  const homeUpdates = orderedUpdates.filter(update => update.showOnHome !== false).slice(0, 5);
+  const seenHomeEntries = new Set();
+  const homeUpdates = orderedUpdates.filter(update => {
+    if (update.showOnHome === false) return false;
+    if (update.entrySlug) {
+      if (seenHomeEntries.has(update.entrySlug)) return false;
+      seenHomeEntries.add(update.entrySlug);
+    }
+    return true;
+  }).slice(0, 5);
 
   function route(key) {
     const result = routes.get(key);
