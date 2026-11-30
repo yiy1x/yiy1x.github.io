@@ -247,8 +247,8 @@
       "publishedAt": "2026-11-22",
       "updatedAt": "2026-11-30",
       "sourceCheckedAt": "2026-11-30",
-      "summary": "A local dashboard for Codex and Claude Code with a default-expanded overview, active-first ordering, shared live request status, milestone timelines, and structured next actions. Supports read-only decompression of Codex .jsonl.zst archives; optional auto-review stays off by default, and completion always remains a user decision.",
-      "summaryZh": "面向 Codex 与 Claude Code 的本地项目看板，采用默认全展开布局、进行中优先排序、实时请求状态、阶段时间线和结构化行动卡，帮助多线推进时快速切回上下文。支持只读兼容 Codex .jsonl.zst 压缩归档；可选自动回读默认关闭，项目是否结项始终由用户决定。",
+      "summary": "A local-first dashboard for Codex and Claude Code featuring default-expanded overview panels, active-first priority sorting, shared live request status, milestone timelines, and read-only support for compressed Codex .jsonl.zst rollouts. Optional Codex reviews remain opt-in, and project completion is always a user decision.",
+      "summaryZh": "面向 Codex 与 Claude Code 的本地项目看板，采用默认全展开布局、进行中优先排序、共享实时请求状态、阶段时间线和结构化行动卡，支持只读兼容 Codex .jsonl.zst 压缩归档。可选自动回读默认关闭，项目是否结项始终由用户决定。",
       "sections": [
         {
           "title": "解决什么问题",
@@ -259,7 +259,7 @@
         {
           "title": "核心功能",
           "items": [
-            "白名单集中跟进与优先队列：只纳入明确加入白名单的项目与聊天，按跟进中、已完成、暂不跟进分类，左侧自动隐藏当前筛选下的零值项目。项目导航、任务列表与 Claude 分组统一按「进行中优先、其余最近结束在前」排序，不把心跳或接口响应当作项目完成，系统永不自动结项。",
+            "白名单集中跟进与优先队列：只管理明确加入白名单的项目与聊天，按跟进中、已完成、暂不跟进分类，左侧自动隐藏当前筛选下的零值项目。项目导航、任务列表与 Claude 分组统一按「进行中优先、其余最近结束在前」排序，不把心跳或接口响应当作项目完成，系统永不自动结项。",
             "默认全展开的全局视图：默认展开当前任务的进展、下一步、待确认条件、提醒、完整分析与全部阶段历史，任务列表和详情在宽屏与窄屏下保持同时可见；暂停和已完成列表每行可直接点击恢复跟进。右上角保留可选的「精简显示」切换，且记住用户主动收起的面板状态。",
             "共享实时请求状态：Codex 与 Claude 共用猫老大只读 trace 增量订阅，经由 SSE 推送到前端，不靠重新调用模型来探测运行状态；断线或快照过期时会及时清除进行中标记，不显示虚假活跃状态。",
             "阶段时间线与结构化行动卡：以比 Git 提交更粗的颗粒度记录想法、调研、决策、实现、验证与阻塞，先呈现加粗短结论与分项短句，完整原文折叠保留；同时支持按项目、标题与正文检索本机 Claude 记录。",
@@ -269,10 +269,10 @@
         {
           "title": "近期更新（2026-11-30）",
           "items": [
-            "交互回归全局可见：将看板默认视图调整为全部展开并保留列表与详情同屏展示，同时支持在暂停和已完成列表行内直接恢复跟进，兼顾信息完整与切换效率。",
-            "支持压缩聊天归档：新增只读 .jsonl.zst 解压模块，保留逻辑路径与原始指纹，压缩前后状态衔接一致；当来源缺失或解压异常时改为提示待核验，不再沿用陈旧的失败提示。",
-            "全面审计与健壮性加固：细化日志与片段中的凭据脱敏规则，隔离本地通知与网关快照时效，补齐恢复跟进后的自动回读重入和调用前白名单复核，并增强前端对异常接口及 SSE 载荷的容错处理。",
-            "延续统一源码维护边界：源码开发与发布统一在 GitHub 关联工作区完成，私人运行数据通过 --data-dir 原地挂载，配合提交前 Git 索引检查降低误提交敏感文件的风险。"
+            "交互回归全局可见：看板默认采用全部展开布局并保持列表与详情同屏可见，暂停和已完成列表行内直接提供恢复跟进入口，兼顾信息完整与切换效率。",
+            "兼容压缩聊天归档：新增只读 .jsonl.zst 解压读取模块，保留逻辑路径与原始指纹；来源缺失或解压失败时改为提示状态待核验，不再保留陈旧的失败状态。",
+            "两轮全量审计与健壮性加固：细化凭据脱敏规则，限制跨 rollout 文件的偏移查找范围，加固自动回读工具审计、Claude 来源跳过与中途暂停状态机，实现单条异常记录隔离与单次事务读取，消除 SSE 重连滞后与停服阻塞，并修复前端未知状态徽章、空时间戳、视图切换防抖与折叠偏好边界问题。",
+            "统一源码维护边界：源码开发与发布统一在关联 GitHub 的工作区完成，私人运行数据继续通过 --data-dir 原地挂载，配合提交前 Git 索引检查降低误提交敏感文件的风险。"
           ]
         },
         {
@@ -287,7 +287,7 @@
         {
           "title": "验证情况与已知限制",
           "items": [
-            "已验证范围：2026-11-30 的最新提交（283bfd0）已在 GitHub Actions 双环境（Ubuntu 22.04 + Python 3.9、Ubuntu Latest + Python 3.13、Node.js 22）全部通过，更新素材记录包含 139 项 Python 测试、75 项 Node 测试（合计 214 项合成/隔离回归测试）以及 43 个仓库索引文件的源码边界检查（博客维护中未重跑项目测试）。",
+            "已验证范围：2026-11-30 最新提交（06bb176）已在 GitHub Actions 双环境（Ubuntu 22.04 + Python 3.9、Ubuntu Latest + Python 3.13、Node.js 22）全部通过，更新素材记录包含 150 项 Python 测试与 78 项 Node 测试（合计 228 项合成/隔离回归测试），以及 43 个索引文件的源码边界检查（博客维护中未重跑项目测试）。",
             "未验证边界：上述测试均基于虚构与隔离数据，验证回归行为与边界约束，不代表零缺陷，也不构成独立第三方安全或脱敏审计。",
             "环境与兼容限制：请求结束、对话整轮结束与用户验收结项是三个独立状态。Codex 适配器依赖本机 SQLite 与 rollout 格式（筛选 catboss 接入的会话），Claude 适配器读取本机 JSONL，上游格式变化时可能需要跟进适配；读取 .jsonl.zst 压缩归档要求本机 PATH 中存在 zstd 命令（普通 .jsonl 与演示模式不依赖它）。",
             "仓库与许可说明：仓库仅包含源码、测试、猫老大接口适配说明与虚构演示截图，不包含猫老大网关服务、路由账号、密钥或私人聊天。仓库目前尚未附加开源许可证，公开可读不代表通用的复制、修改或再分发授权。"
@@ -316,7 +316,7 @@
           "items": [
             "Expanded default workflow: switched the dashboard to a default-expanded layout with simultaneous list and detail visibility, plus inline resume buttons on paused and completed rows.",
             "Compressed rollout compatibility: added read-only in-memory .jsonl.zst decompression with size and timeout bounds, keeping logical offsets intact and replacing stale turn-error banners with clear verification notices when archives are unreadable.",
-            "Audit and hardening pass: strengthened credential redaction before truncation, separated local stream notifications from gateway snapshot freshness, added re-entry and allowlist re-checks when resuming paused items, and hardened frontend handling of malformed API and SSE payloads.",
+            "Two full audit and hardening passes: strengthened credential redaction before truncation, scoped rollout-offset lookups to the active archive, hardened auto-review tool auditing, non-Codex source skipping, and mid-run pause states, isolated malformed records and consolidated state reads into one SQLite transaction, eliminated SSE reconnect lag and shutdown blocking, and fixed unknown badge ordering, invalid dates, view-switch debouncing, and disclosure state guards.",
             "Unified source boundary: continues developing from a single GitHub-linked checkout while mounting private runtime data in place via --data-dir and pre-commit Git-index checks."
           ]
         },
@@ -332,7 +332,7 @@
         {
           "title": "Verification and known limitations",
           "items": [
-            "Verified scope: commit 283bfd0 passed GitHub Actions across Ubuntu 22.04 (Python 3.9), Ubuntu Latest (Python 3.13), and Node.js 22; release notes report 139 Python tests and 75 Node tests (214 isolated regression tests total) plus source-tree boundary checks across 43 tracked files (not rerun inside this blog task).",
+            "Verified scope: commit 06bb176 passed GitHub Actions across Ubuntu 22.04 (Python 3.9), Ubuntu Latest (Python 3.13), and Node.js 22; release notes report 150 Python tests and 78 Node tests (228 isolated regression tests total) plus source-tree boundary checks across 43 tracked files (not rerun inside this blog task).",
             "Unverified boundaries: automated suites run on fictional and isolated data and do not guarantee zero defects or substitute for an independent security audit.",
             "Environment and format compatibility: request completion, turn completion, and user acceptance remain distinct states. Adapters rely on local Codex SQLite/rollout and Claude JSONL formats that may require updates after upstream changes; reading .jsonl.zst archives requires zstd on PATH (plain .jsonl and demo mode do not).",
             "Repository and licensing: the public repository includes code, tests, CatBoss adapter docs, and a fictional demo screenshot—never gateway services, keys, or private chats. No open-source license is attached yet; public readability is not a general grant to copy, modify, or redistribute."
@@ -351,7 +351,7 @@
           "urlKey": "project-manager-maintenance"
         }
       ],
-      "sourceNote": "2026-11-30 核对公开提交 283bfd0af576da71a4dea58bc09b62d85d8d3051、README 及成功 CI 46384593385；214 项测试与源码边界检查结果由开发者更新素材提供，博客任务未重跑项目测试，未读取私人聊天、数据库或凭证。 / Verified public commit 283bfd0af576da71a4dea58bc09b62d85d8d3051, README, and passing CI run 46384593385 on 2026-11-30; the 214 test count and source-tree check figures are attributed to the release notes and were not rerun here."
+      "sourceNote": "2026-11-30 核对公开提交 06bb176090611aeb04aa9bb5a3e11c6d2278c594（含 283bfd0af576da71a4dea58bc09b62d85d8d3051）及成功 CI 46400256144；228 项测试与源码边界检查结果由开发者更新素材提供，博客任务未重跑项目测试，未读取私人聊天、数据库或凭证。 / Verified public commit 06bb176090611aeb04aa9bb5a3e11c6d2278c594 (following 283bfd0af576da71a4dea58bc09b62d85d8d3051) and passing CI run 46400256144 on 2026-11-30; the 228 test count and source-tree check figures are attributed to the release notes and were not rerun here."
     },
     {
       "slug": "ocsd",
@@ -1153,8 +1153,8 @@
     {
       "id": "project-manager-2026-11-30",
       "date": "2026-11-30",
-      "text": "项目总管更新：看板默认全展开并按「进行中优先」排序，支持暂停与已完成行内一键恢复跟进；新增只读兼容 Codex .jsonl.zst 压缩归档，并补强凭据脱敏与边界稳定性（214 项测试通过）。",
-      "textEn": "Project Manager updated: defaults to an expanded overview with active-first ordering and one-click resume from paused or completed lists; adds read-only support for compressed Codex .jsonl.zst archives and hardens credential redaction and edge-case stability (214 tests passing).",
+      "text": "项目总管更新：看板默认全展开并按「进行中优先」排序，支持暂停与已完成行内一键恢复跟进；新增只读兼容 Codex .jsonl.zst 压缩归档，并完成两轮全量审计与边界加固（228 项测试通过）。",
+      "textEn": "Project Manager updated: defaults to an expanded overview with active-first ordering and one-click resume from paused or completed lists; adds read-only support for compressed Codex .jsonl.zst archives and completes two rounds of audit and boundary hardening (228 tests passing).",
       "entrySlug": "project-manager"
     }
   ]

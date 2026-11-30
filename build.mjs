@@ -104,8 +104,6 @@ function renderExplorerNodes(nodes, pageKey, activeFolderPath, activeNoteSlug, d
   const labels = copyFor(locale);
   return `<ul class="explorer-tree">${nodes.map(folder => {
     const isActiveFolder = activeFolderPath === folder.path && !activeNoteSlug;
-    const isAncestor = Boolean(activeFolderPath && (activeFolderPath === folder.path || activeFolderPath.startsWith(`${folder.path}/`)));
-    const shouldOpen = isAncestor || (!activeFolderPath && folder.children.length > 0);
     const childrenHtml = folder.children.length ? renderExplorerNodes(folder.children, pageKey, activeFolderPath, activeNoteSlug, depth + 1) : '';
     const filesHtml = folder.notes.length
       ? `<ul class="explorer-files">${folder.notes.map(note => {
@@ -116,8 +114,7 @@ function renderExplorerNodes(nodes, pageKey, activeFolderPath, activeNoteSlug, d
         return `<li class="${isCurrent ? 'is-active' : ''}"><a href="${escapeHtml(model.href(pageKey, targetKey))}" data-route-key="${escapeHtml(targetKey)}" title="${escapeHtml(title)}"${isCurrent ? ' aria-current="page"' : ''}><span class="explorer-file-label">${escapeHtml(title)}</span>${badge}</a></li>`;
       }).join('')}</ul>`
       : '';
-    const folderTargetKey = model.localize(noteFolderKey(folder.path), locale);
-    return `<li class="explorer-folder"><details${shouldOpen ? ' open' : ''}><summary>${CHEVRON_ICON}<a href="${escapeHtml(model.href(pageKey, folderTargetKey))}" data-route-key="${escapeHtml(folderTargetKey)}"${isActiveFolder ? ' aria-current="page"' : ''}>${escapeHtml(folderLabel(folder, locale))}</a></summary>${childrenHtml}${filesHtml}</details></li>`;
+    return `<li class="explorer-folder"><details class="explorer-branch" data-folder-path="${escapeHtml(folder.path)}" open><summary${isActiveFolder ? ' class="is-current-folder"' : ''}>${CHEVRON_ICON}<span class="explorer-folder-label">${escapeHtml(folderLabel(folder, locale))}</span></summary>${childrenHtml}${filesHtml}</details></li>`;
   }).join('')}</ul>`;
 }
 
@@ -131,7 +128,10 @@ function notesExplorer(pageKey) {
   return `<aside class="notes-sidebar" id="notes-sidebar" aria-labelledby="notes-explorer-heading">
     <div class="sidebar-header">
       <h2 id="notes-explorer-heading">${labels.notesExplorer}<span class="sidebar-count"> · ${model.notes.length}</span></h2>
-      <button type="button" class="sidebar-collapse-btn" data-sidebar-close aria-label="${escapeHtml(labels.collapseSidebar)}" title="${escapeHtml(labels.collapseSidebar)}">${SIDEBAR_CLOSE_ICON}</button>
+      <div class="sidebar-actions">
+        <button type="button" class="sidebar-tree-toggle" data-tree-toggle aria-label="${escapeHtml(labels.collapseAllFoldersTitle)}" title="${escapeHtml(labels.collapseAllFoldersTitle)}">${escapeHtml(labels.collapseAllFolders)}</button>
+        <button type="button" class="sidebar-collapse-btn" data-sidebar-close aria-label="${escapeHtml(labels.collapseSidebar)}" title="${escapeHtml(labels.collapseSidebar)}">${SIDEBAR_CLOSE_ICON}</button>
+      </div>
     </div>
     <div class="sidebar-nav-root">
       <a class="explorer-all" href="${escapeHtml(model.href(pageKey, notesRootKey))}" data-route-key="${escapeHtml(notesRootKey)}"${isRoot ? ' aria-current="page"' : ''}>${labels.allNotes}</a>
@@ -360,7 +360,8 @@ function entryRouteKey(entry) {
 function entryList(entries, pageKey, showTopic = true) {
   const { locale } = model.route(pageKey);
   const labels = copyFor(locale);
-  return `<ul class="entry-list">${entries.map(entry => {
+  const listClass = showTopic ? 'entry-list entry-list-plain' : 'entry-list';
+  return `<ul class="${listClass}">${entries.map(entry => {
     const summary = summaryFor(entry, locale);
     const projectDate = entry.topic !== 'papers' && (entry.updatedAt || entry.publishedAt)
       ? `<span class="entry-date">${entry.updatedAt ? `${labels.updated} <time datetime="${entry.updatedAt}">${entry.updatedAt}</time>` : `<time datetime="${entry.publishedAt}">${entry.publishedAt}</time>`}</span>`

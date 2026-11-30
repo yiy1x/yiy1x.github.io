@@ -1,8 +1,28 @@
 (() => {
   const isEn = document.documentElement.lang === 'en';
   const labels = isEn
-    ? { copy: 'Copy', copied: 'Copied', close: 'Close', prev: 'Previous', next: 'Next' }
-    : { copy: '复制', copied: '已复制', close: '关闭', prev: '上一张', next: '下一张' };
+    ? {
+        copy: 'Copy',
+        copied: 'Copied',
+        close: 'Close',
+        prev: 'Previous',
+        next: 'Next',
+        collapseAll: 'Collapse',
+        expandAll: 'Expand',
+        collapseAllTitle: 'Collapse all folders',
+        expandAllTitle: 'Expand all folders',
+      }
+    : {
+        copy: '复制',
+        copied: '已复制',
+        close: '关闭',
+        prev: '上一张',
+        next: '下一张',
+        collapseAll: '全部收起',
+        expandAll: '全部展开',
+        collapseAllTitle: '收起全部文件夹',
+        expandAllTitle: '展开全部文件夹',
+      };
 
   const sidebar = document.getElementById('notes-sidebar');
   const backdrop = document.querySelector('.sidebar-backdrop');
@@ -67,6 +87,67 @@
       }
       syncAria();
     });
+
+    const branches = [...sidebar.querySelectorAll('details.explorer-branch')];
+    const treeToggle = sidebar.querySelector('[data-tree-toggle]');
+    const treeStorageKey = 'notesExplorerCollapsed';
+
+    function readCollapsedPaths() {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(treeStorageKey) || '[]');
+        return new Set(Array.isArray(saved) ? saved.filter(item => typeof item === 'string') : []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function writeCollapsedPaths() {
+      try {
+        const collapsed = branches.filter(branch => !branch.open).map(branch => branch.dataset.folderPath).filter(Boolean);
+        if (collapsed.length) {
+          sessionStorage.setItem(treeStorageKey, JSON.stringify(collapsed));
+        } else {
+          sessionStorage.removeItem(treeStorageKey);
+        }
+      } catch {}
+    }
+
+    function syncTreeToggle() {
+      if (!treeToggle || !branches.length) return;
+      const anyOpen = branches.some(branch => branch.open);
+      treeToggle.textContent = anyOpen ? labels.collapseAll : labels.expandAll;
+      const title = anyOpen ? labels.collapseAllTitle : labels.expandAllTitle;
+      treeToggle.setAttribute('aria-label', title);
+      treeToggle.setAttribute('title', title);
+    }
+
+    if (branches.length) {
+      const collapsedPaths = readCollapsedPaths();
+      let batchUpdating = false;
+      branches.forEach(branch => {
+        const path = branch.dataset.folderPath;
+        const containsActive = Boolean(branch.querySelector('li.is-active'));
+        if (path && collapsedPaths.has(path) && !containsActive) {
+          branch.open = false;
+        }
+        branch.addEventListener('toggle', () => {
+          if (batchUpdating) return;
+          writeCollapsedPaths();
+          syncTreeToggle();
+        });
+      });
+      syncTreeToggle();
+      treeToggle?.addEventListener('click', () => {
+        const nextOpen = !branches.some(branch => branch.open);
+        batchUpdating = true;
+        branches.forEach(branch => {
+          branch.open = nextOpen;
+        });
+        batchUpdating = false;
+        writeCollapsedPaths();
+        syncTreeToggle();
+      });
+    }
   }
 
   document.querySelectorAll('.code-copy').forEach(button => {
