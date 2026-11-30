@@ -365,7 +365,8 @@ function entryRouteKey(entry) {
 function entryList(entries, pageKey, showTopic = true) {
   const { locale } = model.route(pageKey);
   const labels = copyFor(locale);
-  return `<ul class="entry-list">${entries.map(entry => {
+  const listClass = showTopic ? 'entry-list entry-list-plain' : 'entry-list';
+  return `<ul class="${listClass}">${entries.map(entry => {
     const summary = summaryFor(entry, locale);
     const projectDate = entry.topic !== 'papers' && (entry.updatedAt || entry.publishedAt)
       ? `<span class="entry-date">${entry.updatedAt ? `${labels.updated} <time datetime="${entry.updatedAt}">${entry.updatedAt}</time>` : `<time datetime="${entry.publishedAt}">${entry.publishedAt}</time>`}</span>`

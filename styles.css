@@ -221,7 +221,8 @@ h2 { font-size: 23px; line-height: 1.6; }
 .article-meta { padding: 7px 0; border-top: 1px solid var(--line); color: var(--muted); text-align: right; font-size: 14px; }
 .article-meta a { margin-left: 7px; }
 .original-title { margin: 16px 0 21px; color: var(--muted); font: 15px/1.75 Georgia, "Times New Roman", serif; overflow-wrap: break-word; }
-.entry-list { list-style: none; margin: 0; padding-left: 0; }
+.entry-list { list-style: square; margin: 0; padding-left: 23px; }
+.entry-list-plain { list-style: none; padding-left: 0; }
 .entry-list li { margin: 14px 0; }
 .entry-list li + li { margin-top: 27px; }
 .entry-list .entry-title { text-decoration: none; }
