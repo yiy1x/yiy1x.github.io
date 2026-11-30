@@ -69,16 +69,15 @@ test('rendered notes pages include explorer tree and Chinese-only notice on Engl
   const zhHome = await readFile(resolve(root, 'site/index.html'), 'utf8');
   assert.ok(zhHome.includes('class="update-meta"'));
   assert.ok(zhHome.includes('class="update-topic"'));
-  assert.ok(zhHome.includes('class="update-body"'));
   assert.ok(!zhHome.includes('class="entry-type'));
   const zhArchive = await readFile(resolve(root, 'site/archive/index.html'), 'utf8');
   assert.ok(zhArchive.includes('class="entry-list entry-list-plain"'));
-  assert.ok(zhArchive.includes('class="entry-kicker"'));
-  assert.ok(zhArchive.includes('class="kicker-topic"'));
+  assert.ok(zhArchive.includes('class="entry-topic-meta"'));
   assert.ok(!zhArchive.includes('class="entry-type'));
   const zhPapers = await readFile(resolve(root, 'site/topics/papers/index.html'), 'utf8');
   assert.ok(zhPapers.includes('class="entry-list"'));
   assert.ok(!zhPapers.includes('entry-list-plain'));
+  assert.ok(!zhPapers.includes('entry-topic-meta'));
   const enNote = await readFile(resolve(root, 'site/en/posts/lc-437-path-sum-iii/index.html'), 'utf8');
   assert.ok(enNote.includes('This note is currently written in Chinese.'));
   assert.ok(enNote.includes('class="code-block"'));

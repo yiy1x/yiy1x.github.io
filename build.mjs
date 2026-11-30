@@ -56,7 +56,7 @@ function updateList(updates, pageKey) {
     const text = locale === 'en' ? update.textEn : update.text;
     const message = update.entrySlug ? link(pageKey, entryKey(update.entrySlug), text) : update.url ? externalLink(update.url, text) : escapeHtml(text);
     const category = update.topicId ? link(pageKey, topicKey(update.topicId), topicLabels(update.topicId, locale).name) : labels.generalUpdate;
-    return `<li data-update-key="${escapeHtml(update.id)}"><div class="update-meta"><time datetime="${escapeHtml(update.date)}">${escapeHtml(update.date.replaceAll('-', '.'))}</time><span class="update-topic">${category}</span></div><p class="update-body">${message}</p></li>`;
+    return `<li data-update-key="${escapeHtml(update.id)}"><p>${message}</p><div class="update-meta"><span class="update-topic">${category}</span><span class="meta-sep" aria-hidden="true">·</span><time datetime="${escapeHtml(update.date)}">${escapeHtml(update.date.replaceAll('-', '.'))}</time></div></li>`;
   }).join('')}</ul>`;
 }
 
@@ -336,13 +336,6 @@ function publicationInlineTag(entry) {
   return `<span class="entry-venue" lang="en"> (${url ? externalLink(url, text, 'venue-link') : escapeHtml(text)})</span>`;
 }
 
-function publicationKickerTag(entry) {
-  if (entry.topic !== 'papers' || !entry.publication) return '';
-  const text = compactVenueText(entry.publication);
-  const { url } = entry.publication;
-  return `<span class="kicker-venue" lang="en">${url ? externalLink(url, text, 'venue-link') : escapeHtml(text)}</span>`;
-}
-
 function compactPaperResourceLabel(label) {
   if (label === 'Paper PDF') return 'PDF';
   if (label === 'GitHub repository') return 'GitHub';
@@ -370,23 +363,25 @@ function entryList(entries, pageKey, showTopic = true) {
   const listClass = showTopic ? 'entry-list entry-list-plain' : 'entry-list';
   return `<ul class="${listClass}">${entries.map(entry => {
     const summary = summaryFor(entry, locale);
+    const topicMeta = showTopic
+      ? `<span class="entry-topic-meta">${escapeHtml(topicLabels(entry.topic, locale).name)}</span>`
+      : '';
     const projectDate = entry.topic !== 'papers' && (entry.updatedAt || entry.publishedAt)
       ? `<span class="entry-date">${entry.updatedAt ? `${labels.updated} <time datetime="${entry.updatedAt}">${entry.updatedAt}</time>` : `<time datetime="${entry.publishedAt}">${entry.publishedAt}</time>`}</span>`
       : '';
     const primaryProjectResource = entry.topic !== 'papers' && entry.resources?.length
       ? (entry.resources.find(resource => resource.url.includes('github.com')) || entry.resources[0])
       : null;
-    const bottomProjectDate = showTopic ? '' : projectDate;
-    const resourcesHtml = entry.topic === 'papers' && entry.resources.length
-      ? `<p class="paper-resources" lang="en">${entry.resources.map(resource => externalLink(resource.url, compactPaperResourceLabel(resource.label), 'resource-pill')).join('')}</p>`
-      : primaryProjectResource || bottomProjectDate
-        ? `<p class="entry-resources">${primaryProjectResource ? externalLink(primaryProjectResource.url, locale === 'en' ? primaryProjectResource.labelEn : primaryProjectResource.label, 'resource-pill') : ''}${bottomProjectDate}</p>`
-        : '';
-    if (showTopic) {
-      const kickerMeta = entry.topic === 'papers' ? publicationKickerTag(entry) : projectDate;
-      const kicker = `<div class="entry-kicker"><span class="kicker-topic">${escapeHtml(topicLabels(entry.topic, locale).name)}</span>${kickerMeta ? `<span class="kicker-sep" aria-hidden="true">·</span>${kickerMeta}` : ''}</div>`;
-      return `<li data-entry-key="${entryKey(entry.slug)}">${kicker}<div class="entry-head"${entry.topic === 'papers' ? ' lang="en"' : ''}>${link(pageKey, entryRouteKey(entry), entryTitle(entry, locale), 'entry-title')}</div>${authorLine(entry)}<p class="entry-summary" lang="${summary.lang}">${escapeHtml(summary.text)}</p>${resourcesHtml}</li>`;
-    }
+    const metaGroup = topicMeta && projectDate
+      ? `<span class="entry-meta-group">${topicMeta}<span class="meta-sep" aria-hidden="true">·</span>${projectDate}</span>`
+      : topicMeta || projectDate;
+    const resourcesHtml = entry.topic === 'papers'
+      ? (entry.resources.length || topicMeta
+        ? `<p class="paper-resources"><span class="resource-pills" lang="en">${entry.resources.map(resource => externalLink(resource.url, compactPaperResourceLabel(resource.label), 'resource-pill')).join('')}</span>${topicMeta}</p>`
+        : '')
+      : (primaryProjectResource || metaGroup
+        ? `<p class="entry-resources">${primaryProjectResource ? externalLink(primaryProjectResource.url, locale === 'en' ? primaryProjectResource.labelEn : primaryProjectResource.label, 'resource-pill') : ''}${metaGroup}</p>`
+        : '');
     return `<li data-entry-key="${entryKey(entry.slug)}"><span${entry.topic === 'papers' ? ' lang="en"' : ''}>${link(pageKey, entryRouteKey(entry), entryTitle(entry, locale), 'entry-title')}</span>${publicationInlineTag(entry)}${authorLine(entry)}<p class="entry-summary" lang="${summary.lang}">${escapeHtml(summary.text)}</p>${resourcesHtml}</li>`;
   }).join('')}</ul>`;
 }
