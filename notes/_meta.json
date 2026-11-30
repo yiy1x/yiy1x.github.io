@@ -1,0 +1,81 @@
+{
+  "folders": {
+    "deep-learning": {
+      "name": "深度学习",
+      "nameEn": "Deep Learning",
+      "description": "机器学习理论、PyTorch / Python 框架实践与常见报错排查。",
+      "descriptionEn": "Machine learning theory, PyTorch and Python framework practice, and troubleshooting.",
+      "order": 1
+    },
+    "deep-learning/theory": {
+      "name": "理论与课程",
+      "nameEn": "Theory & Courses",
+      "description": "机器学习课程、优化方法与模型原理。",
+      "descriptionEn": "Machine learning courses, optimization, and model fundamentals.",
+      "order": 1
+    },
+    "deep-learning/frameworks": {
+      "name": "框架实践",
+      "nameEn": "Frameworks & Practice",
+      "description": "PyTorch、Python 动手实践，以及模型加载与训练过程中的踩坑记录。",
+      "descriptionEn": "Hands-on PyTorch and Python notes alongside model-loading and training pitfalls.",
+      "order": 2
+    },
+    "deep-learning/frameworks/practice": {
+      "name": "实践",
+      "nameEn": "Practice",
+      "description": "PyTorch 深度学习实践与 Python 语法、容器速查笔记。",
+      "descriptionEn": "PyTorch deep learning practice and Python syntax reference notes.",
+      "order": 1
+    },
+    "deep-learning/frameworks/pitfalls": {
+      "name": "踩坑",
+      "nameEn": "Troubleshooting",
+      "description": "Transformers、模型权重与配置加载等报错排查记录。",
+      "descriptionEn": "Debugging notes for Transformers, checkpoints, and configuration mismatches.",
+      "order": 2
+    },
+    "engineering": {
+      "name": "工程与工具",
+      "nameEn": "Engineering & Tools",
+      "description": "Web 前端基础、Git 版本控制与日常工程笔记。",
+      "descriptionEn": "Web fundamentals, Git version control, and daily engineering notes.",
+      "order": 2
+    },
+    "engineering/web": {
+      "name": "Web 开发",
+      "nameEn": "Web Development",
+      "description": "HTML5 与 CSS3 基础语法、布局与页面实例。",
+      "descriptionEn": "HTML5 and CSS3 fundamentals, layouts, and page examples.",
+      "order": 1
+    },
+    "engineering/git": {
+      "name": "Git",
+      "nameEn": "Git",
+      "description": "版本库、分支协作、暂存与标签常用命令整理。",
+      "descriptionEn": "Practical Git commands for repositories, branches, stashing, and tags.",
+      "order": 2
+    },
+    "algorithms": {
+      "name": "算法与刷题",
+      "nameEn": "Algorithms",
+      "description": "数据结构与算法题解复盘。",
+      "descriptionEn": "Algorithm problem solutions and reflections.",
+      "order": 3
+    },
+    "algorithms/leetcode": {
+      "name": "LeetCode",
+      "nameEn": "LeetCode",
+      "description": "典型题目的思路拆解与优化对比。",
+      "descriptionEn": "Step-by-step approaches and complexity improvements.",
+      "order": 1
+    },
+    "algorithms/pat": {
+      "name": "PAT 乙级",
+      "nameEn": "PAT Basic",
+      "description": "PAT 乙级题解与测试点排查。",
+      "descriptionEn": "PAT Basic solutions and test-case debugging.",
+      "order": 2
+    }
+  }
+}

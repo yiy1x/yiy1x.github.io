@@ -2,4 +2,5 @@ site/
 .build-lock/
 .build-stage-*/
 node_modules/
+.test-*/
 .DS_Store

@@ -1002,7 +1002,7 @@
         {
           "title": "五个特点",
           "items": [
-            "轻量静态生成：使用 Node.js 和原生 HTML/CSS，构建不依赖第三方包；阅读和导航不依赖客户端脚本。",
+            "轻量静态生成：使用 Node.js 和原生 HTML/CSS，Markdown 与公式在构建时解析；阅读和导航不依赖客户端脚本。",
             "独立双语页面：项目与笔记分别维护中文和英文标题、摘要、正文及资源名称，切换语言仍对应当前文章；论文按既定规则保留英文原名和详情。",
             "统一内容与链接：文章集中维护，外部地址通过全局链接表复用，内部跳转通过稳定的 slug 和路由 key 生成，避免每页单独维护链接。",
             "分类与动态分开：论文、项目、笔记各有列表；首页展示简要介绍和最近五条动态，“更多动态”保留完整历史，新近内容优先显示。",
@@ -1012,7 +1012,7 @@
         {
           "title": "内容如何维护",
           "items": [
-            "当前内容源是 content.json，Markdown 可作为写作和交接素材，但还不会直接导入并渲染成文章。",
+            "论文、项目与动态维护在 content.json 中；笔记使用 notes/ 下的 Markdown 文件，按文件夹组织主题，构建时生成文章和目录。",
             "新增项目时整理简短首页介绍、独立的中英文详情和可选动态；先本地预览，确认后提交，避免把一篇完整说明堆到首页。",
             "标题可以调整，已发布的 slug 和资源 key 尽量保持稳定；所有历史论文和动态都保留，不因新增条目而覆盖旧资料。"
           ]
@@ -1038,7 +1038,7 @@
         {
           "title": "Five key features",
           "items": [
-            "Lightweight static generation: Node.js and vanilla HTML/CSS, with no third-party build packages. Reading and navigation do not depend on client-side scripts.",
+            "Lightweight static generation: Node.js and vanilla HTML/CSS, with Markdown and formulas rendered at build time. Reading and navigation do not depend on client-side scripts.",
             "Separate language pages: projects and notes have independently maintained Chinese and English titles, summaries, bodies, and resource labels. Switching languages stays on the same article; papers retain their original English titles and details.",
             "Shared content and links: articles use a central content source, external URLs are registered once, and internal links are generated from stable slugs and route keys instead of being maintained page by page.",
             "Categories and news: papers, projects, and notes have their own lists. The homepage shows brief introductions and five recent updates, while the full history preserves older news with recent content first.",
@@ -1048,7 +1048,7 @@
         {
           "title": "Maintaining content",
           "items": [
-            "The current content source is content.json. Markdown can serve as writing and handoff material but is not yet imported and rendered directly as articles.",
+            "Papers, projects, and news use content.json. Notes use Markdown files under notes/, with topic folders generating the article pages and directory tree during the build.",
             "A new project gets a brief homepage introduction, separate Chinese and English detail pages, and optional news. Changes are previewed locally before approval and submission, keeping long explanations off the homepage.",
             "Titles can change while published slugs and resource keys remain stable. Adding an entry does not remove existing papers or news history."
           ]

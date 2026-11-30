@@ -4,6 +4,8 @@ export const PAGE_KEYS = Object.freeze({ HOME: 'page:home', ARCHIVE: 'page:archi
 export const LOCALES = Object.freeze(['zh-CN', 'en']);
 export const topicKey = identity => `topic:${identity}`;
 export const entryKey = identity => `entry:${identity}`;
+export const noteKey = identity => `note:${identity}`;
+export const noteFolderKey = folderPath => `note-folder:${folderPath}`;
 export function entryTitle(entry, locale = 'zh-CN') {
   if (!LOCALES.includes(locale)) throw new Error(`Unknown locale: ${locale}`);
   return entry.topic === 'papers' ? entry.originalTitle : locale === 'en' ? entry.titleEn : entry.title;
@@ -69,7 +71,7 @@ function freeze(value) {
   return value;
 }
 
-export function createSiteModel(input) {
+export function createSiteModel(input, notesLibrary = { notes: [], folders: new Map(), tree: [] }) {
   const content = structuredClone(input);
   record(content, 'content');
   for (const field of ['name', 'nameZh', 'title', 'titleEn']) text(content[field], field);
@@ -111,6 +113,7 @@ export function createSiteModel(input) {
   const entries = new Map();
   const routes = new Map();
   const paths = new Set();
+  const notesBySlug = new Map();
 
   function registerVariant(route) {
     if (routes.has(route.key) || paths.has(route.path)) throw new Error(`Duplicate route: ${route.key}`);
@@ -225,6 +228,29 @@ export function createSiteModel(input) {
   }
 
   const paperRanks = new Map();
+  for (const folder of notesLibrary.folders?.values?.() || []) {
+    register({
+      key: noteFolderKey(folder.path),
+      path: `topics/notes/${folder.path}/index.html`,
+      kind: 'note-folder',
+      topicId: 'notes',
+      folderPath: folder.path,
+    });
+  }
+
+  for (const note of notesLibrary.notes || []) {
+    if (entries.has(note.slug)) throw new Error(`Note slug conflicts with content entry: ${note.slug}`);
+    notesBySlug.set(note.slug, note);
+    register({
+      key: noteKey(note.slug),
+      path: `posts/${note.slug}/index.html`,
+      kind: 'note',
+      topicId: 'notes',
+      noteSlug: note.slug,
+      folderPath: note.folderPath,
+    });
+  }
+
   for (const slug of content.paperOrder) {
     identity(slug, 'paperOrder slug');
     if (paperRanks.has(slug)) throw new Error(`Duplicate paper order entry: ${slug}`);
@@ -235,8 +261,10 @@ export function createSiteModel(input) {
     const currentDate = entryDate(entries.get(slug));
     return currentDate > latest ? currentDate : latest;
   }, '');
-  const entryOrder = new Map(content.entries.map((entry, index) => [entry.slug, index]));
-  const orderedEntries = [...content.entries].sort((first, second) => {
+  const featuredNotes = (notesLibrary.notes || []).filter(note => note.featured).map(noteToFeaturedEntry);
+  const allOrderedCandidates = [...content.entries, ...featuredNotes];
+  const entryOrder = new Map(allOrderedCandidates.map((entry, index) => [entry.slug, index]));
+  const orderedEntries = [...allOrderedCandidates].sort((first, second) => {
     const placementDifference = comparePlacement(first, second);
     if (placementDifference) return placementDifference;
     const firstRank = paperRanks.get(first.slug);
@@ -301,7 +329,7 @@ export function createSiteModel(input) {
     const from = route(fromKey);
     const to = route(toKey);
     if (from.locale === to.locale && from.pageKey === to.pageKey) return 'page';
-    if (from.locale === to.locale && from.kind === 'entry' && to.kind === 'topic' && from.topicId === to.topicId) return 'location';
+    if (from.locale === to.locale && ['entry', 'note', 'note-folder'].includes(from.kind) && to.kind === 'topic' && from.topicId === to.topicId) return 'location';
     return null;
   }
 
@@ -312,6 +340,9 @@ export function createSiteModel(input) {
     orderedEntries: Object.freeze(orderedEntries),
     orderedUpdates: Object.freeze(orderedUpdates),
     homeUpdates: Object.freeze(homeUpdates),
+    notes: Object.freeze([...(notesLibrary.notes || [])]),
+    noteFolders: notesLibrary.folders || new Map(),
+    noteTree: Object.freeze([...(notesLibrary.tree || [])]),
     routes: Object.freeze([...routes.values()]),
     navigation,
     navigationFor: locale => Object.freeze(navigation.map(key => localize(key, locale))),
@@ -322,6 +353,30 @@ export function createSiteModel(input) {
     asset: (fromKey, path) => posix.relative(posix.dirname(route(fromKey).path), path),
     topic: topicId => topics.get(topicId),
     entry: entryId => entries.get(entryId),
+    note: slug => notesBySlug.get(slug),
     featured: content.featuredEntry ? entries.get(content.featuredEntry) : null,
   });
 }
+
+function noteToFeaturedEntry(note) {
+  return {
+    slug: note.slug,
+    topic: 'notes',
+    title: note.title,
+    titleEn: note.titleEn,
+    originalTitle: note.titleEn || note.title,
+    brief: {
+      title: note.title,
+      titleEn: note.titleEn,
+      summary: note.summaryEn,
+      summaryZh: note.summary,
+    },
+    summary: note.summaryEn,
+    summaryZh: note.summary,
+    publishedAt: note.date,
+    updatedAt: note.updatedAt || undefined,
+    resources: [],
+    isMarkdownNote: true,
+  };
+}
+

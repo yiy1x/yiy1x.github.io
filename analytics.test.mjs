@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readFile, mkdtemp, copyFile, writeFile, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { readFile, mkdtemp, copyFile, writeFile, rm, cp } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { runInNewContext } from 'node:vm';
 import { analyticsSettings, analyticsPath, ANALYTICS_SCRIPT_URL } from './analytics.mjs';
 import { createSiteModel } from './routes.mjs';
+import { loadNotesLibrary } from './notes.mjs';
 
 const productionOrigin = 'https://yiy1x.github.io';
 const loader = await readFile(new URL('./analytics.js', import.meta.url), 'utf8');
@@ -93,13 +94,14 @@ test('production loads one asynchronous tracker without query, referrer or click
 });
 
 test('enabled and disabled builds validate all pages without contacting GoatCounter', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'blog-analytics-'));
+  const directory = await mkdtemp(fileURLToPath(new URL('.test-analytics-', import.meta.url)));
   try {
-    for (const filename of ['build.mjs', 'routes.mjs', 'i18n.mjs', 'content.json', 'styles.css', 'verify-site.mjs', 'analytics.mjs', 'analytics.js']) {
+    for (const filename of ['build.mjs', 'routes.mjs', 'i18n.mjs', 'notes.mjs', 'markdown.mjs', 'notes-ui.js', 'content.json', 'styles.css', 'verify-site.mjs', 'analytics.mjs', 'analytics.js']) {
       await copyFile(new URL(filename, import.meta.url), join(directory, filename));
     }
+    await cp(new URL('./notes', import.meta.url), join(directory, 'notes'), { recursive: true });
     const run = filename => execFileSync(process.execPath, [join(directory, filename)], { encoding: 'utf8', timeout: 30000 });
-    const expectedPages = createSiteModel(JSON.parse(await readFile(join(directory, 'content.json'), 'utf8'))).routes.length;
+    const expectedPages = createSiteModel(JSON.parse(await readFile(join(directory, 'content.json'), 'utf8')), await loadNotesLibrary(join(directory, 'notes'))).routes.length;
     for (const siteCode of ['test-account', null]) {
       await writeFile(join(directory, 'analytics.json'), JSON.stringify({ siteCode, productionOrigin }));
       run('build.mjs');

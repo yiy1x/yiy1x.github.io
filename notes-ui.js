@@ -1,0 +1,254 @@
+(() => {
+  const isEn = document.documentElement.lang === 'en';
+  const labels = isEn
+    ? { copy: 'Copy', copied: 'Copied', close: 'Close', prev: 'Previous', next: 'Next' }
+    : { copy: '复制', copied: '已复制', close: '关闭', prev: '上一张', next: '下一张' };
+
+  const sidebar = document.getElementById('notes-sidebar');
+  const backdrop = document.querySelector('.sidebar-backdrop');
+  const openButtons = [...document.querySelectorAll('[data-sidebar-open]')];
+  const closeButtons = [...document.querySelectorAll('[data-sidebar-close]')];
+  const narrowQuery = window.matchMedia('(max-width: 679px)');
+  const storageKey = 'notesSidebarCollapsed';
+
+  function syncAria() {
+    const isOpen = narrowQuery.matches
+      ? document.body.classList.contains('drawer-open')
+      : !document.body.classList.contains('sidebar-collapsed');
+    openButtons.forEach(btn => btn.setAttribute('aria-expanded', String(isOpen)));
+  }
+
+  function setDrawer(open) {
+    document.body.classList.toggle('drawer-open', open);
+    if (backdrop) backdrop.hidden = !open;
+    syncAria();
+  }
+
+  if (sidebar) {
+    if (!narrowQuery.matches && sessionStorage.getItem(storageKey) === '1') {
+      document.body.classList.add('sidebar-collapsed');
+    }
+    syncAria();
+
+    openButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (narrowQuery.matches) {
+          setDrawer(true);
+        } else {
+          document.body.classList.remove('sidebar-collapsed');
+          sessionStorage.removeItem(storageKey);
+          syncAria();
+        }
+      });
+    });
+
+    closeButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (narrowQuery.matches) {
+          setDrawer(false);
+        } else {
+          document.body.classList.add('sidebar-collapsed');
+          sessionStorage.setItem(storageKey, '1');
+          syncAria();
+        }
+      });
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && document.body.classList.contains('drawer-open')) {
+        setDrawer(false);
+      }
+    });
+
+    narrowQuery.addEventListener('change', () => {
+      setDrawer(false);
+      if (!narrowQuery.matches && sessionStorage.getItem(storageKey) === '1') {
+        document.body.classList.add('sidebar-collapsed');
+      }
+      syncAria();
+    });
+  }
+
+  document.querySelectorAll('.code-copy').forEach(button => {
+    button.textContent = labels.copy;
+    button.addEventListener('click', async () => {
+      const code = button.closest('.code-block')?.querySelector('pre code')?.textContent;
+      if (code == null) return;
+      try {
+        await navigator.clipboard.writeText(code);
+      } catch {
+        const area = document.createElement('textarea');
+        area.value = code;
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        area.remove();
+      }
+      button.textContent = labels.copied;
+      button.classList.add('is-copied');
+      clearTimeout(button._copyTimer);
+      button._copyTimer = setTimeout(() => {
+        button.textContent = labels.copy;
+        button.classList.remove('is-copied');
+      }, 1600);
+    });
+  });
+
+  const images = [...document.querySelectorAll('.markdown-body img')];
+  if (images.length && typeof HTMLDialogElement !== 'undefined') {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'note-lightbox';
+    dialog.setAttribute('aria-label', isEn ? 'Image preview' : '图片预览');
+    dialog.innerHTML = `<div class="lightbox-frame">
+      <div class="lightbox-bar">
+        <span class="lightbox-counter"></span>
+        <div class="lightbox-actions">
+          <button type="button" class="lightbox-prev">${labels.prev}</button>
+          <button type="button" class="lightbox-next">${labels.next}</button>
+          <button type="button" class="lightbox-close">${labels.close}</button>
+        </div>
+      </div>
+      <div class="lightbox-stage"><img alt=""></div>
+      <p class="lightbox-caption"></p>
+    </div>`;
+    document.body.appendChild(dialog);
+
+    const previewImg = dialog.querySelector('.lightbox-stage img');
+    const counter = dialog.querySelector('.lightbox-counter');
+    const caption = dialog.querySelector('.lightbox-caption');
+    const prevButton = dialog.querySelector('.lightbox-prev');
+    const nextButton = dialog.querySelector('.lightbox-next');
+    const closeButton = dialog.querySelector('.lightbox-close');
+    let currentIndex = 0;
+
+    function showImage(index) {
+      currentIndex = (index + images.length) % images.length;
+      const target = images[currentIndex];
+      previewImg.src = target.currentSrc || target.src;
+      const alt = (target.alt || '').trim();
+      const cleanAlt = /^(?:在这里插入图片描述|img|image-\d+)$/i.test(alt) ? '' : alt;
+      previewImg.alt = cleanAlt;
+      caption.textContent = cleanAlt;
+      caption.hidden = !cleanAlt;
+      counter.textContent = `${currentIndex + 1} / ${images.length}`;
+      prevButton.hidden = images.length <= 1;
+      nextButton.hidden = images.length <= 1;
+    }
+
+    images.forEach((img, index) => {
+      img.classList.add('is-zoomable');
+      img.addEventListener('click', () => {
+        showImage(index);
+        dialog.showModal();
+      });
+    });
+
+    prevButton.addEventListener('click', () => showImage(currentIndex - 1));
+    nextButton.addEventListener('click', () => showImage(currentIndex + 1));
+    closeButton.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('keydown', event => {
+      if (images.length <= 1) return;
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        showImage(currentIndex - 1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        showImage(currentIndex + 1);
+      }
+    });
+  }
+
+  const tocNav = document.querySelector('.sidebar-toc');
+  if (tocNav) {
+    const links = [...tocNav.querySelectorAll('a.toc-link[href^="#"]')];
+    const items = links
+      .map(link => {
+        const id = decodeURIComponent(link.getAttribute('href').slice(1));
+        const heading = document.getElementById(id);
+        return heading ? { id, link, heading } : null;
+      })
+      .filter(Boolean);
+
+    let activeItem = null;
+    let ticking = false;
+
+    function setActive(item, scrollSidebar = true) {
+      if (!item || item === activeItem) return;
+      activeItem?.link.classList.remove('is-active');
+      activeItem?.link.removeAttribute('aria-current');
+      item.link.classList.add('is-active');
+      item.link.setAttribute('aria-current', 'location');
+      activeItem = item;
+
+      let ancestor = item.link.closest('details.toc-branch');
+      while (ancestor) {
+        ancestor.open = true;
+        ancestor = ancestor.parentElement?.closest('details.toc-branch') || null;
+      }
+      if (scrollSidebar && sidebar && sidebar.offsetParent !== null) {
+        const linkRect = item.link.getBoundingClientRect();
+        const barRect = sidebar.getBoundingClientRect();
+        if (linkRect.top < barRect.top + 36 || linkRect.bottom > barRect.bottom - 36) {
+          item.link.scrollIntoView({ block: 'nearest' });
+        }
+      }
+    }
+
+    function computeActive() {
+      if (!items.length) return;
+      const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+      if (nearBottom) {
+        setActive(items[items.length - 1]);
+        return;
+      }
+      const offset = 128;
+      let current = items[0];
+      for (const item of items) {
+        if (item.heading.getBoundingClientRect().top <= offset) {
+          current = item;
+        } else {
+          break;
+        }
+      }
+      setActive(current);
+    }
+
+    function scheduleUpdate() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        computeActive();
+      });
+    }
+
+    if (items.length) {
+      const hashId = location.hash ? decodeURIComponent(location.hash.slice(1)) : '';
+      const matched = hashId ? items.find(item => item.id === hashId) : null;
+      setActive(matched || items[0], false);
+      if (!matched) computeActive();
+    }
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    window.addEventListener('hashchange', () => {
+      const hashId = location.hash ? decodeURIComponent(location.hash.slice(1)) : '';
+      const matched = items.find(item => item.id === hashId);
+      if (matched) setActive(matched);
+    });
+
+    items.forEach(item => {
+      item.link.addEventListener('click', () => {
+        setActive(item, false);
+        if (narrowQuery.matches && document.body.classList.contains('drawer-open')) {
+          setDrawer(false);
+        }
+      });
+    });
+  }
+})();
