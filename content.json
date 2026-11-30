@@ -111,8 +111,8 @@
       "publishedAt": "2026-11-22",
       "updatedAt": "2026-11-30",
       "sourceCheckedAt": "2026-11-30",
-      "summary": "A Chinese-first, local personal health record tool. Version 1.6 places Apple Health ZIP/XML exports alongside daily meals by date, consolidates 12 sidebar links into Daily Log and Medical Records, adds native DeepSeek API support, and hardens concurrency and UI copy. Data stays local, AI calls require confirmation each time, and the tool does not diagnose or prescribe.",
-      "summaryZh": "本地运行、中文界面的个人健康记录工具。v1.6 支持按天对照 Apple 健康导出的步数、睡眠与实际饮食，将原先 12 个平铺入口精简为「日常记录」和「医疗档案」两大板块，补齐 DeepSeek 官方 API 适配，并对前后端并发状态与界面文案做了整理。数据保存在本地，AI 分析需逐次确认，不用于诊断或开药。",
+      "summary": "A Chinese-first, local personal health record tool. Version 1.5.0 places Apple Health ZIP/XML exports alongside daily meals by date, consolidates 12 sidebar links into Daily Log and Medical Records, adds native DeepSeek API support, and hardens concurrency, storage, and UI copy. Data stays local, AI calls require confirmation each time, and the tool does not diagnose or prescribe.",
+      "summaryZh": "本地运行、中文界面的个人健康记录工具。v1.5.0 支持按天对照 Apple 健康导出的步数、睡眠与实际饮食，将原先 12 个平铺入口精简为「日常记录」和「医疗档案」两大板块，补齐 DeepSeek 官方 API 适配，并对存储、并发状态与界面文案做了多轮加固。数据保存在本地，AI 分析需逐次确认，不用于诊断或开药。",
       "sections": [
         {
           "title": "解决什么问题",
@@ -132,7 +132,7 @@
           ]
         },
         {
-          "title": "v1.6 更新内容",
+          "title": "v1.5.0 更新内容",
           "items": [
             "信息架构精简：根据试用反馈，将 12 个侧边栏入口整合为「日常记录」和「医疗档案」，页内通过子标签切换；模型配置移至底部，默认展示常用 API Key 表单，本地 Codex 按需展开。",
             "日常手记与 Apple 健康导入：整合了同日合并的 Apple 健康 ZIP/XML 导入与独立记餐功能，支持照片关联与按日回顾（不涉及 Apple ID 或 iCloud，也不是实时 HealthKit 同步）。",
@@ -153,7 +153,7 @@
         {
           "title": "当前阶段与限制",
           "items": [
-            "当前状态：公开仓库最新提交为 24ddd76（源码包版本号仍标为 1.5.0，包含 v1.6 与 11 月 30 日稳定性修复）。跨平台 GitHub Actions 6/6 通过，更新日志记录 367 项自动化回归通过（博客维护中未重跑项目测试）。",
+            "当前状态：源码版本 v1.5.0（公开仓库最新提交 24ddd76，含 11 月 25 日改版与 11 月 30 日稳定性修复）。跨平台 GitHub Actions 6/6 通过，更新日志记录 367 项自动化回归通过（博客维护中未重跑项目测试）。",
             "待持续验证：不同真机导出的 Apple 健康数据差异以及真实模型的整理质量，仍需在更多实际场景下检验；将活动与饮食同日呈现仅用于回顾，不构成因果分析或健康评分。",
             "医疗边界：不用于确诊、预测患病概率、开具处方、调整用药剂量或排除急症，不替代专业医生判断。",
             "使用建议：AI 摘录与草稿应结合原始报告核对，重要医疗资料建议另存独立备份。"
@@ -179,7 +179,7 @@
           ]
         },
         {
-          "title": "What changed in v1.6",
+          "title": "What changed in v1.5.0",
           "items": [
             "Navigation consolidation: informed by early user feedback, grouped 12 sidebar links into Daily Log and Medical Records with in-page sub-tabs, and moved model settings to the bottom with API key fields visible by default and local Codex collapsible.",
             "Daily journal and Apple Health import: integrates the same-day Apple Health ZIP/XML import and standalone meal logging with photo references (no Apple ID, iCloud access, or live HealthKit sync).",
@@ -200,7 +200,7 @@
         {
           "title": "Current scope and limitations",
           "items": [
-            "Status: verified commit 24ddd76 (the repository package metadata still reads 1.5.0 while carrying v1.6 and the November 30 stability fixes). Cross-platform GitHub Actions passed 6/6, and the release notes report 367 passing automated tests (not rerun during this blog update).",
+            "Status: source version v1.5.0 (verified public commit 24ddd76, including the November 25 refresh and November 30 stability fixes). Cross-platform GitHub Actions passed 6/6, and the release notes report 367 passing automated tests (not rerun during this blog update).",
             "Ongoing verification: export variations across real devices and real-model output quality require continued testing. Viewing activity and meals on the same day supports personal review, not causal inference or health scoring.",
             "Medical boundary: not intended for diagnosis, disease risk prediction, prescribing, dose adjustment, or emergency exclusion, and does not replace professional medical judgment.",
             "Recommendation: verify AI extracts and drafts against original reports and keep independent backups of important medical records."
@@ -229,15 +229,15 @@
           "urlKey": "health-journal-changelog"
         }
       ],
-      "sourceNote": "2026-11-30 核对公开提交 24ddd76d27301143fd6d119d76a2f1d92397ebca 与成功 CI 46382095332（源码包版本号仍标为 1.5.0，含 v1.6 与 11 月 30 日稳定性修复）；367 项自动化回归由开发者更新日志提供，博客任务未重跑项目测试，也未读取私人档案。 / Verified public commit 24ddd76d27301143fd6d119d76a2f1d92397ebca and passing CI run 46382095332 on 2026-11-30 (package metadata still reads 1.5.0 while carrying v1.6 and these stability fixes); the 367 passing tests are reported in the release notes and were not rerun here."
+      "sourceNote": "2026-11-30 核对公开提交 24ddd76d27301143fd6d119d76a2f1d92397ebca、pyproject.toml、README、CHANGELOG 及成功 CI 46382095332，确认当前源码版本为 v1.5.0；367 项自动化回归由开发者更新日志提供，博客任务未重跑项目测试，也未读取私人档案。 / Verified public commit 24ddd76d27301143fd6d119d76a2f1d92397ebca, pyproject.toml, README, CHANGELOG, and passing CI run 46382095332 on 2026-11-30, confirming source version v1.5.0; the 367 passing tests are reported in the release notes and were not rerun here."
     },
     {
       "slug": "project-manager",
       "brief": {
         "title": "项目总管",
         "titleEn": "Project Manager",
-        "summary": "Track AI-assisted projects with concise next steps, live request status, and milestone timelines in one local dashboard.",
-        "summaryZh": "把分散的 AI 项目整理成本地看板，用行动卡、实时请求状态和阶段时间线快速接着做。"
+        "summary": "Organize active Codex and Claude Code work in one local dashboard with default-expanded details, active-first ordering, live request status, and milestone timelines.",
+        "summaryZh": "把分散在 Codex 和 Claude Code 的项目整理成本地看板，默认展开全局进度、实时状态、阶段时间线和下一步行动，打开就能接着做。"
       },
       "topic": "projects",
       "title": "项目总管",
@@ -245,51 +245,52 @@
       "originalTitle": "Project Manager: a local dashboard for AI-assisted work",
       "relation": "个人项目",
       "publishedAt": "2026-11-22",
-      "updatedAt": "2026-11-25",
-      "sourceCheckedAt": "2026-11-25",
-      "summary": "A local dashboard for Codex and Claude Code with explicit tracking, shared live request status, milestone timelines, and structured next actions. Optional Codex reviews require opt-in, and completion always remains a user decision. The latest maintenance update unifies source development with GitHub while keeping private runtime data separate.",
-      "summaryZh": "面向 Codex 和 Claude Code 的本地项目看板，集中展示进度、实时请求、阶段时间线和下一步行动。可选 Codex 自动回读默认关闭，结项由用户决定；本次维护统一源码与 GitHub 的开发入口，让私人运行数据继续留在原处。",
+      "updatedAt": "2026-11-30",
+      "sourceCheckedAt": "2026-11-30",
+      "summary": "A local dashboard for Codex and Claude Code with a default-expanded overview, active-first ordering, shared live request status, milestone timelines, and structured next actions. Supports read-only decompression of Codex .jsonl.zst archives; optional auto-review stays off by default, and completion always remains a user decision.",
+      "summaryZh": "面向 Codex 与 Claude Code 的本地项目看板，采用默认全展开布局、进行中优先排序、实时请求状态、阶段时间线和结构化行动卡，帮助多线推进时快速切回上下文。支持只读兼容 Codex .jsonl.zst 压缩归档；可选自动回读默认关闭，项目是否结项始终由用户决定。",
       "sections": [
         {
           "title": "解决什么问题",
           "paragraphs": [
-            "多个 AI 聊天同时推进时，最难的不是再开一个聊天，而是记清每个项目做到哪了、哪些结果尚未验证、下一次该从哪里继续。项目总管把这些信息整理成短句卡片和阶段时间线。"
+            "多个 AI 聊天并行推进时，最容易丢掉的不是代码，而是上下文：每个项目做到哪一步、哪些结论还没验证、下一次该从哪里继续。项目总管把分散在 Codex 与 Claude Code 的进度、待确认事项、阶段变化和提醒整理进同一个本地看板，减少来回翻聊天记录的成本。"
           ]
         },
         {
-          "title": "五个特点",
+          "title": "核心功能",
           "items": [
-            "集中跟进：只管理明确加入白名单的项目与聊天，按跟进中、已完成、暂不跟进组织；支持筛选、提醒和置顶，不自动结项。",
-            "实时请求状态：Codex 与 Claude 共用猫老大只读 trace 增量订阅，通过 SSE 更新页面；不靠重新请求模型来探测状态，断线时不保留虚假的进行中标记。",
-            "阶段时间线：用短结论和分项要点记录想法、调研、决策、实现、验证与阻塞，保留原始详情和操作留痕。",
-            "结构化行动卡：集中显示目标、进度、下一步与待确认事项；长原文折叠保留。Claude 记录可按项目、标题及正文检索。",
-            "可选自动回读：默认关闭；开启后，只在跟进中的 Codex 聊天整轮结束时分析增量，保留证据与游标，失败不覆盖旧结果。Claude 暂不支持自动回读。"
+            "白名单集中跟进与优先队列：只纳入明确加入白名单的项目与聊天，按跟进中、已完成、暂不跟进分类，左侧自动隐藏当前筛选下的零值项目。项目导航、任务列表与 Claude 分组统一按「进行中优先、其余最近结束在前」排序，不把心跳或接口响应当作项目完成，系统永不自动结项。",
+            "默认全展开的全局视图：默认展开当前任务的进展、下一步、待确认条件、提醒、完整分析与全部阶段历史，任务列表和详情在宽屏与窄屏下保持同时可见；暂停和已完成列表每行可直接点击恢复跟进。右上角保留可选的「精简显示」切换，且记住用户主动收起的面板状态。",
+            "共享实时请求状态：Codex 与 Claude 共用猫老大只读 trace 增量订阅，经由 SSE 推送到前端，不靠重新调用模型来探测运行状态；断线或快照过期时会及时清除进行中标记，不显示虚假活跃状态。",
+            "阶段时间线与结构化行动卡：以比 Git 提交更粗的颗粒度记录想法、调研、决策、实现、验证与阻塞，先呈现加粗短结论与分项短句，完整原文折叠保留；同时支持按项目、标题与正文检索本机 Claude 记录。",
+            "兼容压缩归档与可选自动回读：支持在原 .jsonl 不存在时内存只读解压同名 Codex .jsonl.zst 归档，避免压缩后误报本轮出错或重复分析。自动回读默认关闭，主动开启后仅在跟进中的 Codex 聊天整轮完成时增量分析并保留游标与证据，失败不覆盖已有进度；Claude 暂不支持自动回读。"
           ]
         },
         {
-          "title": "使用与隐私",
+          "title": "近期更新（2026-11-30）",
           "items": [
-            "技术栈：Python 标准库、SQLite、原生 JavaScript，无第三方运行依赖或前端打包流程；面向 macOS / Linux，Windows 使用 WSL。",
-            "先体验：提供完全虚构的独立演示，不读取本机聊天、不连接网关、不调用模型；演示与真实数据目录不能混用。",
-            "外发边界：状态订阅不调用模型；主动开启自动回读后，所选聊天文本会发送给现有 Codex 配置的模型服务，可能产生费用。",
-            "部署边界：Python 服务仅在个人设备的回环地址运行；GitHub Pages 只展示项目介绍，不运行后端，也不暴露真实看板。"
+            "交互回归全局可见：将看板默认视图调整为全部展开并保留列表与详情同屏展示，同时支持在暂停和已完成列表行内直接恢复跟进，兼顾信息完整与切换效率。",
+            "支持压缩聊天归档：新增只读 .jsonl.zst 解压模块，保留逻辑路径与原始指纹，压缩前后状态衔接一致；当来源缺失或解压异常时改为提示待核验，不再沿用陈旧的失败提示。",
+            "全面审计与健壮性加固：细化日志与片段中的凭据脱敏规则，隔离本地通知与网关快照时效，补齐恢复跟进后的自动回读重入和调用前白名单复核，并增强前端对异常接口及 SSE 载荷的容错处理。",
+            "延续统一源码维护边界：源码开发与发布统一在 GitHub 关联工作区完成，私人运行数据通过 --data-dir 原地挂载，配合提交前 Git 索引检查降低误提交敏感文件的风险。"
           ]
         },
         {
-          "title": "本次维护更新",
+          "title": "实现方式与隐私边界",
           "items": [
-            "统一源码入口：从关联 GitHub 的同一工作区开发和提交，旧发布副本仅保留作历史快照，不再整目录互相覆盖。",
-            "数据仍在原处：通过 --data-dir 复用原私人数据目录，程序、静态页面与模型 schema 从当前源码加载；切换前备份、停旧服务，不同时运行两个分析器。",
-            "提交前检查：新增 Git 索引文件检查与可选本机 pre-commit hook，拦截已知数据库、聊天分析、凭据、日志和符号链接。不会自动启用 hook，也不是完整脱敏或安全审计。"
+            "本地优先、零第三方运行依赖：后端基于 Python 标准库与 SQLite，前端使用原生 JavaScript 与静态 HTML/CSS，无前端打包流程；面向 macOS 与 Linux，Windows 用户可通过 WSL 运行。",
+            "离线虚构演示：提供完全独立且内容虚构的演示模式，不读取本机聊天、不连接网关、不调用模型，且禁止与真实数据目录混用。",
+            "数据外发边界：纯状态订阅与浏览不会调用模型；只有在设置中主动开启自动回读时，才会通过现有 Codex 配置将白名单内所选聊天文本发送给对应模型服务，可能产生实际费用。",
+            "部署与安全边界：Python 服务仅绑定本机回环地址，带 Host、同源写入令牌与 CSP 校验，适合可信个人设备使用；GitHub Pages 仅展示项目介绍，不能运行后端，也不适合作为多用户公网服务暴露。"
           ]
         },
         {
-          "title": "兼容范围与限制",
+          "title": "验证情况与已知限制",
           "items": [
-            "请求结束、对话整轮结束、用户验收结项是三个独立状态；HTTP 成功不能当作项目完成。",
-            "当前 Codex 适配器依赖本地数据库与 rollout 格式，并筛选 catboss 接入的聊天；Claude 适配器读取本地 JSONL。产品升级后可能需要适配，不承诺支持所有版本或云端会话。",
-            "项目提供猫老大接口适配器，不包含网关服务、路由账号、密钥或私人聊天。未进行外部安全认证，不适合作为多用户公网服务。",
-            "源码已发布到 GitHub，包含程序、测试、接口说明和虚构演示截图，不含私人聊天或数据库。当前未附加开源许可证，公开可读不等于通用的复制、修改或再分发许可。"
+            "已验证范围：2026-11-30 的最新提交（283bfd0）已在 GitHub Actions 双环境（Ubuntu 22.04 + Python 3.9、Ubuntu Latest + Python 3.13、Node.js 22）全部通过，更新素材记录包含 139 项 Python 测试、75 项 Node 测试（合计 214 项合成/隔离回归测试）以及 43 个仓库索引文件的源码边界检查（博客维护中未重跑项目测试）。",
+            "未验证边界：上述测试均基于虚构与隔离数据，验证回归行为与边界约束，不代表零缺陷，也不构成独立第三方安全或脱敏审计。",
+            "环境与兼容限制：请求结束、对话整轮结束与用户验收结项是三个独立状态。Codex 适配器依赖本机 SQLite 与 rollout 格式（筛选 catboss 接入的会话），Claude 适配器读取本机 JSONL，上游格式变化时可能需要跟进适配；读取 .jsonl.zst 压缩归档要求本机 PATH 中存在 zstd 命令（普通 .jsonl 与演示模式不依赖它）。",
+            "仓库与许可说明：仓库仅包含源码、测试、猫老大接口适配说明与虚构演示截图，不包含猫老大网关服务、路由账号、密钥或私人聊天。仓库目前尚未附加开源许可证，公开可读不代表通用的复制、修改或再分发授权。"
           ]
         }
       ],
@@ -297,43 +298,44 @@
         {
           "title": "Why I built it",
           "paragraphs": [
-            "When several AI-assisted projects run in parallel, it becomes difficult to remember what changed and where to resume. This dashboard keeps progress, decisions, pending checks, and next actions together."
+            "When several AI-assisted sessions run in parallel, the hardest thing to keep track of is context: where each project stands, which conclusions remain unverified, and what to do next. Project Manager brings Codex and Claude Code progress, pending decisions, milestone timelines, and reminders into one local dashboard."
           ]
         },
         {
-          "title": "Five key features",
+          "title": "Core features",
           "items": [
-            "Explicit tracking: manage only allowlisted projects and conversations in active, completed, or untracked queues, with filters, reminders, and pinning. Completion always requires the user.",
-            "Live request status: Codex and Claude share an incremental read-only CatBoss trace subscription, streamed to the page via SSE. Status checks do not call models, and disconnected state is not presented as a live request.",
-            "Milestone timelines: concise conclusions and bullet points cover ideas, research, decisions, implementation, validation, and blockers while retaining original detail and operation history.",
-            "Structured action cards: goals, progress, next steps, and pending decisions stay together; long source text is preserved in collapsible sections. Claude records can be searched by project, title, and body.",
-            "Optional reviews: disabled by default. Once enabled, incremental reviews run only after completed turns in tracked Codex conversations, preserving evidence and cursors without replacing old results on failure. Claude auto-review is not supported."
+            "Allowlisted tracking and priority queues: manages only explicitly allowlisted projects and conversations across active, completed, and paused queues, hiding empty projects under the active filter. Navigation, task lists, and Claude groups sort active items first and recently finished items next; neither heartbeats nor HTTP responses mark a project complete.",
+            "Default-expanded global view: expands task progress, next steps, pending conditions, reminders, full analysis, and milestone history by default while keeping list and detail panes visible together across viewports. Paused and completed rows offer one-click resume, while an optional compact toggle remembers panels collapsed by the user.",
+            "Shared live request status: Codex and Claude share an incremental read-only CatBoss trace subscription streamed over SSE without polling models; stale or disconnected snapshots promptly clear live activity indicators.",
+            "Milestone timelines and structured action cards: records ideas, research, decisions, implementation, verification, and blockers at a coarser level than Git commits, leading with concise takeaways while keeping full source notes collapsible; local Claude records are searchable by project, title, and body.",
+            "Compressed archive support and opt-in reviews: decompresses matching Codex .jsonl.zst archives read-only in memory when original .jsonl files are archived, preserving logical paths and fingerprints without triggering duplicate analysis. Optional auto-review stays off by default, runs incrementally only after completed Codex turns, and never overwrites prior progress on failure; Claude auto-review is not supported."
           ]
         },
         {
-          "title": "Usage and privacy",
+          "title": "Recent update (2026-11-30)",
           "items": [
-            "Stack: Python standard library, SQLite, and vanilla JavaScript, with no third-party runtime dependencies or frontend build step. Targets macOS and Linux; Windows users use WSL.",
-            "Try it first: a separate fictional demo reads no local conversations, connects to no gateway, and calls no model. Demo and real-data directories cannot be mixed.",
-            "Data sharing: status subscriptions do not call models. Opt-in reviews send selected conversation text to the model provider configured in Codex and may incur charges.",
-            "Hosting: the Python service runs on a personal device's loopback interface. GitHub Pages presents the project; it does not run the backend or expose the private dashboard."
+            "Expanded default workflow: switched the dashboard to a default-expanded layout with simultaneous list and detail visibility, plus inline resume buttons on paused and completed rows.",
+            "Compressed rollout compatibility: added read-only in-memory .jsonl.zst decompression with size and timeout bounds, keeping logical offsets intact and replacing stale turn-error banners with clear verification notices when archives are unreadable.",
+            "Audit and hardening pass: strengthened credential redaction before truncation, separated local stream notifications from gateway snapshot freshness, added re-entry and allowlist re-checks when resuming paused items, and hardened frontend handling of malformed API and SSE payloads.",
+            "Unified source boundary: continues developing from a single GitHub-linked checkout while mounting private runtime data in place via --data-dir and pre-commit Git-index checks."
           ]
         },
         {
-          "title": "This maintenance update",
+          "title": "Architecture and privacy boundaries",
           "items": [
-            "One source workspace: develop and submit from the GitHub-linked checkout. Old publication copies remain historical snapshots rather than directories to overwrite back and forth.",
-            "Data stays in place: use --data-dir for the existing private data directory while code, static assets, and output schema come from the current source. Back up and stop the old service first; do not run two analyzers against the same data.",
-            "Pre-commit checks: a Git-index guard and optional local hook reject known databases, analysis files, credentials, logs, and symbolic links. Hooks are not activated automatically, and the guard is not full anonymization or a security audit."
+            "Local-first with zero runtime dependencies: Python standard library and SQLite on the backend, vanilla JavaScript and static HTML/CSS on the frontend with no build step; targets macOS and Linux (WSL on Windows).",
+            "Offline fictional demo: ships with an isolated demo mode that reads no local conversations, connects to no gateway, calls no model, and prevents mixing demo and real data directories.",
+            "Data sharing boundary: browsing and live status subscriptions never call models. Selected allowlisted Codex text is sent to the configured Codex model provider only when auto-review is explicitly enabled, which may incur charges.",
+            "Deployment and security boundary: binds to the local loopback interface with Host, same-origin write-token, and CSP checks for trusted personal machines. GitHub Pages only hosts this project overview and never runs the backend or exposes private data."
           ]
         },
         {
-          "title": "Compatibility and limitations",
+          "title": "Verification and known limitations",
           "items": [
-            "Request completion, conversation-turn completion, and user acceptance are separate states. HTTP success is not project completion.",
-            "The Codex adapter depends on local databases and rollout formats and selects conversations using the catboss provider. The Claude adapter reads local JSONL files. Product upgrades may require adaptation; not all versions or cloud conversations are supported.",
-            "The project includes the CatBoss adapter, not the gateway service, routing accounts, keys, or private conversations. It has no external security certification and is not a public multi-user service.",
-            "The source is published on GitHub with the application, tests, adapter documentation, and a fictional demo screenshot, but no private conversations or databases. It has no open-source license; public readability is not a general grant to copy, modify, or redistribute it."
+            "Verified scope: commit 283bfd0 passed GitHub Actions across Ubuntu 22.04 (Python 3.9), Ubuntu Latest (Python 3.13), and Node.js 22; release notes report 139 Python tests and 75 Node tests (214 isolated regression tests total) plus source-tree boundary checks across 43 tracked files (not rerun inside this blog task).",
+            "Unverified boundaries: automated suites run on fictional and isolated data and do not guarantee zero defects or substitute for an independent security audit.",
+            "Environment and format compatibility: request completion, turn completion, and user acceptance remain distinct states. Adapters rely on local Codex SQLite/rollout and Claude JSONL formats that may require updates after upstream changes; reading .jsonl.zst archives requires zstd on PATH (plain .jsonl and demo mode do not).",
+            "Repository and licensing: the public repository includes code, tests, CatBoss adapter docs, and a fictional demo screenshot—never gateway services, keys, or private chats. No open-source license is attached yet; public readability is not a general grant to copy, modify, or redistribute."
           ]
         }
       ],
@@ -349,7 +351,7 @@
           "urlKey": "project-manager-maintenance"
         }
       ],
-      "sourceNote": "2026-11-25 核对公开提交 edfffac225b253e09c1e272b92c3a8bcba21a7e2、维护文档及成功 CI 45564851234；仅更新博客描述，不修改源项目、不检查私人运行资料。 / Verified the maintenance commit, guide, and successful CI; edited blog copy only, not source projects or private runtime data."
+      "sourceNote": "2026-11-30 核对公开提交 283bfd0af576da71a4dea58bc09b62d85d8d3051、README 及成功 CI 46384593385；214 项测试与源码边界检查结果由开发者更新素材提供，博客任务未重跑项目测试，未读取私人聊天、数据库或凭证。 / Verified public commit 283bfd0af576da71a4dea58bc09b62d85d8d3051, README, and passing CI run 46384593385 on 2026-11-30; the 214 test count and source-tree check figures are attributed to the release notes and were not rerun here."
     },
     {
       "slug": "ocsd",
@@ -1136,8 +1138,8 @@
     {
       "id": "health-journal-v150",
       "date": "2026-11-25",
-      "text": "知己 · 健康手记更新至 v1.6：支持导入 Apple 健康数据并与日常饮食按天对照，将导航精简为「日常记录」和「医疗档案」两大板块，并完整适配 DeepSeek 官方 API。11 月 30 日补充了存储备份、连续导入与手机端导航的稳定性修复。",
-      "textEn": "Health Journal updated to v1.6: imports Apple Health exports alongside daily meals, streamlines navigation into Daily Log and Medical Records, and adds official DeepSeek API support. Maintenance on November 30 further hardened storage, backup restore, consecutive imports, and mobile navigation.",
+      "text": "知己 · 健康手记更新至 v1.5.0：支持导入 Apple 健康数据并与日常饮食按天对照，将导航精简为「日常记录」和「医疗档案」两大板块，并完整适配 DeepSeek 官方 API。11 月 30 日补充了存储备份、连续导入与手机端导航的稳定性修复。",
+      "textEn": "Health Journal updated to v1.5.0: imports Apple Health exports alongside daily meals, streamlines navigation into Daily Log and Medical Records, and adds official DeepSeek API support. Maintenance on November 30 further hardened storage, backup restore, consecutive imports, and mobile navigation.",
       "entrySlug": "health-journal"
     },
     {
@@ -1147,6 +1149,13 @@
       "text": "新增「个人技术博客」项目介绍，记录这个网站如何通过静态生成、独立双语页面和统一链接管理组织论文、项目与笔记，并利用 GitHub Actions 检查和部署；附现有博客源码入口。",
       "textEn": "Added Personal Technical Blog, an introduction to how this site uses static generation, separate language pages, and shared links to organize papers, projects, and notes, with GitHub Actions for validation and deployment. The existing blog source is linked from the article.",
       "entrySlug": "personal-blog"
+    },
+    {
+      "id": "project-manager-2026-11-30",
+      "date": "2026-11-30",
+      "text": "项目总管更新：看板默认全展开并按「进行中优先」排序，支持暂停与已完成行内一键恢复跟进；新增只读兼容 Codex .jsonl.zst 压缩归档，并补强凭据脱敏与边界稳定性（214 项测试通过）。",
+      "textEn": "Project Manager updated: defaults to an expanded overview with active-first ordering and one-click resume from paused or completed lists; adds read-only support for compressed Codex .jsonl.zst archives and hardens credential redaction and edge-case stability (214 tests passing).",
+      "entrySlug": "project-manager"
     }
   ]
 }
