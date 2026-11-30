@@ -56,7 +56,7 @@ function updateList(updates, pageKey) {
     const text = locale === 'en' ? update.textEn : update.text;
     const message = update.entrySlug ? link(pageKey, entryKey(update.entrySlug), text) : update.url ? externalLink(update.url, text) : escapeHtml(text);
     const category = update.topicId ? link(pageKey, topicKey(update.topicId), topicLabels(update.topicId, locale).name) : labels.generalUpdate;
-    return `<li data-update-key="${escapeHtml(update.id)}"><p><span class="entry-type update-topic">${category}</span>${message}</p><time datetime="${escapeHtml(update.date)}">${escapeHtml(update.date.replaceAll('-', '.'))}</time></li>`;
+    return `<li data-update-key="${escapeHtml(update.id)}"><div class="update-meta"><time datetime="${escapeHtml(update.date)}">${escapeHtml(update.date.replaceAll('-', '.'))}</time><span class="update-topic">${category}</span></div><p class="update-body">${message}</p></li>`;
   }).join('')}</ul>`;
 }
 
@@ -336,6 +336,13 @@ function publicationInlineTag(entry) {
   return `<span class="entry-venue" lang="en"> (${url ? externalLink(url, text, 'venue-link') : escapeHtml(text)})</span>`;
 }
 
+function publicationKickerTag(entry) {
+  if (entry.topic !== 'papers' || !entry.publication) return '';
+  const text = compactVenueText(entry.publication);
+  const { url } = entry.publication;
+  return `<span class="kicker-venue" lang="en">${url ? externalLink(url, text, 'venue-link') : escapeHtml(text)}</span>`;
+}
+
 function compactPaperResourceLabel(label) {
   if (label === 'Paper PDF') return 'PDF';
   if (label === 'GitHub repository') return 'GitHub';
@@ -369,12 +376,18 @@ function entryList(entries, pageKey, showTopic = true) {
     const primaryProjectResource = entry.topic !== 'papers' && entry.resources?.length
       ? (entry.resources.find(resource => resource.url.includes('github.com')) || entry.resources[0])
       : null;
+    const bottomProjectDate = showTopic ? '' : projectDate;
     const resourcesHtml = entry.topic === 'papers' && entry.resources.length
       ? `<p class="paper-resources" lang="en">${entry.resources.map(resource => externalLink(resource.url, compactPaperResourceLabel(resource.label), 'resource-pill')).join('')}</p>`
-      : primaryProjectResource || projectDate
-        ? `<p class="entry-resources">${primaryProjectResource ? externalLink(primaryProjectResource.url, locale === 'en' ? primaryProjectResource.labelEn : primaryProjectResource.label, 'resource-pill') : ''}${projectDate}</p>`
+      : primaryProjectResource || bottomProjectDate
+        ? `<p class="entry-resources">${primaryProjectResource ? externalLink(primaryProjectResource.url, locale === 'en' ? primaryProjectResource.labelEn : primaryProjectResource.label, 'resource-pill') : ''}${bottomProjectDate}</p>`
         : '';
-    return `<li data-entry-key="${entryKey(entry.slug)}">${showTopic ? `<span class="entry-type">${escapeHtml(topicLabels(entry.topic, locale).name)}</span>` : ''}<span${entry.topic === 'papers' ? ' lang="en"' : ''}>${link(pageKey, entryRouteKey(entry), entryTitle(entry, locale), 'entry-title')}</span>${publicationInlineTag(entry)}${authorLine(entry)}<p class="entry-summary" lang="${summary.lang}">${escapeHtml(summary.text)}</p>${resourcesHtml}</li>`;
+    if (showTopic) {
+      const kickerMeta = entry.topic === 'papers' ? publicationKickerTag(entry) : projectDate;
+      const kicker = `<div class="entry-kicker"><span class="kicker-topic">${escapeHtml(topicLabels(entry.topic, locale).name)}</span>${kickerMeta ? `<span class="kicker-sep" aria-hidden="true">·</span>${kickerMeta}` : ''}</div>`;
+      return `<li data-entry-key="${entryKey(entry.slug)}">${kicker}<div class="entry-head"${entry.topic === 'papers' ? ' lang="en"' : ''}>${link(pageKey, entryRouteKey(entry), entryTitle(entry, locale), 'entry-title')}</div>${authorLine(entry)}<p class="entry-summary" lang="${summary.lang}">${escapeHtml(summary.text)}</p>${resourcesHtml}</li>`;
+    }
+    return `<li data-entry-key="${entryKey(entry.slug)}"><span${entry.topic === 'papers' ? ' lang="en"' : ''}>${link(pageKey, entryRouteKey(entry), entryTitle(entry, locale), 'entry-title')}</span>${publicationInlineTag(entry)}${authorLine(entry)}<p class="entry-summary" lang="${summary.lang}">${escapeHtml(summary.text)}</p>${resourcesHtml}</li>`;
   }).join('')}</ul>`;
 }
 
