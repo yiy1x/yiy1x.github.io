@@ -59,7 +59,7 @@ function updateList(updates, pageKey) {
     const text = locale === 'en' ? update.textEn : update.text;
     const message = update.entrySlug ? link(pageKey, entryKey(update.entrySlug), text) : update.url ? externalLink(update.url, text) : escapeHtml(text);
     const category = update.topicId ? link(pageKey, topicKey(update.topicId), topicLabels(update.topicId, locale).name) : labels.generalUpdate;
-    return `<li data-update-key="${escapeHtml(update.id)}"><p>${message}</p><div class="update-meta"><span class="update-topic">${category}</span><span class="meta-sep" aria-hidden="true">·</span><time datetime="${escapeHtml(update.date)}">${escapeHtml(update.date.replaceAll('-', '.'))}</time></div></li>`;
+    return `<li data-update-key="${escapeHtml(update.id)}"><div class="update-row"><span class="entry-type update-topic">${category}</span><p class="update-body">${message}</p></div><time datetime="${escapeHtml(update.date)}">${escapeHtml(update.date.replaceAll('-', '.'))}</time></li>`;
   }).join('')}</ul>`;
 }
 
@@ -366,26 +366,18 @@ function entryList(entries, pageKey, showTopic = true) {
   const listClass = showTopic ? 'entry-list entry-list-plain' : 'entry-list';
   return `<ul class="${listClass}">${entries.map(entry => {
     const summary = summaryFor(entry, locale);
-    const topicMeta = showTopic
-      ? `<span class="entry-topic-meta">${escapeHtml(topicLabels(entry.topic, locale).name)}</span>`
-      : '';
     const projectDate = entry.topic !== 'papers' && (entry.updatedAt || entry.publishedAt)
       ? `<span class="entry-date">${entry.updatedAt ? `${labels.updated} <time datetime="${entry.updatedAt}">${entry.updatedAt}</time>` : `<time datetime="${entry.publishedAt}">${entry.publishedAt}</time>`}</span>`
       : '';
     const primaryProjectResource = entry.topic !== 'papers' && entry.resources?.length
       ? (entry.resources.find(resource => resource.url.includes('github.com')) || entry.resources[0])
       : null;
-    const metaGroup = topicMeta && projectDate
-      ? `<span class="entry-meta-group">${topicMeta}<span class="meta-sep" aria-hidden="true">·</span>${projectDate}</span>`
-      : topicMeta || projectDate;
-    const resourcesHtml = entry.topic === 'papers'
-      ? (entry.resources.length || topicMeta
-        ? `<p class="paper-resources"><span class="resource-pills" lang="en">${entry.resources.map(resource => externalLink(resource.url, compactPaperResourceLabel(resource.label), 'resource-pill')).join('')}</span>${topicMeta}</p>`
-        : '')
-      : (primaryProjectResource || metaGroup
-        ? `<p class="entry-resources">${primaryProjectResource ? externalLink(primaryProjectResource.url, locale === 'en' ? primaryProjectResource.labelEn : primaryProjectResource.label, 'resource-pill') : ''}${metaGroup}</p>`
-        : '');
-    return `<li data-entry-key="${entryKey(entry.slug)}"><span${entry.topic === 'papers' ? ' lang="en"' : ''}>${link(pageKey, entryRouteKey(entry), entryTitle(entry, locale), 'entry-title')}</span>${publicationInlineTag(entry)}${authorLine(entry)}<p class="entry-summary" lang="${summary.lang}">${escapeHtml(summary.text)}</p>${resourcesHtml}</li>`;
+    const resourcesHtml = entry.topic === 'papers' && entry.resources.length
+      ? `<p class="paper-resources" lang="en">${entry.resources.map(resource => externalLink(resource.url, compactPaperResourceLabel(resource.label), 'resource-pill')).join('')}</p>`
+      : primaryProjectResource || projectDate
+        ? `<p class="entry-resources">${primaryProjectResource ? externalLink(primaryProjectResource.url, locale === 'en' ? primaryProjectResource.labelEn : primaryProjectResource.label, 'resource-pill') : ''}${projectDate}</p>`
+        : '';
+    return `<li data-entry-key="${entryKey(entry.slug)}">${showTopic ? `<span class="entry-type">${escapeHtml(topicLabels(entry.topic, locale).name)}</span>` : ''}<span${entry.topic === 'papers' ? ' lang="en"' : ''}>${link(pageKey, entryRouteKey(entry), entryTitle(entry, locale), 'entry-title')}</span>${publicationInlineTag(entry)}${authorLine(entry)}<p class="entry-summary" lang="${summary.lang}">${escapeHtml(summary.text)}</p>${resourcesHtml}</li>`;
   }).join('')}</ul>`;
 }
 
