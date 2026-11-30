@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir, readdir, lstat, mkdtemp, rename, rm } from 'node:fs/promises';
 import { dirname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { createSiteModel, PAGE_KEYS, LOCALES, topicKey, entryKey, noteKey, noteFolderKey, entryTitle, safeUrl } from './routes.mjs';
 import { copyFor, summaryFor, articleFor, briefTitleFor } from './i18n.mjs';
 import { analyticsSettings, analyticsPath, ANALYTICS_PRIVACY_URL, ANALYTICS_SCRIPT_URL } from './analytics.mjs';
@@ -12,6 +13,8 @@ const notesLibrary = await loadNotesLibrary(resolve(root, 'notes'));
 const model = createSiteModel(JSON.parse(await readFile(resolve(root, 'content.json'), 'utf8')), notesLibrary);
 const { content } = model;
 const analytics = analyticsSettings(JSON.parse(await readFile(resolve(root, 'analytics.json'), 'utf8')));
+const stylesSource = await readFile(resolve(root, 'styles.css'), 'utf8');
+const stylesVersion = createHash('sha256').update(stylesSource).digest('hex').slice(0, 8);
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
@@ -268,7 +271,7 @@ function page({ pageKey, title, body, description, sidebarHtml = '' }) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escapeHtml(description)}">
   <title>${escapeHtml(title)} — ${escapeHtml(siteTitle)}</title>
-  <link rel="stylesheet" href="${escapeHtml(model.asset(pageKey, 'styles.css'))}">
+  <link rel="stylesheet" href="${escapeHtml(`${model.asset(pageKey, 'styles.css')}?v=${stylesVersion}`)}">
   ${route.canonicalKey ? `<link rel="canonical" href="${escapeHtml(model.href(pageKey, model.localize(pageKey, route.locale)))}">` : ''}
   ${LOCALES.map(locale => `<link rel="alternate" hreflang="${locale}" href="${escapeHtml(model.href(pageKey, model.localize(pageKey, locale)))}">`).join('\n  ')}
   ${analyticsTag}
@@ -522,7 +525,7 @@ for (const locale of LOCALES) {
 const artifacts = new Map([
   ...pages,
   ...await Promise.all([...(notesLibrary.assets || [])].map(async ([destination, source]) => [destination, await readFile(source)])),
-  ['styles.css', await readFile(resolve(root, 'styles.css'), 'utf8')],
+  ['styles.css', stylesSource],
   ['robots.txt', 'User-agent: *\nAllow: /\n'],
   ...(model.notes.length ? [['notes-ui.js', await readFile(resolve(root, 'notes-ui.js'), 'utf8')]] : []),
   ...(analytics ? [['analytics.js', await readFile(resolve(root, 'analytics.js'), 'utf8')]] : []),
