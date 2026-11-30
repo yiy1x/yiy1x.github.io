@@ -27,14 +27,8 @@ function comparePlacement(first, second) {
   return Number(first.listPlacement === 'last') - Number(second.listPlacement === 'last');
 }
 
-function compareEntries(first, second) {
-  const yearDifference = Number(entryDate(second).slice(0, 4)) - Number(entryDate(first).slice(0, 4));
-  if (yearDifference) return yearDifference;
-  const firstAuthor = authorPriority(first);
-  const secondAuthor = authorPriority(second);
-  const priorityDifference = firstAuthor[0] - secondAuthor[0] || firstAuthor[1] - secondAuthor[1];
-  if (priorityDifference) return priorityDifference;
-  return entryDate(second).localeCompare(entryDate(first)) || first.slug.localeCompare(second.slug);
+function entrySortDate(entry, pinnedPaperDate) {
+  return pinnedPaperDate ?? entryDate(entry);
 }
 
 function text(value, field) {
@@ -237,16 +231,30 @@ export function createSiteModel(input) {
     if (entries.get(slug)?.topic !== 'papers') throw new Error(`Unknown paper order entry: ${slug}`);
     paperRanks.set(slug, paperRanks.size);
   }
+  const pinnedPaperDate = content.paperOrder.reduce((latest, slug) => {
+    const currentDate = entryDate(entries.get(slug));
+    return currentDate > latest ? currentDate : latest;
+  }, '');
+  const entryOrder = new Map(content.entries.map((entry, index) => [entry.slug, index]));
   const orderedEntries = [...content.entries].sort((first, second) => {
     const placementDifference = comparePlacement(first, second);
     if (placementDifference) return placementDifference;
     const firstRank = paperRanks.get(first.slug);
     const secondRank = paperRanks.get(second.slug);
+    if (firstRank !== undefined && secondRank !== undefined) return firstRank - secondRank;
+    const firstDate = entrySortDate(first, firstRank !== undefined ? pinnedPaperDate : null);
+    const secondDate = entrySortDate(second, secondRank !== undefined ? pinnedPaperDate : null);
+    const dateDifference = secondDate.localeCompare(firstDate);
+    if (dateDifference) return dateDifference;
     if (firstRank !== undefined || secondRank !== undefined) return (firstRank ?? paperRanks.size) - (secondRank ?? paperRanks.size);
-    return compareEntries(first, second);
+    if (first.topic === 'papers' && second.topic === 'papers') {
+      const firstAuthor = authorPriority(first);
+      const secondAuthor = authorPriority(second);
+      const priorityDifference = firstAuthor[0] - secondAuthor[0] || firstAuthor[1] - secondAuthor[1];
+      if (priorityDifference) return priorityDifference;
+    }
+    return entryOrder.get(second.slug) - entryOrder.get(first.slug);
   });
-  const homeEntries = [...content.entries].reverse().sort((first, second) =>
-    comparePlacement(first, second) || entryDate(second).localeCompare(entryDate(first)));
 
   if (content.featuredEntry != null && !entries.has(content.featuredEntry)) throw new Error(`Unknown featured entry: ${content.featuredEntry}`);
   const updateIds = new Set();
@@ -302,7 +310,6 @@ export function createSiteModel(input) {
   return Object.freeze({
     content,
     orderedEntries: Object.freeze(orderedEntries),
-    homeEntries: Object.freeze(homeEntries),
     orderedUpdates: Object.freeze(orderedUpdates),
     homeUpdates: Object.freeze(homeUpdates),
     routes: Object.freeze([...routes.values()]),

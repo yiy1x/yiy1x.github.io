@@ -52,20 +52,20 @@ test('health journal uses shared bilingual routes and project news without chang
   assert.deepEqual(model.orderedEntries.filter(entry => content.paperOrder.includes(entry.slug)).map(entry => entry.slug), content.paperOrder);
 });
 
-test('home entries put recent work first independently of the pinned paper order', () => {
+test('unified ordering puts recent work first while preserving pinned paper order across all views', () => {
   const input = structuredClone(content);
   const template = input.entries.find(entry => entry.topic === 'projects');
   input.entries.push({ ...structuredClone(template), slug: 'newest-work', publishedAt: '2099-12-31', updatedAt: '2099-12-31' });
   const before = structuredClone(input);
   const model = createSiteModel(input);
-  assert.equal(model.homeEntries[0].slug, 'newest-work');
-  assert.equal(model.orderedEntries[0].slug, input.paperOrder[0]);
+  assert.equal(model.homeEntries, undefined);
+  assert.equal(model.orderedEntries[0].slug, 'newest-work');
   assert.deepEqual(input, before);
-  assert.ok(Object.isFrozen(model.homeEntries));
+  assert.ok(Object.isFrozen(model.orderedEntries));
   assert.deepEqual(model.orderedEntries.filter(entry => input.paperOrder.includes(entry.slug)).map(entry => entry.slug), input.paperOrder);
 });
 
-test('home ordering handles partial dates and shows later-added same-day entries first', () => {
+test('unified ordering handles partial dates, pinned papers, and later-added same-day entries', () => {
   const input = structuredClone(content);
   const project = input.entries.find(entry => entry.topic === 'projects');
   delete project.updatedAt;
@@ -80,10 +80,10 @@ test('home ordering handles partial dates and shows later-added same-day entries
   input.paperOrder = ['year-only', 'month-only'];
   input.featuredEntry = null;
   input.updates = [];
-  const expected = ['same-day-a', 'same-day-z', 'month-only', 'year-only', 'undated'];
-  assert.deepEqual(createSiteModel(input).homeEntries.map(entry => entry.slug), expected);
+  const expected = ['same-day-a', 'same-day-z', 'year-only', 'month-only', 'undated'];
+  assert.deepEqual(createSiteModel(input).orderedEntries.map(entry => entry.slug), expected);
   input.entries.reverse();
-  assert.deepEqual(createSiteModel(input).homeEntries.map(entry => entry.slug), ['same-day-z', 'same-day-a', 'month-only', 'year-only', 'undated']);
+  assert.deepEqual(createSiteModel(input).orderedEntries.map(entry => entry.slug), ['same-day-z', 'same-day-a', 'year-only', 'month-only', 'undated']);
 });
 
 test('project manager uses separate translations and leads same-day homepage additions', () => {
@@ -98,11 +98,11 @@ test('project manager uses separate translations and leads same-day homepage add
   const update = model.orderedUpdates.find(update => update.entrySlug === project.slug);
   assert.equal(update.topicId, 'projects');
   assert.ok(update.text && update.textEn);
-  assert.ok(model.homeEntries.indexOf(project) < model.homeEntries.indexOf(model.entry('health-journal')));
+  assert.ok(model.orderedEntries.indexOf(project) < model.orderedEntries.indexOf(model.entry('health-journal')));
   const next = structuredClone(content);
-  const newest = next.entries.find(entry => entry.slug === model.homeEntries[0].slug);
+  const newest = next.entries.find(entry => entry.slug === model.orderedEntries[0].slug);
   next.entries.push({ ...structuredClone(newest), slug: 'next-same-day-project' });
-  assert.equal(createSiteModel(next).homeEntries[0].slug, 'next-same-day-project');
+  assert.equal(createSiteModel(next).orderedEntries[0].slug, 'next-same-day-project');
 });
 
 test('projects select complete locale-specific copy while sharing identity and resource URLs', () => {
@@ -183,7 +183,7 @@ test('personal blog introduces this site with shared resources and distinct lang
   assert.equal(update.date, entry.publishedAt);
   assert.ok(update.text && update.textEn);
   assert.equal(entry.listPlacement, 'last');
-  assert.equal(model.homeEntries.at(-1).slug, entry.slug);
+  assert.equal(model.orderedEntries.at(-1).slug, entry.slug);
   assert.equal(model.orderedEntries.filter(item => item.topic === 'projects').at(-1).slug, entry.slug);
   assert.ok(model.orderedUpdates.indexOf(update) < model.orderedUpdates.findIndex(item => item.id === 'project-manager-introduction'));
   assert.equal(update.showOnHome, false);
@@ -203,13 +203,11 @@ test('last placement survives future updates while preserving other ordering and
   const normalInput = structuredClone(input);
   normalInput.entries.find(entry => entry.slug === blog.slug).listPlacement = 'normal';
   const normal = createSiteModel(normalInput);
-  assert.equal(normal.homeEntries[0].slug, blog.slug);
-  for (const field of ['homeEntries', 'orderedEntries']) {
-    assert.equal(model[field].at(-1).slug, blog.slug);
-    assert.deepEqual(model[field].filter(entry => entry.slug !== blog.slug), normal[field].filter(entry => entry.slug !== blog.slug));
-  }
+  assert.equal(normal.orderedEntries[0].slug, blog.slug);
+  assert.equal(model.orderedEntries.at(-1).slug, blog.slug);
+  assert.deepEqual(model.orderedEntries.filter(entry => entry.slug !== blog.slug), normal.orderedEntries.filter(entry => entry.slug !== blog.slug));
   delete normalInput.entries.find(entry => entry.slug === blog.slug).listPlacement;
-  assert.deepEqual(createSiteModel(normalInput).homeEntries.map(entry => entry.slug), normal.homeEntries.map(entry => entry.slug));
+  assert.deepEqual(createSiteModel(normalInput).orderedEntries.map(entry => entry.slug), normal.orderedEntries.map(entry => entry.slug));
   for (const value of [null, '', true, 1, {}, 'first']) {
     const invalid = structuredClone(content);
     invalid.entries.find(entry => entry.slug === blog.slug).listPlacement = value;
@@ -226,10 +224,13 @@ test('both languages place the blog last in lists and keep its news only in full
     for (const page of ['index.html', 'archive/index.html', 'topics/projects/index.html']) {
       const html = await readFile(new URL(`site/${prefix}${page}`, import.meta.url), 'utf8');
       const keys = [...html.matchAll(/data-entry-key="([^"]+)"/g)].map(match => match[1]);
-      const expected = page === 'index.html' ? model.homeEntries : page === 'archive/index.html' ? model.orderedEntries : model.orderedEntries.filter(entry => entry.topic === 'projects');
+      const expected = page === 'topics/projects/index.html' ? model.orderedEntries.filter(entry => entry.topic === 'projects') : model.orderedEntries;
       assert.deepEqual(keys, expected.map(entry => entryKey(entry.slug)));
       assert.equal(keys.at(-1), entryKey('personal-blog'));
     }
+    const homeKeys = [...(await readFile(new URL(`site/${prefix}index.html`, import.meta.url), 'utf8')).matchAll(/data-entry-key="([^"]+)"/g)].map(match => match[1]);
+    const archiveKeys = [...(await readFile(new URL(`site/${prefix}archive/index.html`, import.meta.url), 'utf8')).matchAll(/data-entry-key="([^"]+)"/g)].map(match => match[1]);
+    assert.deepEqual(homeKeys, archiveKeys);
     const homepage = await readFile(new URL(`site/${prefix}index.html`, import.meta.url), 'utf8');
     assert.ok(!homepage.includes('data-update-key="personal-blog-introduction"'));
     const history = await readFile(new URL(`site/${prefix}updates/index.html`, import.meta.url), 'utf8');
@@ -295,7 +296,7 @@ test('project update dates are validated without changing original publication d
   entry.updatedAt = '2099-01-01';
   const model = createSiteModel(input);
   assert.equal(model.entry(entry.slug).publishedAt, originalDate);
-  assert.equal(model.homeEntries[0].slug, entry.slug);
+  assert.equal(model.orderedEntries[0].slug, entry.slug);
   assert.deepEqual(model.orderedEntries.filter(entry => input.paperOrder.includes(entry.slug)).map(entry => entry.slug), input.paperOrder);
   for (const value of [null, '', '2026-11', '2026-02-30', '2026-11-21', 123]) {
     const invalid = structuredClone(content);

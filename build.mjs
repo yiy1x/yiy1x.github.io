@@ -153,7 +153,7 @@ function entryList(entries, pageKey, showTopic = true) {
 
 function overviewList(pageKey) {
   const { locale } = model.route(pageKey);
-  return `<ul class="overview-list">${model.homeEntries.map(entry => {
+  return `<ul class="overview-list">${model.orderedEntries.map(entry => {
     const summary = entry.brief ? { text: locale === 'en' ? entry.brief.summary : entry.brief.summaryZh, lang: locale } : summaryFor(entry, locale);
     return `<li data-entry-key="${entryKey(entry.slug)}"><h2>${link(pageKey, entryKey(entry.slug), briefTitleFor(entry, locale))}</h2><p lang="${summary.lang}">${escapeHtml(summary.text)}</p></li>`;
   }).join('')}</ul>`;
