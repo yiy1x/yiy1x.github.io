@@ -15,6 +15,8 @@ const { content } = model;
 const analytics = analyticsSettings(JSON.parse(await readFile(resolve(root, 'analytics.json'), 'utf8')));
 const stylesSource = await readFile(resolve(root, 'styles.css'), 'utf8');
 const stylesVersion = createHash('sha256').update(stylesSource).digest('hex').slice(0, 8);
+const notesUiSource = model.notes.length ? await readFile(resolve(root, 'notes-ui.js'), 'utf8') : '';
+const notesUiVersion = notesUiSource ? createHash('sha256').update(notesUiSource).digest('hex').slice(0, 8) : '';
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
@@ -258,7 +260,7 @@ function page({ pageKey, title, body, description, sidebarHtml = '' }) {
   const friends = content.friendLinks.length ? `<aside class="side-block friend-links" aria-labelledby="friend-links-heading"><h2 id="friend-links-heading">${labels.friendLinks}</h2><ul>${content.friendLinks.map(friend => `<li>${externalLink(friend.url, friend.label)}</li>`).join('')}</ul></aside>` : '';
   const canonicalPath = model.route(model.localize(pageKey, route.locale)).path;
   const analyticsTag = analytics ? `<script defer src="${escapeHtml(model.asset(pageKey, 'analytics.js'))}" data-analytics-origin="${escapeHtml(analytics.origin)}" data-analytics-endpoint="${escapeHtml(analytics.endpoint)}" data-analytics-script="${ANALYTICS_SCRIPT_URL}" data-analytics-path="${analyticsPath(canonicalPath)}"></script>` : '';
-  const notesUiTag = notesWorkspace ? `<script defer src="${escapeHtml(model.asset(pageKey, 'notes-ui.js'))}"></script>` : '';
+  const notesUiTag = notesWorkspace ? `<script defer src="${escapeHtml(`${model.asset(pageKey, 'notes-ui.js')}?v=${notesUiVersion}`)}"></script>` : '';
   const bodyClasses = [];
   if (route.kind === 'home') bodyClasses.push('home-page');
   if (notesWorkspace) bodyClasses.push('notes-workspace');
@@ -519,7 +521,7 @@ const artifacts = new Map([
   ...await Promise.all([...(notesLibrary.assets || [])].map(async ([destination, source]) => [destination, await readFile(source)])),
   ['styles.css', stylesSource],
   ['robots.txt', 'User-agent: *\nAllow: /\n'],
-  ...(model.notes.length ? [['notes-ui.js', await readFile(resolve(root, 'notes-ui.js'), 'utf8')]] : []),
+  ...(model.notes.length ? [['notes-ui.js', notesUiSource]] : []),
   ...(analytics ? [['analytics.js', await readFile(resolve(root, 'analytics.js'), 'utf8')]] : []),
 ]);
 

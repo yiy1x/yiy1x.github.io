@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 import { resolve, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { createSiteModel, LOCALES, PAGE_KEYS, entryTitle } from './routes.mjs';
 import { copyFor, briefTitleFor } from './i18n.mjs';
 import { analyticsSettings, analyticsPath, ANALYTICS_PRIVACY_URL, ANALYTICS_SCRIPT_URL } from './analytics.mjs';
@@ -13,6 +14,9 @@ const site = resolve(root, 'site');
 const notesLibrary = await loadNotesLibrary(resolve(root, 'notes'));
 const model = createSiteModel(JSON.parse(await readFile(resolve(root, 'content.json'), 'utf8')), notesLibrary);
 const analytics = analyticsSettings(JSON.parse(await readFile(resolve(root, 'analytics.json'), 'utf8')));
+const notesUiVersion = model.notes.length
+  ? createHash('sha256').update(await readFile(resolve(root, 'notes-ui.js'), 'utf8')).digest('hex').slice(0, 8)
+  : '';
 const pages = new Map();
 const idsByPath = new Map();
 for (const route of model.routes) {
@@ -53,7 +57,7 @@ for (const route of model.routes) {
     assert.ok(!html.includes('class="analytics-notice"'), route.path);
   }
   if (isNotesWorkspace) {
-    expectedScripts.push(`<script defer src="${model.asset(route.key, 'notes-ui.js')}"></script>`);
+    expectedScripts.push(`<script defer src="${model.asset(route.key, 'notes-ui.js')}?v=${notesUiVersion}"></script>`);
   }
   assert.deepEqual(scripts, expectedScripts, route.path);
   const navigation = html.match(/<nav class="topic-navigation"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
