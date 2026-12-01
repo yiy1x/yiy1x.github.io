@@ -153,7 +153,7 @@
         {
           "title": "当前阶段与限制",
           "items": [
-            "当前状态：源码版本 v1.5.0（数据库 schema v4 与零新增依赖保持不变）。2026-12-01 界面与交互更新说明记录 158 项 Node 前端测试与 Python 3.9/3.12 各 241 项单元测试通过，并覆盖 1280×860、800×860、390×844 与 320×700 四个尺寸验证（博客维护中未重跑项目测试；公开 GitHub 仓库当前可核对最新提交为 24ddd76，12 月 1 日改动待仓库同步）。",
+            "当前状态：源码版本 v1.5.0（公开仓库最新提交 da23a51，数据库 schema v4 与零新增依赖保持不变），GitHub Actions CI 全部通过。更新说明记录 158 项 Node 前端测试与 Python 3.9/3.12 各 241 项单元测试通过，并覆盖 1280×860、800×860、390×844 与 320×700 四个尺寸验证（博客维护中未重跑项目测试）。",
             "待持续验证：不同真机导出的 Apple 健康数据差异以及真实模型的整理质量，仍需在更多实际场景下检验；将活动与饮食同日呈现仅用于回顾，不构成因果分析或健康评分。",
             "医疗边界：不用于确诊、预测患病概率、开具处方、调整用药剂量或排除急症，不替代专业医生判断。",
             "使用建议：AI 摘录与草稿应结合原始报告核对，重要医疗资料建议另存独立备份。"
@@ -200,7 +200,7 @@
         {
           "title": "Current scope and limitations",
           "items": [
-            "Status: source version v1.5.0 (SQLite schema v4 and zero new runtime dependencies unchanged). December 1 update notes report 158 Node tests, 241 Python 3.9/3.12 unit tests, and responsive checks across 1280x860, 800x860, 390x844, and 320x700 viewports (not rerun during this blog update; latest verified public GitHub commit is 24ddd76 as of 2026-12-01, pending upstream sync of the December 1 UI polish).",
+            "Status: source version v1.5.0 (verified public commit da23a51 with SQLite schema v4 and zero new runtime dependencies unchanged) with GitHub Actions passing. December 1 update notes report 158 Node tests, 241 Python 3.9/3.12 unit tests, and responsive checks across 1280x860, 800x860, 390x844, and 320x700 viewports (not rerun during this blog update).",
             "Ongoing verification: export variations across real devices and real-model output quality require continued testing. Viewing activity and meals on the same day supports personal review, not causal inference or health scoring.",
             "Medical boundary: not intended for diagnosis, disease risk prediction, prescribing, dose adjustment, or emergency exclusion, and does not replace professional medical judgment.",
             "Recommendation: verify AI extracts and drafts against original reports and keep independent backups of important medical records."
@@ -229,15 +229,15 @@
           "urlKey": "health-journal-changelog"
         }
       ],
-      "sourceNote": "2026-12-01 根据作者提供的 v1.5.0 界面与交互体验更新日志补充详情与动态（158 项 Node 测试、241 项 Python 测试与 4 尺寸响应式验证均引自更新说明，博客任务未重跑项目测试）；同日核对公开 GitHub 仓库最新提交为 24ddd76d27301143fd6d119d76a2f1d92397ebca（CI 46382095332 通过），12 月 1 日交互改版待公开仓库同步，未读取私人档案。 / Updated on 2026-12-01 from the author's v1.5.0 UI & interaction release notes (158 Node tests, 241 Python tests, and 4-viewport checks are attributed to those notes and were not rerun here); verified public GitHub HEAD on 2026-12-01 is 24ddd76d27301143fd6d119d76a2f1d92397ebca (CI 46382095332 passing), with the December 1 UI polish pending upstream repo sync."
+      "sourceNote": "2026-12-01 核对公开提交 da23a51c8149f2c3d11efdda3d3cf583ba228072 及成功 CI 46613171107，版本仍为 v1.5.0；158 项 Node 测试、241 项 Python 测试与 4 尺寸响应式验证结果由更新说明提供，博客任务未重跑项目测试，未读取私人档案。 / Verified public commit da23a51c8149f2c3d11efdda3d3cf583ba228072 and passing CI run 46613171107 on 2026-12-01 (version v1.5.0); the 158 Node tests, 241 Python tests, and 4-viewport check results are attributed to the release notes and were not rerun here."
     },
     {
       "slug": "project-manager",
       "brief": {
         "title": "项目总管",
         "titleEn": "Project Manager",
-        "summary": "Organize active Codex and Claude Code work in one local dashboard with default-expanded details, active-first ordering, live request status, and milestone timelines.",
-        "summaryZh": "把分散在 Codex 和 Claude Code 的项目整理成本地看板，默认展开全局进度、实时状态、阶段时间线和下一步行动，打开就能接着做。"
+        "summary": "Organize active Codex and Claude Code work in one local dashboard with default-expanded details, active-first ordering, live request status, and two-level milestone progress timelines.",
+        "summaryZh": "把分散在 Codex 和 Claude Code 的项目整理成本地看板，用默认全展开全局视图、实时请求状态和两层进度子时间线快速接着做。"
       },
       "topic": "projects",
       "title": "项目总管",
@@ -245,10 +245,10 @@
       "originalTitle": "Project Manager: a local dashboard for AI-assisted work",
       "relation": "个人项目",
       "publishedAt": "2026-11-22",
-      "updatedAt": "2026-11-30",
-      "sourceCheckedAt": "2026-11-30",
-      "summary": "A local-first dashboard for Codex and Claude Code featuring default-expanded overview panels, active-first priority sorting, shared live request status, milestone timelines, and read-only support for compressed Codex .jsonl.zst rollouts. Optional Codex reviews remain opt-in, and project completion is always a user decision.",
-      "summaryZh": "面向 Codex 与 Claude Code 的本地项目看板，采用默认全展开布局、进行中优先排序、共享实时请求状态、阶段时间线和结构化行动卡，支持只读兼容 Codex .jsonl.zst 压缩归档。可选自动回读默认关闭，项目是否结项始终由用户决定。",
+      "updatedAt": "2026-12-01",
+      "sourceCheckedAt": "2026-12-01",
+      "summary": "A local-first dashboard for Codex and Claude Code featuring default-expanded overview panels, active-first priority sorting, shared live request status, two-level progress timelines, and read-only support for compressed Codex .jsonl.zst rollouts. Optional Codex reviews remain opt-in, and project completion is always a user decision.",
+      "summaryZh": "面向 Codex 与 Claude Code 的本地项目看板，采用默认全展开布局、进行中优先排序、共享实时请求状态、两层进度子时间线和结构化行动卡，并支持只读兼容 Codex .jsonl.zst 压缩归档。可选自动回读默认关闭，项目是否结项始终由用户决定。",
       "sections": [
         {
           "title": "解决什么问题",
@@ -260,19 +260,19 @@
           "title": "核心功能",
           "items": [
             "白名单集中跟进与优先队列：只管理明确加入白名单的项目与聊天，按跟进中、已完成、暂不跟进分类，左侧自动隐藏当前筛选下的零值项目。项目导航、任务列表与 Claude 分组统一按「进行中优先、其余最近结束在前」排序，不把心跳或接口响应当作项目完成，系统永不自动结项。",
-            "默认全展开的全局视图：默认展开当前任务的进展、下一步、待确认条件、提醒、完整分析与全部阶段历史，任务列表和详情在宽屏与窄屏下保持同时可见；暂停和已完成列表每行可直接点击恢复跟进。右上角保留可选的「精简显示」切换，且记住用户主动收起的面板状态。",
-            "共享实时请求状态：Codex 与 Claude 共用猫老大只读 trace 增量订阅，经由 SSE 推送到前端，不靠重新调用模型来探测运行状态；断线或快照过期时会及时清除进行中标记，不显示虚假活跃状态。",
-            "阶段时间线与结构化行动卡：以比 Git 提交更粗的颗粒度记录想法、调研、决策、实现、验证与阻塞，先呈现加粗短结论与分项短句，完整原文折叠保留；同时支持按项目、标题与正文检索本机 Claude 记录。",
-            "兼容压缩归档与可选自动回读：支持在原 .jsonl 不存在时内存只读解压同名 Codex .jsonl.zst 归档，避免压缩后误报本轮出错或重复分析。自动回读默认关闭，主动开启后仅在跟进中的 Codex 聊天整轮完成时增量分析并保留游标与证据，失败不覆盖已有进度；Claude 暂不支持自动回读。"
+            "默认全展开的全局视图：默认展开当前任务的进展、下一步、待确认条件、提醒、完整分析与阶段进度，任务列表和详情在宽屏与窄屏下保持同时可见；暂停和已完成列表每行可直接点击恢复跟进。右上角保留可选的「精简显示」切换，并记住用户主动收起的面板状态。",
+            "两层进度子时间线：遵循「一个具体改进任务 = 一个主节点」准则，外层按目的和改进任务聚合，避免把提要求、改代码、跑测试、授权提交拆成一堆流水账；主节点展示进度汇总徽章，内部用按状态着色的二级进度子时间线（已完成、进行中、待确认、已阻塞）呈现具体推进步骤。时间线中的「原文与依据」默认折叠，需要溯源时随时展开。",
+            "共享实时请求状态与 Claude 检索：Codex 与 Claude 共用猫老大只读 trace 增量订阅，经由 SSE 推送到前端，不靠重新调用模型来探测运行状态；断线或快照过期时会及时清除进行中标记。同时支持按项目、标题与正文按需检索本机 Claude 记录。",
+            "兼容压缩归档与可选自动回读：支持在原 .jsonl 不存在时内存只读解压同名 Codex .jsonl.zst 归档，避免压缩后误报本轮出错或重复分析。自动回读默认关闭，开启后仅在跟进中的 Codex 聊天整轮完成时增量分析，同一改进的后续收尾轮次支持原地合并更新最近主节点；Claude 暂不支持自动回读。"
           ]
         },
         {
-          "title": "近期更新（2026-11-30）",
+          "title": "近期更新（2026-12-01）",
           "items": [
+            "两层进度子时间线与长期准则：重构自动回读与前端时间线为「主节点按改进任务聚合＋内部进度子时间线」两层结构，支持同目的跨轮原地合并（merge_recent），将「原文与依据」改为默认折叠以保持版面清爽，并沉淀 docs/timeline-guide.md 颗粒度准则。",
             "交互回归全局可见：看板默认采用全部展开布局并保持列表与详情同屏可见，暂停和已完成列表行内直接提供恢复跟进入口，兼顾信息完整与切换效率。",
             "兼容压缩聊天归档：新增只读 .jsonl.zst 解压读取模块，保留逻辑路径与原始指纹；来源缺失或解压失败时改为提示状态待核验，不再保留陈旧的失败状态。",
-            "两轮全量审计与健壮性加固：细化凭据脱敏规则，限制跨 rollout 文件的偏移查找范围，加固自动回读工具审计、Claude 来源跳过与中途暂停状态机，实现单条异常记录隔离与单次事务读取，消除 SSE 重连滞后与停服阻塞，并修复前端未知状态徽章、空时间戳、视图切换防抖与折叠偏好边界问题。",
-            "统一源码维护边界：源码开发与发布统一在关联 GitHub 的工作区完成，私人运行数据继续通过 --data-dir 原地挂载，配合提交前 Git 索引检查降低误提交敏感文件的风险。"
+            "多轮全量审计与健壮性加固：细化凭据脱敏、补齐首次开启自动回读的基线前缀对齐与跨 rollout 偏移限制，隔离单条脏记录与溢出时间戳，修复 SSE 重连滞后与停服锁清理、单次事务读取、写接口来源校验及前端防抖与折叠偏好边界问题，并在仓库 README.md 增加版本更新记录。"
           ]
         },
         {
@@ -287,10 +287,10 @@
         {
           "title": "验证情况与已知限制",
           "items": [
-            "已验证范围：2026-11-30 最新提交（06bb176）已在 GitHub Actions 双环境（Ubuntu 22.04 + Python 3.9、Ubuntu Latest + Python 3.13、Node.js 22）全部通过，更新素材记录包含 150 项 Python 测试与 78 项 Node 测试（合计 228 项合成/隔离回归测试），以及 43 个索引文件的源码边界检查（博客维护中未重跑项目测试）。",
+            "已验证范围：2026-12-01 最新提交（8aa95a7）已在 GitHub Actions 双环境（Ubuntu 22.04 + Python 3.9、Ubuntu Latest + Python 3.13、Node.js 22）全部通过，更新素材记录包含 160 项 Python 测试与 81 项 Node 测试（合计 241 项合成/隔离回归测试），以及 44 个索引文件的源码边界检查（博客维护中未重跑项目测试）。",
             "未验证边界：上述测试均基于虚构与隔离数据，验证回归行为与边界约束，不代表零缺陷，也不构成独立第三方安全或脱敏审计。",
             "环境与兼容限制：请求结束、对话整轮结束与用户验收结项是三个独立状态。Codex 适配器依赖本机 SQLite 与 rollout 格式（筛选 catboss 接入的会话），Claude 适配器读取本机 JSONL，上游格式变化时可能需要跟进适配；读取 .jsonl.zst 压缩归档要求本机 PATH 中存在 zstd 命令（普通 .jsonl 与演示模式不依赖它）。",
-            "仓库与许可说明：仓库仅包含源码、测试、猫老大接口适配说明与虚构演示截图，不包含猫老大网关服务、路由账号、密钥或私人聊天。仓库目前尚未附加开源许可证，公开可读不代表通用的复制、修改或再分发授权。"
+            "仓库与许可说明：仓库包含源码、测试、猫老大接口适配说明、时间线颗粒度准则与虚构演示截图，不包含猫老大网关服务、路由账号、密钥或私人聊天。仓库目前尚未附加开源许可证，公开可读不代表通用的复制、修改或再分发授权。"
           ]
         }
       ],
@@ -305,19 +305,19 @@
           "title": "Core features",
           "items": [
             "Allowlisted tracking and priority queues: manages only explicitly allowlisted projects and conversations across active, completed, and paused queues, hiding empty projects under the active filter. Navigation, task lists, and Claude groups sort active items first and recently finished items next; neither heartbeats nor HTTP responses mark a project complete.",
-            "Default-expanded global view: expands task progress, next steps, pending conditions, reminders, full analysis, and milestone history by default while keeping list and detail panes visible together across viewports. Paused and completed rows offer one-click resume, while an optional compact toggle remembers panels collapsed by the user.",
-            "Shared live request status: Codex and Claude share an incremental read-only CatBoss trace subscription streamed over SSE without polling models; stale or disconnected snapshots promptly clear live activity indicators.",
-            "Milestone timelines and structured action cards: records ideas, research, decisions, implementation, verification, and blockers at a coarser level than Git commits, leading with concise takeaways while keeping full source notes collapsible; local Claude records are searchable by project, title, and body.",
-            "Compressed archive support and opt-in reviews: decompresses matching Codex .jsonl.zst archives read-only in memory when original .jsonl files are archived, preserving logical paths and fingerprints without triggering duplicate analysis. Optional auto-review stays off by default, runs incrementally only after completed Codex turns, and never overwrites prior progress on failure; Claude auto-review is not supported."
+            "Default-expanded global view: expands task progress, next steps, pending conditions, reminders, full analysis, and milestone progress by default while keeping list and detail panes visible together across viewports. Paused and completed rows offer one-click resume, while an optional compact toggle remembers panels collapsed by the user.",
+            "Two-level progress timelines: groups each concrete improvement into one top-level milestone node with a progress summary badge and status-coded nested substeps (done, active, pending confirmation, blocked), keeping raw evidence collapsed by default until needed.",
+            "Shared live request status and Claude search: Codex and Claude share an incremental read-only CatBoss trace subscription streamed over SSE without polling models, clearing stale activity promptly; local Claude records remain searchable by project, title, and body.",
+            "Compressed archive support and opt-in reviews: decompresses matching Codex .jsonl.zst archives read-only in memory when original .jsonl files are archived, preserving logical paths and fingerprints. Optional auto-review stays off by default, runs incrementally after completed Codex turns, and merges follow-up wrap-up turns in place; Claude auto-review is not supported."
           ]
         },
         {
-          "title": "Recent update (2026-11-30)",
+          "title": "Recent update (2026-12-01)",
           "items": [
+            "Two-level progress timelines and guidelines: upgraded auto-review and timeline rendering to pair each improvement node with nested substeps, added in-place follow-up merging (merge_recent), collapsed evidence by default, and documented granularity guidelines in docs/timeline-guide.md.",
             "Expanded default workflow: switched the dashboard to a default-expanded layout with simultaneous list and detail visibility, plus inline resume buttons on paused and completed rows.",
             "Compressed rollout compatibility: added read-only in-memory .jsonl.zst decompression with size and timeout bounds, keeping logical offsets intact and replacing stale turn-error banners with clear verification notices when archives are unreadable.",
-            "Two full audit and hardening passes: strengthened credential redaction before truncation, scoped rollout-offset lookups to the active archive, hardened auto-review tool auditing, non-Codex source skipping, and mid-run pause states, isolated malformed records and consolidated state reads into one SQLite transaction, eliminated SSE reconnect lag and shutdown blocking, and fixed unknown badge ordering, invalid dates, view-switch debouncing, and disclosure state guards.",
-            "Unified source boundary: continues developing from a single GitHub-linked checkout while mounting private runtime data in place via --data-dir and pre-commit Git-index checks."
+            "Multi-round audit and hardening: strengthened credential redaction, baseline prefix alignment on first opt-in review, and rollout-offset bounds, isolated malformed records and timestamp overflows, fixed SSE reconnect/shutdown handling, consolidated state reads into one SQLite transaction, enforced cross-site origin checks on writes, hardened frontend debounce and disclosure guards, and added release notes to README.md."
           ]
         },
         {
@@ -332,10 +332,10 @@
         {
           "title": "Verification and known limitations",
           "items": [
-            "Verified scope: commit 06bb176 passed GitHub Actions across Ubuntu 22.04 (Python 3.9), Ubuntu Latest (Python 3.13), and Node.js 22; release notes report 150 Python tests and 78 Node tests (228 isolated regression tests total) plus source-tree boundary checks across 43 tracked files (not rerun inside this blog task).",
+            "Verified scope: commit 8aa95a7 passed GitHub Actions across Ubuntu 22.04 (Python 3.9), Ubuntu Latest (Python 3.13), and Node.js 22; release notes report 160 Python tests and 81 Node tests (241 isolated regression tests total) plus source-tree boundary checks across 44 tracked files (not rerun inside this blog task).",
             "Unverified boundaries: automated suites run on fictional and isolated data and do not guarantee zero defects or substitute for an independent security audit.",
             "Environment and format compatibility: request completion, turn completion, and user acceptance remain distinct states. Adapters rely on local Codex SQLite/rollout and Claude JSONL formats that may require updates after upstream changes; reading .jsonl.zst archives requires zstd on PATH (plain .jsonl and demo mode do not).",
-            "Repository and licensing: the public repository includes code, tests, CatBoss adapter docs, and a fictional demo screenshot—never gateway services, keys, or private chats. No open-source license is attached yet; public readability is not a general grant to copy, modify, or redistribute."
+            "Repository and licensing: the public repository includes code, tests, CatBoss adapter docs, timeline granularity guidelines, and a fictional demo screenshot—never gateway services, keys, or private chats. No open-source license is attached yet; public readability is not a general grant to copy, modify, or redistribute."
           ]
         }
       ],
@@ -351,7 +351,7 @@
           "urlKey": "project-manager-maintenance"
         }
       ],
-      "sourceNote": "2026-11-30 核对公开提交 06bb176090611aeb04aa9bb5a3e11c6d2278c594（含 283bfd0af576da71a4dea58bc09b62d85d8d3051）及成功 CI 46400256144；228 项测试与源码边界检查结果由开发者更新素材提供，博客任务未重跑项目测试，未读取私人聊天、数据库或凭证。 / Verified public commit 06bb176090611aeb04aa9bb5a3e11c6d2278c594 (following 283bfd0af576da71a4dea58bc09b62d85d8d3051) and passing CI run 46400256144 on 2026-11-30; the 228 test count and source-tree check figures are attributed to the release notes and were not rerun here."
+      "sourceNote": "2026-12-01 核对公开提交 8aa95a7257fa484fe20c85adf712e1a00b2ba65c（含 283bfd0、06bb176、f9dbc95）及成功 CI 46612770615；241 项测试与源码边界检查结果由开发者更新素材提供，博客任务未重跑项目测试，未读取私人聊天、数据库或凭证。 / Verified public commit 8aa95a7257fa484fe20c85adf712e1a00b2ba65c (following 283bfd0, 06bb176, f9dbc95) and passing CI run 46612770615 on 2026-12-01; the 241 test count and source-tree check figures are attributed to the release notes and were not rerun here."
     },
     {
       "slug": "ocsd",
@@ -1163,6 +1163,13 @@
       "text": "知己 · 健康手记 v1.5.0 界面与交互更新：将日常手记拆分为「每日手记 / 近期回顾 / 餐单参考」三页签，当天记录集成症状与用药小卡并在窄屏支持分区切换；医疗档案新增新手引导、原件左右分栏对照摘录与化验指标参考区间带，并收拢了重复横幅提示。",
       "textEn": "Health Journal v1.5.0 UI & workflow refresh: splits daily tracking into Daily Journal, Recent Review, and Meal Reference tabs, integrates a same-day symptoms and medications card with narrow-screen section tabs, adds onboarding, split-pane document transcription, and lab reference range bands in Medical Records, and consolidates repetitive banners.",
       "entrySlug": "health-journal"
+    },
+    {
+      "id": "project-manager-2026-12-01",
+      "date": "2026-12-01",
+      "text": "项目总管更新：阶段时间线升级为「改进任务主节点 + 内部进度子时间线」两层结构，支持同目的跨轮原地合并并默认折叠原文依据；配合默认全展开全局视图、进行中优先排序与只读兼容 Codex .jsonl.zst 压缩归档，多线推进时更好接续上下文。",
+      "textEn": "Project Manager updated: upgrades milestone timelines to a two-level structure pairing each concrete improvement with nested progress substeps, in-place merging for follow-up turns, and default-collapsed evidence, alongside the default-expanded overview, active-first ordering, and read-only Codex .jsonl.zst archive support.",
+      "entrySlug": "project-manager"
     }
   ]
 }
