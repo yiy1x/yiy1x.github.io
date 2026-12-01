@@ -46,6 +46,7 @@ See [the notebook maintenance guide](docs/NOTES.md) for folders, Markdown metada
 - Default coalescing window: 7 calendar days for minor updates to the same project. Within that window, append a dated bilingual maintenance note to the latest relevant news record, preserving its ID, original date and earlier milestone; do not create a second item or change dates to force it to the top.
 - Outside the window, or after a longer quiet period, add one dated bilingual summary for the current batch of minor changes. If only a month is known, ask for the event date instead of inventing a precise interval.
 - A substantial new capability or release can have its own news item even within the window. Preserve all older entries; never retrospectively suppress history. Record project details with `updatedAt` independently of whether news is merged or added.
+- Write news copy in natural, concise human prose focused on outcomes and visible changes; do not append AI-report-style test counts (such as "(228 tests passing)") in news items—keep verification details in the project detail page.
 - Changing the 7-day editorial convention requires a deliberate decision, not ad hoc per-page behavior. Both locales and the full history use the same news records and global links.
 
 ## Deployment workflow

@@ -1153,8 +1153,8 @@
     {
       "id": "project-manager-2026-11-30",
       "date": "2026-11-30",
-      "text": "项目总管更新：看板默认全展开并按「进行中优先」排序，支持暂停与已完成行内一键恢复跟进；新增只读兼容 Codex .jsonl.zst 压缩归档，并完成两轮全量审计与边界加固（228 项测试通过）。",
-      "textEn": "Project Manager updated: defaults to an expanded overview with active-first ordering and one-click resume from paused or completed lists; adds read-only support for compressed Codex .jsonl.zst archives and completes two rounds of audit and boundary hardening (228 tests passing).",
+      "text": "项目总管更新：看板默认全展开并按「进行中优先」排序，支持暂停与已完成行内一键恢复跟进；新增只读兼容 Codex .jsonl.zst 压缩归档，并完成两轮全量审计与边界加固。",
+      "textEn": "Project Manager updated: defaults to an expanded overview with active-first ordering and one-click resume from paused or completed lists; adds read-only support for compressed Codex .jsonl.zst archives and completes two rounds of audit and boundary hardening.",
       "entrySlug": "project-manager"
     }
   ]
