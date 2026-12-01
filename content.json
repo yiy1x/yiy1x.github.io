@@ -100,8 +100,8 @@
       "brief": {
         "title": "知己 · 健康手记",
         "titleEn": "Health Journal",
-        "summary": "A local personal health journal for organizing medical records alongside Apple Health exports and daily meals by date.",
-        "summaryZh": "本地运行的个人健康档案，集中整理病历与检查单，并将日常饮食与 Apple 健康导出记录按天并排查看。"
+        "summary": "A local personal health journal that pairs daily meals, Apple Health exports, and symptoms with medical records and lab trends.",
+        "summaryZh": "本地运行的个人健康档案，按天整理饮食、Apple 健康记录与症状用药，并支持原件分栏摘录与化验指标参考区间查看。"
       },
       "topic": "projects",
       "title": "知己 · 健康手记",
@@ -109,10 +109,10 @@
       "originalTitle": "Health Journal",
       "relation": "个人项目",
       "publishedAt": "2026-11-22",
-      "updatedAt": "2026-11-30",
-      "sourceCheckedAt": "2026-11-30",
-      "summary": "A Chinese-first, local personal health record tool. Version 1.5.0 places Apple Health ZIP/XML exports alongside daily meals by date, consolidates 12 sidebar links into Daily Log and Medical Records, adds native DeepSeek API support, and hardens concurrency, storage, and UI copy. Data stays local, AI calls require confirmation each time, and the tool does not diagnose or prescribe.",
-      "summaryZh": "本地运行、中文界面的个人健康记录工具。v1.5.0 支持按天对照 Apple 健康导出的步数、睡眠与实际饮食，将原先 12 个平铺入口精简为「日常记录」和「医疗档案」两大板块，补齐 DeepSeek 官方 API 适配，并对存储、并发状态与界面文案做了多轮加固。数据保存在本地，AI 分析需逐次确认，不用于诊断或开药。",
+      "updatedAt": "2026-12-01",
+      "sourceCheckedAt": "2026-12-01",
+      "summary": "A Chinese-first, local personal health record tool. Version 1.5.0 separates same-day logging from multi-day reviews across Daily Journal, Recent Review, and Meal Reference tabs, integrates a same-day symptoms and medications card, adds split-pane document transcription and lab reference bands, and includes official DeepSeek API support. Data stays local, AI calls require confirmation each time, and the tool does not diagnose or prescribe.",
+      "summaryZh": "本地运行、中文界面的个人健康记录工具。v1.5.0 将日常记录拆分为「每日手记 / 近期回顾 / 餐单参考」三页签，当天视图并排呈现四餐、Apple 健康活动四格与症状用药小卡；医疗档案支持原件左右分栏对照摘录与化验指标参考区间可视化，并内置 DeepSeek 官方 API 适配。数据保存在本地，AI 分析需逐次确认，不用于诊断或开药。",
       "sections": [
         {
           "title": "解决什么问题",
@@ -124,9 +124,9 @@
         {
           "title": "主要特点",
           "items": [
-            "日常手记与独立记餐：按天并排展示三餐、加餐与当天的步数、睡眠、心率及步行距离。可以直接记一餐并关联照片，无需先生成餐单，也不依赖 AI。",
-            "Apple 健康导入：流式解析官方 ZIP/XML 导出文件，覆盖 18 类日常指标。支持先预览再勾选指标和日期入库；不同设备来源不直接相加，缺失数据保持留空。",
-            "精简后的双板块导航：将原先 12 个平铺入口收拢为「日常记录」（日常手记、AI 助理）与「医疗档案」（档案总览、诊疗与资料、就医摘要），「设置与模型」收至底部，原有 12 个路由和书签保持兼容。",
+            "当天记录与多天回顾分离：日常记录拆分为「每日手记 / 近期回顾 / 餐单参考」。宽屏下「每日手记」左侧展示紧凑四餐卡片（支持行内记餐、近 7 天常用词条快捷填入与照片缩略图），右侧展示 2×2 活动四格与同日「症状与用药」小卡；宽度不超过 960px 时自动切换为饮食 / 活动 / 症状用药三段视图并保留未保存草稿。",
+            "Apple 健康导入：流式解析官方 ZIP/XML 导出文件，覆盖 18 类日常指标。支持先预览再勾选指标和日期入库；多天趋势图、筛选、回顾 TXT 导出与导入批次管理统一归入「近期回顾」，不同设备来源不直接相加，缺失数据保持留空。",
+            "医疗档案与原件分栏对照：将原先 12 个平铺入口收拢为「日常记录」与「医疗档案」两大板块，动作统一命名为「上传资料」与「手动记录」。支持本地 JPG/PNG/TXT 原件直接预览，手动摘录关联原件时自动开启左右分栏对照视图，同时提供化验指标趋势参考区间带与单次刻度条。",
             "可选 AI 助理与 DeepSeek 适配：内置 DeepSeek 官方预设（deepseek-flash 支持图文，deepseek-v4-pro 面向纯文字），同时支持 OpenAI、百炼、硅基流动、自定义 API 及本地 Codex。每次发送前都会展示外发内容并等待确认，生成结果仅作为草稿。",
             "本地备份与手机资料版：桌面端采用 SQLite 与附件目录保存数据，支持 schema v4 与备份恢复；手机端提供独立的加密资料版，方便外出拍照归档，再与桌面端手动互传。"
           ]
@@ -134,18 +134,18 @@
         {
           "title": "v1.5.0 更新内容",
           "items": [
-            "信息架构精简：根据试用反馈，将 12 个侧边栏入口整合为「日常记录」和「医疗档案」，页内通过子标签切换；模型配置移至底部，默认展示常用 API Key 表单，本地 Codex 按需展开。",
-            "日常手记与 Apple 健康导入：整合了同日合并的 Apple 健康 ZIP/XML 导入与独立记餐功能，支持照片关联与按日回顾（不涉及 Apple ID 或 iCloud，也不是实时 HealthKit 同步）。",
-            "DeepSeek 官方 API 适配：新增官方预设，规范化纯文字消息格式，关闭默认思考模式并启用 JSON 输出与 120 秒超时，同时细化了 402 余额不足、404 模型名错误与空响应提示。",
-            "稳定性与界面打磨：排查了前后端并发锁、嵌套数据库连接、删除记录后的越界与空值状态，以及数据来源失效时的自动重置；全站统一为松绿/灰白配色，精简了界面文案并修正手机窄屏排版。",
-            "11 月 30 日边界修复（24ddd76）：消除原件合并时的嵌套数据库连接，把 AI 草稿纳入原件引用计数，并为 ZIP 备份恢复增加流式解压字节上限；支持连续导入 Apple 健康数据、趋势筛选失败时保留用户输入；切换模型服务商自动重置旧模型与图片能力勾选项并放宽 JSON 输出容错；补全手机窄屏对「档案总览」与「就医摘要」的直达入口，并修正手机随记长标题截断 emoji 导致的报错。"
+            "12 月 1 日界面与交互重构：日常手记拆分为「每日手记 / 近期回顾 / 餐单参考」三页签，当天记录与多天回顾各司其职；活动区下方集成复用底层档案的「症状与用药」小卡（非服药打卡，不做漏服推断），急症提醒固定置于分区切换之外始终可见。",
+            "医疗档案减负与可视化：空档案提供新手起步清单，动作命名统一为「上传资料 / 手动记录」；合并重复文件列表，新增原件左右分栏对照摘录、化验趋势参考区间带与单次指标刻度条，并收拢重复横幅提示为页面底部安静的折叠说明（保留全部关键安全确认）。",
+            "信息架构精简与 DeepSeek 适配：根据试用反馈将 12 个侧边栏入口收拢为「日常记录」和「医疗档案」，新增 DeepSeek 官方预设，规范化纯文字消息格式、JSON 输出与 402/404/422 报错提示。",
+            "日常手记与 Apple 健康导入：整合 Apple 健康 ZIP/XML 导入与独立记餐功能，支持照片关联与按日回顾（不涉及 Apple ID 或 iCloud，也不是实时 HealthKit 同步）。",
+            "11 月 30 日稳定性修复（24ddd76）：消除原件合并时的嵌套数据库连接，把 AI 草稿纳入原件引用计数，并为 ZIP 备份恢复增加流式解压字节上限；支持连续导入 Apple 健康数据、服务商切换自动重置旧配置、补齐手机窄屏全入口导航与 emoji 截断安全。"
           ]
         },
         {
           "title": "技术与隐私",
           "items": [
             "技术栈：Python 标准库、SQLite 与原生 HTML/CSS/JavaScript，无前端构建步骤，仅在本地运行。",
-            "数据存储：桌面端文字和设备样本保存在本地 SQLite，照片存于附件目录，而非浏览器缓存；桌面数据库、ZIP 备份与互传包未做应用层加密，手机资料库与手机备份均已加密。",
+            "数据存储：桌面端文字和设备样本保存在本地 SQLite，照片存于附件目录，而非浏览器缓存；桌面数据库、ZIP 备份与互传包未做应用层加密，建议开启系统磁盘加密并定期备份；手机资料库与手机备份均已加密。",
             "网络边界：日常记录、检索与趋势查看完全离线；仅在主动触发 AI 分析并确认外发内容后，才会向所选模型接口发送数据。手机端目前不调用模型。",
             "博客边界：个人博客仅展示项目介绍与源码链接，不托管健康档案，也不运行医疗后端。"
           ]
@@ -153,7 +153,7 @@
         {
           "title": "当前阶段与限制",
           "items": [
-            "当前状态：源码版本 v1.5.0（公开仓库最新提交 24ddd76，含 11 月 25 日改版与 11 月 30 日稳定性修复）。跨平台 GitHub Actions 6/6 通过，更新日志记录 367 项自动化回归通过（博客维护中未重跑项目测试）。",
+            "当前状态：源码版本 v1.5.0（数据库 schema v4 与零新增依赖保持不变）。2026-12-01 界面与交互更新说明记录 158 项 Node 前端测试与 Python 3.9/3.12 各 241 项单元测试通过，并覆盖 1280×860、800×860、390×844 与 320×700 四个尺寸验证（博客维护中未重跑项目测试；公开 GitHub 仓库当前可核对最新提交为 24ddd76，12 月 1 日改动待仓库同步）。",
             "待持续验证：不同真机导出的 Apple 健康数据差异以及真实模型的整理质量，仍需在更多实际场景下检验；将活动与饮食同日呈现仅用于回顾，不构成因果分析或健康评分。",
             "医疗边界：不用于确诊、预测患病概率、开具处方、调整用药剂量或排除急症，不替代专业医生判断。",
             "使用建议：AI 摘录与草稿应结合原始报告核对，重要医疗资料建议另存独立备份。"
@@ -171,9 +171,9 @@
         {
           "title": "Key features",
           "items": [
-            "Daily journal and standalone meal logging: review meals alongside daily steps, sleep, heart rate, and walking distance. Meals and photos can be logged directly without creating a meal plan or calling AI.",
-            "Apple Health import: streams official ZIP/XML exports covering 18 daily metrics, with preview and metric/date selection before saving. Multiple device sources are not automatically summed, and missing values stay blank.",
-            "Streamlined navigation: consolidates 12 flat sidebar items into Daily Log (Daily Journal, AI Assistant) and Medical Records (Overview, Visits & Files, Visit Summary), with Settings & Models placed at the bottom. All 12 original routes remain compatible.",
+            "Separated daily logging and multi-day review: splits daily tracking into Daily Journal, Recent Review, and Meal Reference. On wide screens, Daily Journal pairs compact meal cards (with inline logging, 7-day quick terms, and photo thumbnails) beside a 2x2 activity grid and a same-day Symptoms & Medications card; below 960px, a three-section switcher keeps unsaved meal drafts intact.",
+            "Apple Health import: streams official ZIP/XML exports covering 18 daily metrics with preview and selective saving. Multi-day charts, filters, TXT review export, and import batch management live in Recent Review, without summing across distinct device sources.",
+            "Medical records with split-pane transcription: consolidates 12 flat sidebar links into Daily Log and Medical Records, clarifies actions as Upload Documents and Manual Entry, previews local JPG/PNG/TXT files inline, opens side-by-side transcription next to linked originals, and displays lab reference range bands and single-value scales.",
             "Opt-in AI with DeepSeek support: includes an official DeepSeek preset (deepseek-flash for text and images, deepseek-v4-pro for text) alongside OpenAI, Bailian, SiliconFlow, custom APIs, and local Codex. Every cloud request displays its payload for confirmation, and generated output remains a draft.",
             "Local backups and encrypted mobile vault: desktop data is stored in local SQLite and an attachments folder with schema v4 backup and restore; the standalone mobile vault encrypts records in the browser for capturing documents away from the desk and transferring them manually."
           ]
@@ -181,18 +181,18 @@
         {
           "title": "What changed in v1.5.0",
           "items": [
-            "Navigation consolidation: informed by early user feedback, grouped 12 sidebar links into Daily Log and Medical Records with in-page sub-tabs, and moved model settings to the bottom with API key fields visible by default and local Codex collapsible.",
-            "Daily journal and Apple Health import: integrates the same-day Apple Health ZIP/XML import and standalone meal logging with photo references (no Apple ID, iCloud access, or live HealthKit sync).",
-            "Official DeepSeek API support: added the DeepSeek preset, normalized plain-text message content, disabled default thinking mode with json_object output and a 120-second timeout, and added specific error guidance for HTTP 402, 404, 422, and empty responses.",
-            "Reliability and UI polish: tightened backend concurrency locks, removed nested database connections in FoodJournal.save, added missing-item and stale-source recovery in the frontend, unified the pine-green palette, refined UI copy, and fixed narrow-screen layouts.",
-            "November 30 maintenance fixes (24ddd76): removed nested SQLite connections during attachment merging, included AI drafts in attachment reference counts, and added streaming byte limits on ZIP backup restore; enabled consecutive Apple Health imports without false 409 conflicts and preserved trend filters on error; cleared stale model settings on provider switch and broadened JSON response parsing; added mobile sub-tab access to Overview and Visit Summary, and switched mobile note title truncation to Unicode code points for emoji safety."
+            "December 1 UI and workflow overhaul: split daily tracking into Daily Journal, Recent Review, and Meal Reference tabs, added a same-day Symptoms & Medications card backed by existing medical records (not a daily pill-tracking checklist), and pinned unresolved emergency alerts outside section tabs.",
+            "Streamlined medical records and lab visuals: added an onboarding checklist for empty archives, unified Upload Documents and Manual Entry actions, deduplicated file lists, added side-by-side document transcription, lab trend reference bands, and single-value scales, and replaced repetitive banners with quiet footer disclosures while keeping all safety confirmations.",
+            "Navigation consolidation and DeepSeek support: grouped 12 sidebar items into Daily Log and Medical Records, added the official DeepSeek preset with normalized plain-text payloads, JSON output, and specific HTTP 402/404/422 guidance.",
+            "Apple Health import and standalone meal logging: streams official ZIP/XML exports alongside daily meals and photos without Apple ID, iCloud access, or live HealthKit sync.",
+            "November 30 stability fixes (24ddd76): removed nested SQLite connections during attachment merging, counted AI drafts in attachment references, enforced streaming byte limits on ZIP restores, enabled consecutive imports, cleared stale provider settings on switch, and hardened mobile navigation and emoji title truncation."
           ]
         },
         {
           "title": "Technology and privacy",
           "items": [
             "Stack: Python standard library, SQLite, and vanilla HTML/CSS/JavaScript with no frontend build step, running locally.",
-            "Storage: desktop records and device samples live in local SQLite and photos in an attachments directory rather than browser cache. Desktop databases, ZIP backups, and transfer packages are not application-layer encrypted; the mobile vault and its backups are encrypted.",
+            "Storage: desktop records and device samples live in local SQLite and photos in an attachments directory rather than browser cache. Desktop databases, ZIP backups, and transfer packages are not application-layer encrypted (OS disk encryption and regular backups are recommended); the mobile vault and its backups are encrypted.",
             "Network boundary: routine logging, search, and trends work offline. Data is sent to a model provider only when an AI action is initiated and confirmed; the mobile vault makes no model calls.",
             "Blog boundary: this blog only presents the project overview and links to the source repository; it hosts no health data or backend service."
           ]
@@ -200,7 +200,7 @@
         {
           "title": "Current scope and limitations",
           "items": [
-            "Status: source version v1.5.0 (verified public commit 24ddd76, including the November 25 refresh and November 30 stability fixes). Cross-platform GitHub Actions passed 6/6, and the release notes report 367 passing automated tests (not rerun during this blog update).",
+            "Status: source version v1.5.0 (SQLite schema v4 and zero new runtime dependencies unchanged). December 1 update notes report 158 Node tests, 241 Python 3.9/3.12 unit tests, and responsive checks across 1280x860, 800x860, 390x844, and 320x700 viewports (not rerun during this blog update; latest verified public GitHub commit is 24ddd76 as of 2026-12-01, pending upstream sync of the December 1 UI polish).",
             "Ongoing verification: export variations across real devices and real-model output quality require continued testing. Viewing activity and meals on the same day supports personal review, not causal inference or health scoring.",
             "Medical boundary: not intended for diagnosis, disease risk prediction, prescribing, dose adjustment, or emergency exclusion, and does not replace professional medical judgment.",
             "Recommendation: verify AI extracts and drafts against original reports and keep independent backups of important medical records."
@@ -229,7 +229,7 @@
           "urlKey": "health-journal-changelog"
         }
       ],
-      "sourceNote": "2026-11-30 核对公开提交 24ddd76d27301143fd6d119d76a2f1d92397ebca、pyproject.toml、README、CHANGELOG 及成功 CI 46382095332，确认当前源码版本为 v1.5.0；367 项自动化回归由开发者更新日志提供，博客任务未重跑项目测试，也未读取私人档案。 / Verified public commit 24ddd76d27301143fd6d119d76a2f1d92397ebca, pyproject.toml, README, CHANGELOG, and passing CI run 46382095332 on 2026-11-30, confirming source version v1.5.0; the 367 passing tests are reported in the release notes and were not rerun here."
+      "sourceNote": "2026-12-01 根据作者提供的 v1.5.0 界面与交互体验更新日志补充详情与动态（158 项 Node 测试、241 项 Python 测试与 4 尺寸响应式验证均引自更新说明，博客任务未重跑项目测试）；同日核对公开 GitHub 仓库最新提交为 24ddd76d27301143fd6d119d76a2f1d92397ebca（CI 46382095332 通过），12 月 1 日交互改版待公开仓库同步，未读取私人档案。 / Updated on 2026-12-01 from the author's v1.5.0 UI & interaction release notes (158 Node tests, 241 Python tests, and 4-viewport checks are attributed to those notes and were not rerun here); verified public GitHub HEAD on 2026-12-01 is 24ddd76d27301143fd6d119d76a2f1d92397ebca (CI 46382095332 passing), with the December 1 UI polish pending upstream repo sync."
     },
     {
       "slug": "project-manager",
@@ -1156,6 +1156,13 @@
       "text": "项目总管更新：看板默认全展开并按「进行中优先」排序，支持暂停与已完成行内一键恢复跟进；新增只读兼容 Codex .jsonl.zst 压缩归档，并完成两轮全量审计与边界加固。",
       "textEn": "Project Manager updated: defaults to an expanded overview with active-first ordering and one-click resume from paused or completed lists; adds read-only support for compressed Codex .jsonl.zst archives and completes two rounds of audit and boundary hardening.",
       "entrySlug": "project-manager"
+    },
+    {
+      "id": "health-journal-2026-12-01",
+      "date": "2026-12-01",
+      "text": "知己 · 健康手记 v1.5.0 界面与交互更新：将日常手记拆分为「每日手记 / 近期回顾 / 餐单参考」三页签，当天记录集成症状与用药小卡并在窄屏支持分区切换；医疗档案新增新手引导、原件左右分栏对照摘录与化验指标参考区间带，并收拢了重复横幅提示。",
+      "textEn": "Health Journal v1.5.0 UI & workflow refresh: splits daily tracking into Daily Journal, Recent Review, and Meal Reference tabs, integrates a same-day symptoms and medications card with narrow-screen section tabs, adds onboarding, split-pane document transcription, and lab reference range bands in Medical Records, and consolidates repetitive banners.",
+      "entrySlug": "health-journal"
     }
   ]
 }

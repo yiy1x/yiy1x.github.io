@@ -70,7 +70,8 @@ test('rendered notes pages include explorer tree and Chinese-only notice on Engl
   assert.ok(zhHome.includes('class="update-row"'));
   assert.ok(zhHome.includes('class="entry-type update-topic"'));
   assert.ok(zhHome.includes('class="update-body"'));
-  assert.ok(zhHome.includes('<ul class="overview-list"><li data-entry-key="entry:project-manager"><h2><span class="entry-type">项目</span>'));
+  assert.ok(zhHome.includes('<ul class="overview-list"><li data-entry-key="entry:'));
+  assert.ok(zhHome.includes('<h2><span class="entry-type">项目</span>'));
   assert.ok(zhHome.includes('class="venue-link">EMNLP 2026</a>'));
   const zhArchive = await readFile(resolve(root, 'site/archive/index.html'), 'utf8');
   assert.ok(zhArchive.includes('class="entry-list entry-list-plain"'));

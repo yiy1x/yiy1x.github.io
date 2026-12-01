@@ -317,9 +317,10 @@ test('v1.5.0 news aligns with upstream version while manager update adds a post-
   const manager = model.entry('project-manager');
   assert.equal(health.publishedAt, '2026-11-22');
   assert.equal(manager.publishedAt, '2026-11-22');
-  assert.equal(health.updatedAt, '2026-11-30');
+  assert.equal(health.updatedAt, '2026-12-01');
   assert.equal(manager.updatedAt, '2026-11-30');
-  assert.equal(model.orderedEntries[0].slug, manager.slug);
+  assert.equal(model.orderedEntries[0].slug, health.slug);
+  assert.equal(model.orderedEntries[1].slug, manager.slug);
   const recent = model.orderedUpdates.find(update => update.id === 'health-journal-v150');
   assert.equal(recent.entrySlug, health.slug);
   assert.equal(recent.date, '2026-11-25');
@@ -331,11 +332,12 @@ test('v1.5.0 news aligns with upstream version while manager update adds a post-
   assert.match(recent.textEn, /DeepSeek/);
   assert.match(recent.textEn, /November 30/);
   assert.ok(!JSON.stringify(health).includes('1.6'));
-  assert.equal(model.orderedUpdates.filter(update => update.entrySlug === health.slug).length, 2);
+  assert.equal(model.orderedUpdates.filter(update => update.entrySlug === health.slug).length, 3);
   assert.equal(model.homeUpdates.filter(update => update.entrySlug === health.slug).length, 1);
-  assert.equal(model.homeUpdates[0].id, 'project-manager-2026-11-30');
-  assert.equal(model.homeUpdates[1].id, 'health-journal-v150');
+  assert.equal(model.homeUpdates[0].id, 'health-journal-2026-12-01');
+  assert.equal(model.homeUpdates[1].id, 'project-manager-2026-11-30');
   assert.ok(!model.homeUpdates.some(update => update.id === 'health-journal-introduction'));
+  assert.ok(!model.homeUpdates.some(update => update.id === 'health-journal-v150'));
   assert.equal(model.orderedUpdates.filter(update => update.entrySlug === manager.slug).length, 2);
   assert.equal(model.homeUpdates.filter(update => update.entrySlug === manager.slug).length, 1);
   assert.ok(!model.homeUpdates.some(update => update.id === 'project-manager-introduction'));
@@ -344,7 +346,7 @@ test('v1.5.0 news aligns with upstream version while manager update adds a post-
   assert.equal(maintenance.date, '2026-11-22');
   assert.match(maintenance.text, /11 月 25 日/);
   for (const [prefix, label] of [['', '更新于'], ['en/', 'Updated']]) {
-    for (const [slug, updated] of [[health.slug, '2026-11-30'], [manager.slug, '2026-11-30']]) {
+    for (const [slug, updated] of [[health.slug, '2026-12-01'], [manager.slug, '2026-11-30']]) {
       const html = await readFile(new URL(`site/${prefix}posts/${slug}/index.html`, import.meta.url), 'utf8');
       assert.ok(html.includes('<time datetime="2026-11-22">2026-11-22</time>'));
       assert.ok(html.includes(`${label} <time datetime="${updated}">${updated}</time>`));
