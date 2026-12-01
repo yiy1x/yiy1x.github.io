@@ -63,11 +63,11 @@
     {
       "id": "papers",
       "name": "论文",
-      "description": "AI Agent 方向论文。",
+      "description": "已发表论文与在研预印本，涵盖 AI Agent、大模型后训练与法律人工智能。",
       "empty": "暂无论文条目。",
       "en": {
         "name": "Papers",
-        "description": "Papers on AI agents.",
+        "description": "Published papers and preprints on AI agents, LLM post-training, and AI for law.",
         "empty": "No paper entries yet."
       }
     },
