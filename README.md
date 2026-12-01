@@ -19,6 +19,8 @@ Open http://127.0.0.1:8876/ for Chinese or http://127.0.0.1:8876/en/ for English
 
 ## Content maintenance
 
+See [the maintenance & handoff guide](docs/MAINTENANCE.md) for the full editorial workflow, finalized visual conventions, release pitfalls, and new-chat handoff template, and [the notebook guide](docs/NOTES.md) for Markdown notes under `notes/`.
+
 - Edit `content.json` for papers, projects, links, and news; edit Markdown under `notes/` for notebook articles. Never edit generated HTML in `site/`.
 - `links` is the central registry for external URLs. Reuse `urlKey`, `githubKey`, and `authorSourceKey` instead of repeating URLs.
 - Article slugs and topic IDs are stable URL identities. Titles and labels can change without changing those identities.
@@ -48,7 +50,7 @@ See [the notebook maintenance guide](docs/NOTES.md) for folders, Markdown metada
 
 ## Deployment workflow
 
-GitHub Pages uses the workflow in `.github/workflows/pages.yml`. Changes pushed to `main` build and validate the site, then publish only the generated `site/` directory. Pull requests run the same build and validation without publishing. The workflow can also be run manually from Actions.
+GitHub Pages uses the workflow in `.github/workflows/pages.yml`. Changes pushed to `main` build and validate the site, then publish only the generated `site/` directory. Pull requests run the same build and validation without publishing. The workflow can also be run manually from Actions. Built pages reference `styles.css` and `notes-ui.js` with build-time SHA-256 content hashes (`?v=...`) so style and interaction updates refresh immediately.
 
 The public site uses static HTML and CSS without external fonts. Optional GoatCounter analytics is disabled until configured; navigation and content do not depend on JavaScript. This repository does not host paper PDFs or datasets; resource links point to their original sources.
 
