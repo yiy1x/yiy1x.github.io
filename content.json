@@ -409,21 +409,21 @@
       ],
       "authorSourceKey": "ocsd-pdf",
       "relation": "自己的论文",
-      "publishedAt": null,
+      "publishedAt": "2026-12-02",
       "publication": {
-        "status": "preprint",
-        "venue": "arXiv",
-        "year": 2026,
+        "status": "accepted",
+        "venue": "AAAI",
+        "year": 2027,
         "urlKey": "ocsd-paper"
       },
-      "sourceCheckedAt": "2026-11-13",
+      "sourceCheckedAt": "2026-12-02",
       "summary": "OCSD contrasts structurally matched replay views with and without future observations to isolate observation-specific supervision. It uses the resulting residual to modulate token-level GRPO updates at high-uncertainty steps while preserving the trajectory-level update direction.",
       "summaryZh": "OCSD 对比包含与移除未来观测、但结构相匹配的回放视图，分离观测本身带来的监督信号，并在高不确定性步骤调整 token 级 GRPO 更新，同时保留轨迹级更新方向。",
       "sections": [
         {
           "title": "Publication",
           "paragraphs": [
-            "Preprint available as arXiv:2608.04788. The first version was submitted on August 5, 2026."
+            "Accepted by AAAI 2027. Preprint available as arXiv:2608.04788 (first submitted August 5, 2026)."
           ]
         },
         {
@@ -451,7 +451,7 @@
           "urlKey": "ocsd-code"
         }
       ],
-      "sourceNote": "Publication metadata follows the linked paper and official repository."
+      "sourceNote": "AAAI 2027 acceptance updated per author confirmation on 2026-12-02; preprint metadata and code follow the linked arXiv paper and official repository."
     },
     {
       "slug": "multilcr",
@@ -1170,6 +1170,14 @@
       "text": "项目总管更新：阶段时间线升级为「改进任务主节点 + 内部进度子时间线」两层结构，支持同目的跨轮原地合并并默认折叠原文依据；配合默认全展开全局视图、进行中优先排序与只读兼容 Codex .jsonl.zst 压缩归档，多线推进时更好接续上下文。",
       "textEn": "Project Manager updated: upgrades milestone timelines to a two-level structure pairing each concrete improvement with nested progress substeps, in-place merging for follow-up turns, and default-collapsed evidence, alongside the default-expanded overview, active-first ordering, and read-only Codex .jsonl.zst archive support.",
       "entrySlug": "project-manager"
+    },
+    {
+      "id": "ocsd-aaai-2027",
+      "date": "2026-12-02",
+      "pinned": true,
+      "text": "论文 OCSD 被 AAAI 2027 录用：从后续环境观测中提炼监督信号，通过观测校准的自蒸馏改进 Agent 强化学习中的 token 级更新。",
+      "textEn": "Our paper OCSD has been accepted to AAAI 2027: it distills supervision from future environment observations using observation-calibrated self-distillation to refine token-level updates in agentic reinforcement learning.",
+      "entrySlug": "ocsd"
     }
   ]
 }

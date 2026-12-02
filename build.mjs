@@ -54,20 +54,21 @@ function navigation(pageKey) {
   }).join('')}</ul></nav>`;
 }
 
-function updateList(updates, pageKey) {
+function updateList(updates, pageKey, { showPinned = false } = {}) {
   const { locale } = model.route(pageKey);
   const labels = copyFor(locale);
   return `<ul class="update-list">${updates.map(update => {
     const text = locale === 'en' ? update.textEn : update.text;
     const message = update.entrySlug ? link(pageKey, entryKey(update.entrySlug), text) : update.url ? externalLink(update.url, text) : escapeHtml(text);
     const category = update.topicId ? link(pageKey, topicKey(update.topicId), topicLabels(update.topicId, locale).name) : labels.generalUpdate;
-    return `<li data-update-key="${escapeHtml(update.id)}"><div class="update-row"><span class="entry-type update-topic">${category}</span><p class="update-body">${message}</p></div><time datetime="${escapeHtml(update.date)}">${escapeHtml(update.date.replaceAll('-', '.'))}</time></li>`;
+    const pinPrefix = showPinned && update.pinned ? `<span class="update-pin">${escapeHtml(labels.pinnedUpdate)}</span><span class="update-pin-sep" aria-hidden="true"> · </span>` : '';
+    return `<li data-update-key="${escapeHtml(update.id)}"${showPinned && update.pinned ? ' data-pinned="true"' : ''}><div class="update-row"><span class="entry-type update-topic">${category}</span><p class="update-body">${message}</p></div><time datetime="${escapeHtml(update.date)}">${pinPrefix}${escapeHtml(update.date.replaceAll('-', '.'))}</time></li>`;
   }).join('')}</ul>`;
 }
 
 function recentUpdates(pageKey) {
   const labels = copyFor(model.route(pageKey).locale);
-  return model.route(pageKey).kind === 'home' && model.orderedUpdates.length ? `<aside class="updates" aria-labelledby="updates-heading"><div class="updates-heading"><h2 id="updates-heading">${labels.updates}</h2>${link(pageKey, PAGE_KEYS.UPDATES, labels.moreUpdates, 'updates-more')}</div>${model.homeUpdates.length ? updateList(model.homeUpdates, pageKey) : `<p>${labels.homeUpdatesEmpty}</p>`}</aside>` : '';
+  return model.route(pageKey).kind === 'home' && model.orderedUpdates.length ? `<aside class="updates" aria-labelledby="updates-heading"><div class="updates-heading"><h2 id="updates-heading">${labels.updates}</h2>${link(pageKey, PAGE_KEYS.UPDATES, labels.moreUpdates, 'updates-more')}</div>${model.homeUpdates.length ? updateList(model.homeUpdates, pageKey, { showPinned: true }) : `<p>${labels.homeUpdatesEmpty}</p>`}</aside>` : '';
 }
 
 function allUpdates(pageKey) {

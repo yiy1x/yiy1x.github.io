@@ -103,9 +103,11 @@ test('project manager uses separate translations and leads same-day homepage add
   const sameDayModel = createSiteModel(sameDay);
   assert.ok(sameDayModel.orderedEntries.indexOf(sameDayModel.entry('project-manager')) < sameDayModel.orderedEntries.indexOf(sameDayModel.entry('health-journal')));
   const next = structuredClone(content);
-  const newest = next.entries.find(entry => entry.slug === model.orderedEntries[0].slug);
-  next.entries.push({ ...structuredClone(newest), slug: 'next-same-day-project' });
-  assert.equal(createSiteModel(next).orderedEntries[0].slug, 'next-same-day-project');
+  const newestProject = next.entries.find(entry => entry.slug === project.slug);
+  next.entries.push({ ...structuredClone(newestProject), slug: 'next-same-day-project', updatedAt: '2099-12-31' });
+  next.entries.push({ ...structuredClone(newestProject), slug: 'later-same-day-project', updatedAt: '2099-12-31' });
+  assert.equal(createSiteModel(next).orderedEntries[0].slug, 'later-same-day-project');
+  assert.equal(createSiteModel(next).orderedEntries[1].slug, 'next-same-day-project');
 });
 
 test('projects select complete locale-specific copy while sharing identity and resource URLs', () => {
@@ -319,8 +321,14 @@ test('v1.5.0 news aligns with upstream version while manager update adds a post-
   assert.equal(manager.publishedAt, '2026-11-22');
   assert.equal(health.updatedAt, '2026-12-01');
   assert.equal(manager.updatedAt, '2026-12-01');
-  assert.equal(model.orderedEntries[0].slug, manager.slug);
-  assert.equal(model.orderedEntries[1].slug, health.slug);
+  const ocsd = model.entry('ocsd');
+  assert.equal(ocsd.publication.status, 'accepted');
+  assert.equal(ocsd.publication.venue, 'AAAI');
+  assert.equal(ocsd.publication.year, 2027);
+  assert.equal(model.orderedEntries[0].slug, ocsd.slug);
+  const projectSlugs = model.orderedEntries.filter(entry => entry.topic === 'projects').map(entry => entry.slug);
+  assert.equal(projectSlugs[0], manager.slug);
+  assert.equal(projectSlugs[1], health.slug);
   const recent = model.orderedUpdates.find(update => update.id === 'health-journal-v150');
   assert.equal(recent.entrySlug, health.slug);
   assert.equal(recent.date, '2026-11-25');
@@ -334,8 +342,11 @@ test('v1.5.0 news aligns with upstream version while manager update adds a post-
   assert.ok(!JSON.stringify(health).includes('1.6'));
   assert.equal(model.orderedUpdates.filter(update => update.entrySlug === health.slug).length, 3);
   assert.equal(model.homeUpdates.filter(update => update.entrySlug === health.slug).length, 1);
-  assert.equal(model.homeUpdates[0].id, 'project-manager-2026-12-01');
-  assert.equal(model.homeUpdates[1].id, 'health-journal-2026-12-01');
+  assert.equal(model.homeUpdates[0].id, 'ocsd-aaai-2027');
+  assert.equal(model.homeUpdates[0].pinned, true);
+  assert.equal(model.homeUpdates[1].id, 'project-manager-2026-12-01');
+  assert.equal(model.homeUpdates[2].id, 'health-journal-2026-12-01');
+  assert.ok(!model.homeUpdates.some(update => update.id === 'ocsd-arxiv-preprint'));
   assert.ok(!model.homeUpdates.some(update => update.id === 'health-journal-introduction'));
   assert.ok(!model.homeUpdates.some(update => update.id === 'health-journal-v150'));
   assert.equal(model.orderedUpdates.filter(update => update.entrySlug === manager.slug).length, 3);
@@ -358,6 +369,7 @@ test('paper lists show concise inline venues and a single bottom resource row', 
   for (const page of ['topics/papers/index.html', 'en/topics/papers/index.html', 'archive/index.html']) {
     const html = await readFile(new URL(`site/${page}`, import.meta.url), 'utf8');
     assert.ok(!html.includes('class="publication-status"'), `${page} should not render a middle venue pill row`);
+    assert.ok(html.includes('class="venue-link">AAAI 2027</a>'), page);
     assert.ok(html.includes('class="venue-link">arXiv</a>'), page);
     assert.ok(html.includes('class="venue-link">EMNLP 2026</a>'), page);
     assert.ok(html.includes('class="venue-link">Findings of EMNLP 2026</a>'), page);
@@ -367,4 +379,28 @@ test('paper lists show concise inline venues and a single bottom resource row', 
     assert.ok(html.includes('class="resource-pill">PDF</a>'), page);
     assert.ok(html.includes('class="resource-pill">GitHub</a>'), page);
   }
+});
+
+test('pinned news stays first on homepage even when newer updates arrive while history stays chronological', async () => {
+  const input = structuredClone(content);
+  input.updates.push({
+    id: 'future-news',
+    date: '2099-01-01',
+    text: '未来动态',
+    textEn: 'Future update',
+  });
+  const model = createSiteModel(input);
+  assert.equal(model.homeUpdates[0].id, 'ocsd-aaai-2027');
+  assert.equal(model.homeUpdates[1].id, 'future-news');
+  assert.equal(model.orderedUpdates[0].id, 'future-news');
+  const invalidHiddenPin = structuredClone(content);
+  invalidHiddenPin.updates.find(update => update.id === 'ocsd-aaai-2027').showOnHome = false;
+  assert.throws(() => createSiteModel(invalidHiddenPin), /pinned/i);
+  const zhHome = await readFile(new URL('site/index.html', import.meta.url), 'utf8');
+  assert.ok(zhHome.includes('data-pinned="true"'));
+  assert.ok(zhHome.includes('class="update-pin">置顶</span>'));
+  const enHome = await readFile(new URL('site/en/index.html', import.meta.url), 'utf8');
+  assert.ok(enHome.includes('class="update-pin">Pinned</span>'));
+  const zhUpdates = await readFile(new URL('site/updates/index.html', import.meta.url), 'utf8');
+  assert.ok(!zhUpdates.includes('class="update-pin"'));
 });

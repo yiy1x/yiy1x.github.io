@@ -294,6 +294,8 @@ export function createSiteModel(input, notesLibrary = { notes: [], folders: new 
     text(update.text, 'update.text');
     text(update.textEn, 'update.textEn');
     if (update.showOnHome !== undefined && typeof update.showOnHome !== 'boolean') throw new Error('update.showOnHome must be boolean');
+    if (update.pinned !== undefined && typeof update.pinned !== 'boolean') throw new Error('update.pinned must be boolean');
+    if (update.pinned && update.showOnHome === false) throw new Error('A pinned update cannot set showOnHome to false');
     if (typeof update.date === 'string' && /^\d{4}-\d{2}$/.test(update.date)) date(`${update.date}-01`, 'update.date');
     else date(update.date, 'update.date');
     if (update.entrySlug !== undefined && !entries.has(update.entrySlug)) throw new Error(`Unknown update entry: ${update.entrySlug}`);
@@ -308,14 +310,18 @@ export function createSiteModel(input, notesLibrary = { notes: [], folders: new 
   }
   const orderedUpdates = [...content.updates].reverse().sort((first, second) => second.date.localeCompare(first.date));
   const seenHomeEntries = new Set();
-  const homeUpdates = orderedUpdates.filter(update => {
+  const eligibleHomeUpdates = orderedUpdates.filter(update => {
     if (update.showOnHome === false) return false;
     if (update.entrySlug) {
       if (seenHomeEntries.has(update.entrySlug)) return false;
       seenHomeEntries.add(update.entrySlug);
     }
     return true;
-  }).slice(0, 5);
+  });
+  const homeUpdates = [
+    ...eligibleHomeUpdates.filter(update => update.pinned),
+    ...eligibleHomeUpdates.filter(update => !update.pinned),
+  ].slice(0, 5);
 
   function route(key) {
     const result = routes.get(key);

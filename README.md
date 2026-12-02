@@ -34,6 +34,7 @@ See [the maintenance & handoff guide](docs/MAINTENANCE.md) for the full editoria
 - `updates` contains dated, bilingual news. An `entrySlug` automatically supplies its category; external or plain-text updates may use `topicId`.
 - News uses newest dates first; for matching dates, later entries in `updates` appear first on both the homepage and the full history. Append new updates rather than changing IDs or duplicating records to reorder them.
 - `showOnHome: false` keeps a news item in the complete history but excludes it from the homepage's five-item preview.
+- `pinned: true` pins an eligible news item to the top of the homepage's five-item preview (labeled `置顶` / `Pinned` next to the date) regardless of newer updates, while `/updates/` remains purely chronological. Remove `pinned` to unpin.
 - On the homepage's five-item preview, each linked `entrySlug` appears at most once (its newest eligible update); earlier updates for the same project remain in the full history under `/updates/`.
 - `i18n.mjs` contains interface translations; `routes.mjs` provides shared bilingual routes. The language switch preserves the current article or topic.
 
