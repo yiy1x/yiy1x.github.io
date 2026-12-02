@@ -1175,8 +1175,8 @@
       "id": "ocsd-aaai-2027",
       "date": "2026-12-02",
       "pinned": true,
-      "text": "论文 OCSD 被 AAAI 2027 录用：从后续环境观测中提炼监督信号，通过观测校准的自蒸馏改进 Agent 强化学习中的 token 级更新。",
-      "textEn": "Our paper OCSD has been accepted to AAAI 2027: it distills supervision from future environment observations using observation-calibrated self-distillation to refine token-level updates in agentic reinforcement learning.",
+      "text": "论文 OCSD 被 AAAI 2027 录用！OCSD 从后续环境观测中提炼监督信号，通过观测校准的自蒸馏改进 Agent 强化学习中的 token 级更新。",
+      "textEn": "Our paper OCSD has been accepted to AAAI 2027! OCSD distills supervision from future environment observations using observation-calibrated self-distillation to refine token-level updates in agentic reinforcement learning.",
       "entrySlug": "ocsd"
     }
   ]

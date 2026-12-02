@@ -61,8 +61,7 @@ function updateList(updates, pageKey, { showPinned = false } = {}) {
     const text = locale === 'en' ? update.textEn : update.text;
     const message = update.entrySlug ? link(pageKey, entryKey(update.entrySlug), text) : update.url ? externalLink(update.url, text) : escapeHtml(text);
     const category = update.topicId ? link(pageKey, topicKey(update.topicId), topicLabels(update.topicId, locale).name) : labels.generalUpdate;
-    const pinPrefix = showPinned && update.pinned ? `<span class="update-pin">${escapeHtml(labels.pinnedUpdate)}</span><span class="update-pin-sep" aria-hidden="true"> · </span>` : '';
-    return `<li data-update-key="${escapeHtml(update.id)}"${showPinned && update.pinned ? ' data-pinned="true"' : ''}><div class="update-row"><span class="entry-type update-topic">${category}</span><p class="update-body">${message}</p></div><time datetime="${escapeHtml(update.date)}">${pinPrefix}${escapeHtml(update.date.replaceAll('-', '.'))}</time></li>`;
+    return `<li data-update-key="${escapeHtml(update.id)}"${showPinned && update.pinned ? ' data-pinned="true"' : ''}><div class="update-row"><span class="entry-type update-topic">${category}</span><p class="update-body">${message}</p></div><time datetime="${escapeHtml(update.date)}">${escapeHtml(update.date.replaceAll('-', '.'))}</time></li>`;
   }).join('')}</ul>`;
 }
 

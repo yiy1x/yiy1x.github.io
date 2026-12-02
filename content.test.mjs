@@ -398,9 +398,10 @@ test('pinned news stays first on homepage even when newer updates arrive while h
   assert.throws(() => createSiteModel(invalidHiddenPin), /pinned/i);
   const zhHome = await readFile(new URL('site/index.html', import.meta.url), 'utf8');
   assert.ok(zhHome.includes('data-pinned="true"'));
-  assert.ok(zhHome.includes('class="update-pin">置顶</span>'));
+  assert.ok(!zhHome.includes('class="update-pin"'));
   const enHome = await readFile(new URL('site/en/index.html', import.meta.url), 'utf8');
-  assert.ok(enHome.includes('class="update-pin">Pinned</span>'));
+  assert.ok(enHome.includes('data-pinned="true"'));
+  assert.ok(!enHome.includes('class="update-pin"'));
   const zhUpdates = await readFile(new URL('site/updates/index.html', import.meta.url), 'utf8');
-  assert.ok(!zhUpdates.includes('class="update-pin"'));
+  assert.ok(!zhUpdates.includes('data-pinned="true"'));
 });
