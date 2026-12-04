@@ -491,6 +491,7 @@
         "status": "published",
         "venue": "EMNLP main conference",
         "year": 2026,
+        "month": 10,
         "urlKey": "multilcr-paper"
       },
       "sourceCheckedAt": "2026-11-13",
@@ -586,6 +587,7 @@
         "status": "published",
         "venue": "Findings of EMNLP",
         "year": 2026,
+        "month": 10,
         "urlKey": "selskill-paper"
       },
       "sourceCheckedAt": "2026-11-13",
@@ -675,6 +677,7 @@
         "status": "published",
         "venue": "NeurIPS Datasets and Benchmarks Track",
         "year": 2025,
+        "month": 9,
         "urlKey": "lawshift-paper"
       },
       "sourceCheckedAt": "2026-11-13",

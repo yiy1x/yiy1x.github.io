@@ -91,7 +91,7 @@ for (const route of model.routes) {
     assert.equal(news.length, 0);
   }
   if (['home', 'archive'].includes(route.kind) || (route.kind === 'topic' && !(route.topicId === 'notes' && model.notes.length > 0))) {
-    const visibleEntries = model.orderedEntries.filter(entry => route.kind !== 'topic' || entry.topic === route.topicId);
+    const visibleEntries = route.kind === 'topic' ? model.entriesForTopic(route.topicId) : model.orderedEntries;
     const expected = visibleEntries.map(entry => `entry:${entry.slug}`);
     assert.deepEqual([...html.matchAll(/data-entry-key="([^"]+)"/g)].map(match => match[1]), expected);
     for (const entry of visibleEntries) {

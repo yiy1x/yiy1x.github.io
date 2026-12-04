@@ -267,6 +267,20 @@ export function createSiteModel(input, notesLibrary = { notes: [], folders: new 
   const orderedEntries = [...allOrderedCandidates].sort((first, second) => {
     const placementDifference = comparePlacement(first, second);
     if (placementDifference) return placementDifference;
+    const dateDifference = entryDate(second).localeCompare(entryDate(first));
+    if (dateDifference) return dateDifference;
+    if (first.topic === 'papers' && second.topic === 'papers') {
+      const firstRank = paperRanks.get(first.slug);
+      const secondRank = paperRanks.get(second.slug);
+      if (firstRank !== undefined || secondRank !== undefined) return (firstRank ?? paperRanks.size) - (secondRank ?? paperRanks.size);
+      const firstAuthor = authorPriority(first);
+      const secondAuthor = authorPriority(second);
+      const priorityDifference = firstAuthor[0] - secondAuthor[0] || firstAuthor[1] - secondAuthor[1];
+      if (priorityDifference) return priorityDifference;
+    }
+    return entryOrder.get(second.slug) - entryOrder.get(first.slug);
+  });
+  const orderedPapers = allOrderedCandidates.filter(entry => entry.topic === 'papers').sort((first, second) => {
     const firstRank = paperRanks.get(first.slug);
     const secondRank = paperRanks.get(second.slug);
     if (firstRank !== undefined && secondRank !== undefined) return firstRank - secondRank;
@@ -275,12 +289,10 @@ export function createSiteModel(input, notesLibrary = { notes: [], folders: new 
     const dateDifference = secondDate.localeCompare(firstDate);
     if (dateDifference) return dateDifference;
     if (firstRank !== undefined || secondRank !== undefined) return (firstRank ?? paperRanks.size) - (secondRank ?? paperRanks.size);
-    if (first.topic === 'papers' && second.topic === 'papers') {
-      const firstAuthor = authorPriority(first);
-      const secondAuthor = authorPriority(second);
-      const priorityDifference = firstAuthor[0] - secondAuthor[0] || firstAuthor[1] - secondAuthor[1];
-      if (priorityDifference) return priorityDifference;
-    }
+    const firstAuthor = authorPriority(first);
+    const secondAuthor = authorPriority(second);
+    const priorityDifference = firstAuthor[0] - secondAuthor[0] || firstAuthor[1] - secondAuthor[1];
+    if (priorityDifference) return priorityDifference;
     return entryOrder.get(second.slug) - entryOrder.get(first.slug);
   });
 
@@ -352,6 +364,8 @@ export function createSiteModel(input, notesLibrary = { notes: [], folders: new 
   return Object.freeze({
     content,
     orderedEntries: Object.freeze(orderedEntries),
+    orderedPapers: Object.freeze(orderedPapers),
+    entriesForTopic: topicId => (topicId === 'papers' ? orderedPapers : orderedEntries.filter(entry => entry.topic === topicId)),
     orderedUpdates: Object.freeze(orderedUpdates),
     homeUpdates: Object.freeze(homeUpdates),
     notes: Object.freeze([...(notesLibrary.notes || [])]),

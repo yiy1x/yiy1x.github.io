@@ -49,10 +49,22 @@ test('health journal uses shared bilingual routes and project news without chang
   assert.equal(update.topicId, 'projects');
   assert.ok(update.text && update.textEn);
   assert.notEqual(update.showOnHome, false);
-  assert.deepEqual(model.orderedEntries.filter(entry => content.paperOrder.includes(entry.slug)).map(entry => entry.slug), content.paperOrder);
+  assert.deepEqual(model.entriesForTopic('papers').map(entry => entry.slug), content.paperOrder);
+  assert.deepEqual(model.orderedEntries.map(entry => entry.slug), [
+    'ocsd',
+    'project-manager',
+    'health-journal',
+    'multilcr',
+    'skill-or-skip',
+    'futurebridge-opd',
+    'lawre',
+    'qr-ljp',
+    'lawshift',
+    'personal-blog',
+  ]);
 });
 
-test('unified ordering puts recent work first while preserving pinned paper order across all views', () => {
+test('unified ordering interleaves entries chronologically while papers page preserves pinned paper order', () => {
   const input = structuredClone(content);
   const template = input.entries.find(entry => entry.topic === 'projects');
   input.entries.push({ ...structuredClone(template), slug: 'newest-work', publishedAt: '2099-12-31', updatedAt: '2099-12-31' });
@@ -62,7 +74,8 @@ test('unified ordering puts recent work first while preserving pinned paper orde
   assert.equal(model.orderedEntries[0].slug, 'newest-work');
   assert.deepEqual(input, before);
   assert.ok(Object.isFrozen(model.orderedEntries));
-  assert.deepEqual(model.orderedEntries.filter(entry => input.paperOrder.includes(entry.slug)).map(entry => entry.slug), input.paperOrder);
+  assert.ok(Object.isFrozen(model.orderedPapers));
+  assert.deepEqual(model.entriesForTopic('papers').map(entry => entry.slug), input.paperOrder);
 });
 
 test('unified ordering handles partial dates, pinned papers, and later-added same-day entries', () => {
@@ -80,10 +93,13 @@ test('unified ordering handles partial dates, pinned papers, and later-added sam
   input.paperOrder = ['year-only', 'month-only'];
   input.featuredEntry = null;
   input.updates = [];
-  const expected = ['same-day-a', 'same-day-z', 'year-only', 'month-only', 'undated'];
-  assert.deepEqual(createSiteModel(input).orderedEntries.map(entry => entry.slug), expected);
+  const firstModel = createSiteModel(input);
+  assert.deepEqual(firstModel.orderedEntries.map(entry => entry.slug), ['same-day-a', 'same-day-z', 'month-only', 'year-only', 'undated']);
+  assert.deepEqual(firstModel.entriesForTopic('papers').map(entry => entry.slug), ['year-only', 'month-only']);
   input.entries.reverse();
-  assert.deepEqual(createSiteModel(input).orderedEntries.map(entry => entry.slug), ['same-day-z', 'same-day-a', 'year-only', 'month-only', 'undated']);
+  const reversedModel = createSiteModel(input);
+  assert.deepEqual(reversedModel.orderedEntries.map(entry => entry.slug), ['same-day-z', 'same-day-a', 'month-only', 'year-only', 'undated']);
+  assert.deepEqual(reversedModel.entriesForTopic('papers').map(entry => entry.slug), ['year-only', 'month-only']);
 });
 
 test('project manager uses separate translations and leads same-day homepage additions', () => {
@@ -302,7 +318,7 @@ test('project update dates are validated without changing original publication d
   const model = createSiteModel(input);
   assert.equal(model.entry(entry.slug).publishedAt, originalDate);
   assert.equal(model.orderedEntries[0].slug, entry.slug);
-  assert.deepEqual(model.orderedEntries.filter(entry => input.paperOrder.includes(entry.slug)).map(entry => entry.slug), input.paperOrder);
+  assert.deepEqual(model.entriesForTopic('papers').map(entry => entry.slug), input.paperOrder);
   for (const value of [null, '', '2026-11', '2026-02-30', '2026-11-21', 123]) {
     const invalid = structuredClone(content);
     invalid.entries.find(entry => entry.slug === 'health-journal').updatedAt = value;

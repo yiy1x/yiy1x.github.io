@@ -423,7 +423,7 @@ for (const locale of LOCALES) {
       addPage(key, translated.name, body, translated.description);
       continue;
     }
-    const entries = model.orderedEntries.filter(entry => entry.topic === route.topicId);
+    const entries = model.entriesForTopic(route.topicId);
     addPage(key, translated.name, `<p class="breadcrumb">${link(key, PAGE_KEYS.HOME, labels.home)} / ${escapeHtml(translated.name)}</p><h1>${escapeHtml(translated.name)}</h1><p class="page-intro">${escapeHtml(translated.description)}</p>${entries.length ? entryList(entries, key, false) : `<div class="empty"><p>${escapeHtml(translated.empty)}</p>${link(key, PAGE_KEYS.ARCHIVE, labels.viewEntries)}</div>`}`, translated.description);
   }
 

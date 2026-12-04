@@ -46,11 +46,13 @@
 
 ## 3. 统一排序机制（`routes.mjs`）
 
-全站首页「研究与实践」、主题总览、论文页、项目页共用唯一排序变量 `model.orderedEntries`，保证多页面绝不打架：
+全站由 `routes.mjs` 统一计算排序，跨类页面按真实时间穿插，论文子页保留指定展示顺序：
 
-1. **置底例外**：`listPlacement: "last"` 的条目（当前仅 `personal-blog`）在所有列表中始终排在常规条目之后，且其介绍动态设 `showOnHome: false` 仅保留在「全部动态」。
-2. **日期倒序**：项目与笔记优先按 `updatedAt`、否则按 `publishedAt` 倒序；同日期按在 `content.entries` 中后加入者在前。
-3. **论文顺序**：`paperOrder` 中的论文作为一个整体锚定在其中最新论文日期位置，内部严格保持指定顺序（当前为 `ocsd → futurebridge-opd → multilcr → skill-or-skip → lawshift → lawre → qr-ljp`）。未列入 `paperOrder` 的新论文自动按发表时间倒序，同年按「第一作者 > 共一 > 其他作者」排序。
+1. **首页「研究与实践」、主题总览与项目页（`model.orderedEntries`）**：
+   - **置底例外**：`listPlacement: "last"` 的条目（当前仅 `personal-blog`）始终排在最后，其介绍动态设 `showOnHome: false` 仅留在「全部动态」。
+   - **纯时间倒序穿插**：每条论文、项目和精选笔记均按自身真实日期倒序排列（项目/笔记优先用 `updatedAt`，否则 `publishedAt`；论文优先用 `publishedAt`，否则 `publication.year-month`），不再把论文捆成一整块。同日期论文优先按 `paperOrder`、再按「一作 > 共一 > 其他作者」排；同日期项目按后加入者在前。
+2. **「论文」子页（`model.orderedPapers` / `model.entriesForTopic('papers')`）**：
+   - `paperOrder` 内的论文严格保持指定顺序（当前为 `ocsd → futurebridge-opd → multilcr → skill-or-skip → lawshift → lawre → qr-ljp`），未列入 `paperOrder` 的新论文自动按时间倒序与作者顺位参与排列。
 
 ---
 
