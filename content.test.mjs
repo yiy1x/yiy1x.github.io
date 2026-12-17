@@ -51,9 +51,9 @@ test('health journal uses shared bilingual routes and project news without chang
   assert.notEqual(update.showOnHome, false);
   assert.deepEqual(model.entriesForTopic('papers').map(entry => entry.slug), content.paperOrder);
   assert.deepEqual(model.orderedEntries.map(entry => entry.slug), [
+    'health-journal',
     'ocsd',
     'project-manager',
-    'health-journal',
     'multilcr',
     'skill-or-skip',
     'futurebridge-opd',
@@ -329,22 +329,23 @@ test('project update dates are validated without changing original publication d
   assert.throws(() => createSiteModel(paperInput));
 });
 
-test('v1.5.0 news aligns with upstream version while manager update adds a post-window record', async () => {
+test('Health Journal v1.6.0 leads recent work without replacing the pinned paper or previous releases', async () => {
   const model = createSiteModel(content);
   const health = model.entry('health-journal');
   const manager = model.entry('project-manager');
   assert.equal(health.publishedAt, '2026-11-22');
   assert.equal(manager.publishedAt, '2026-11-22');
-  assert.equal(health.updatedAt, '2026-12-01');
+  assert.equal(health.updatedAt, '2026-12-17');
+  assert.equal(health.sourceCheckedAt, health.updatedAt);
   assert.equal(manager.updatedAt, '2026-12-01');
   const ocsd = model.entry('ocsd');
   assert.equal(ocsd.publication.status, 'accepted');
   assert.equal(ocsd.publication.venue, 'AAAI');
   assert.equal(ocsd.publication.year, 2027);
-  assert.equal(model.orderedEntries[0].slug, ocsd.slug);
+  assert.equal(model.orderedEntries[0].slug, health.slug);
   const projectSlugs = model.orderedEntries.filter(entry => entry.topic === 'projects').map(entry => entry.slug);
-  assert.equal(projectSlugs[0], manager.slug);
-  assert.equal(projectSlugs[1], health.slug);
+  assert.equal(projectSlugs[0], health.slug);
+  assert.equal(projectSlugs[1], manager.slug);
   const recent = model.orderedUpdates.find(update => update.id === 'health-journal-v150');
   assert.equal(recent.entrySlug, health.slug);
   assert.equal(recent.date, '2026-11-25');
@@ -355,13 +356,22 @@ test('v1.5.0 news aligns with upstream version while manager update adds a post-
   assert.match(recent.textEn, /v1\.5\.0/);
   assert.match(recent.textEn, /DeepSeek/);
   assert.match(recent.textEn, /November 30/);
-  assert.ok(!JSON.stringify(health).includes('1.6'));
-  assert.equal(model.orderedUpdates.filter(update => update.entrySlug === health.slug).length, 3);
+  const release = model.orderedUpdates.find(update => update.id === 'health-journal-v160');
+  assert.equal(release.entrySlug, health.slug);
+  assert.equal(release.date, health.updatedAt);
+  assert.equal(release.topicId, 'projects');
+  for (const text of [release.text, release.textEn, health.summaryZh, health.summary]) {
+    assert.match(text, /v1\.6\.0/);
+    assert.doesNotMatch(text, /169|250|测试通过|tests passing|GitHub Actions/i);
+  }
+  assert.deepEqual(model.orderedUpdates.filter(update => update.entrySlug === health.slug).map(update => update.id), [
+    release.id, 'health-journal-2026-12-01', 'health-journal-v150', 'health-journal-introduction',
+  ]);
   assert.equal(model.homeUpdates.filter(update => update.entrySlug === health.slug).length, 1);
   assert.equal(model.homeUpdates[0].id, 'ocsd-aaai-2027');
   assert.equal(model.homeUpdates[0].pinned, true);
-  assert.equal(model.homeUpdates[1].id, 'project-manager-2026-12-01');
-  assert.equal(model.homeUpdates[2].id, 'health-journal-2026-12-01');
+  assert.equal(model.homeUpdates[1].id, release.id);
+  assert.equal(model.homeUpdates[2].id, 'project-manager-2026-12-01');
   assert.ok(!model.homeUpdates.some(update => update.id === 'ocsd-arxiv-preprint'));
   assert.ok(!model.homeUpdates.some(update => update.id === 'health-journal-introduction'));
   assert.ok(!model.homeUpdates.some(update => update.id === 'health-journal-v150'));
@@ -374,7 +384,7 @@ test('v1.5.0 news aligns with upstream version while manager update adds a post-
   assert.equal(maintenance.date, '2026-11-22');
   assert.match(maintenance.text, /11 月 25 日/);
   for (const [prefix, label] of [['', '更新于'], ['en/', 'Updated']]) {
-    for (const [slug, updated] of [[health.slug, '2026-12-01'], [manager.slug, '2026-12-01']]) {
+    for (const { slug, updatedAt: updated } of [health, manager]) {
       const html = await readFile(new URL(`site/${prefix}posts/${slug}/index.html`, import.meta.url), 'utf8');
       assert.ok(html.includes('<time datetime="2026-11-22">2026-11-22</time>'));
       assert.ok(html.includes(`${label} <time datetime="${updated}">${updated}</time>`));
@@ -399,7 +409,7 @@ test('paper lists show concise inline venues and a single bottom resource row', 
 
 test('a newer update for the same paper cannot silently replace a pinned announcement', () => {
   const input = structuredClone(content);
-  input.updates.push({ id: 'ocsd-followup', date: '2026-12-16', entrySlug: 'ocsd', text: '代码更新', textEn: 'Code update' });
+  input.updates.push({ id: 'ocsd-followup', date: '2099-01-01', entrySlug: 'ocsd', text: '代码更新', textEn: 'Code update' });
   const before = structuredClone(input);
   const model = createSiteModel(input);
   assert.equal(model.homeUpdates[0].id, 'ocsd-aaai-2027');

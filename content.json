@@ -100,8 +100,8 @@
       "brief": {
         "title": "知己 · 健康手记",
         "titleEn": "Health Journal",
-        "summary": "A local personal health journal that pairs daily meals, Apple Health exports, and symptoms with medical records and lab trends.",
-        "summaryZh": "本地运行的个人健康档案，按天整理饮食、Apple 健康记录与症状用药，并支持原件分栏摘录与化验指标参考区间查看。"
+        "summary": "Keep daily notes and medical records on your own device, compare lab results over time, and choose which records to share with AI when preparing for a follow-up visit.",
+        "summaryZh": "把日常手记和就诊资料放在本机，复诊前可以查找病历、对照历次化验结果，也可以挑选记录交给 AI 整理。"
       },
       "topic": "projects",
       "title": "知己 · 健康手记",
@@ -109,10 +109,10 @@
       "originalTitle": "Health Journal",
       "relation": "个人项目",
       "publishedAt": "2026-11-22",
-      "updatedAt": "2026-12-01",
-      "sourceCheckedAt": "2026-12-01",
-      "summary": "A Chinese-first, local personal health record tool. Version 1.5.0 separates same-day logging from multi-day reviews across Daily Journal, Recent Review, and Meal Reference tabs, integrates a same-day symptoms and medications card, adds split-pane document transcription and lab reference bands, and includes official DeepSeek API support. Data stays local, AI calls require confirmation each time, and the tool does not diagnose or prescribe.",
-      "summaryZh": "本地运行、中文界面的个人健康记录工具。v1.5.0 将日常记录拆分为「每日手记 / 近期回顾 / 餐单参考」三页签，当天视图并排呈现四餐、Apple 健康活动四格与症状用药小卡；医疗档案支持原件左右分栏对照摘录与化验指标参考区间可视化，并内置 DeepSeek 官方 API 适配。数据保存在本地，AI 分析需逐次确认，不用于诊断或开药。",
+      "updatedAt": "2026-12-17",
+      "sourceCheckedAt": "2026-12-17",
+      "summary": "Health Journal is a local tool for organizing personal records and preparing for appointments. In v1.6.0, you can search by department, lab marker, or note and compare verified results without calling a model. If you use AI, you choose the records to share and confirm each request. The tool does not diagnose or recommend medication changes.",
+      "summaryZh": "知己是一款在本机整理健康资料、准备复诊的工具。v1.6.0 支持按科室、指标名或备注查找档案，不用调用模型就能对照历次化验结果。需要 AI 协助时，可以逐条选择要附上的记录，每次发送前都要确认。知己不提供诊断或用药建议。",
       "sections": [
         {
           "title": "解决什么问题",
@@ -129,6 +129,16 @@
             "医疗档案与原件分栏对照：将原先 12 个平铺入口收拢为「日常记录」与「医疗档案」两大板块，动作统一命名为「上传资料」与「手动记录」。支持本地 JPG/PNG/TXT 原件直接预览，手动摘录关联原件时自动开启左右分栏对照视图，同时提供化验指标趋势参考区间带与单次刻度条。",
             "可选 AI 助理与 DeepSeek 适配：内置 DeepSeek 官方预设（deepseek-flash 支持图文，deepseek-v4-pro 面向纯文字），同时支持 OpenAI、百炼、硅基流动、自定义 API 及本地 Codex。每次发送前都会展示外发内容并等待确认，生成结果仅作为草稿。",
             "本地备份与手机资料版：桌面端采用 SQLite 与附件目录保存数据，支持 schema v4 与备份恢复；手机端提供独立的加密资料版，方便外出拍照归档，再与桌面端手动互传。"
+          ]
+        },
+        {
+          "title": "v1.6.0：查档案、比数值、核对草稿（2026-12-17）",
+          "items": [
+            "查找记录：在「AI 助理 → 本地查阅」里，不必记住报告标题。输入「心内科」「LDL」或「海鲜」，就能从科室、指标、就诊机构、主诉、诱因和备注等字段中查找相关记录。",
+            "比较化验结果：本机程序只比较指标名、单位和检测机构都相同的已核对精确值，列出最早值、最近值、与上次和首次相比的差值及参考范围状态。待核对或带不等号的数值不参与计算，汇总会注明排除了多少条。",
+            "选择发给 AI 的内容：附上档案摘录时，可以逐条取消勾选。每次改选都会重新生成预览和指标汇总，之前的确认随即失效。无论使用 API Key 还是 ChatGPT/Codex，都要核对新预览并再次确认才能发送。",
+            "准备复诊：回答风格可以选「标准整理」「简洁要点」或「复诊提问优先」，选择保存在本机。「随访与待办」区分今天到期和未来 7 天内到期的事项。仍标为在用、但结束日期已过或临近的用药记录会提示核对，不代表应当停药。",
+            "核对 AI 草稿：本机会提示可能的过敏原冲突、特殊饮食医嘱、疑似诊断或调药措辞，以及档案中尚未缓解的危险症状。对 TXT 和粘贴的报告文字，还会逐条核对摘录，找不到相同原文时标明「原文未精确匹配」。图片和 PDF 不做这项逐字核对。提醒不改写原始草稿，也不能替代医生判断。"
           ]
         },
         {
@@ -153,7 +163,8 @@
         {
           "title": "当前阶段与限制",
           "items": [
-            "当前状态：源码版本 v1.5.0（公开仓库最新提交 da23a51，数据库 schema v4 与零新增依赖保持不变），GitHub Actions CI 全部通过。更新说明记录 158 项 Node 前端测试与 Python 3.9/3.12 各 241 项单元测试通过，并覆盖 1280×860、800×860、390×844 与 320×700 四个尺寸验证（博客维护中未重跑项目测试）。",
+            "兼容性：v1.6.0 沿用原有页面、SQLite schema v4 和 ZIP 备份格式 v1–v4，旧档案可以直接打开，无需安装新的运行时依赖。",
+            "验证情况：提交 bae23e9 已通过 GitHub Actions。据项目更新日志，169 项 Node 测试和 250 项 Python 测试均通过。博客维护时未另行运行项目测试。",
             "待持续验证：不同真机导出的 Apple 健康数据差异以及真实模型的整理质量，仍需在更多实际场景下检验；将活动与饮食同日呈现仅用于回顾，不构成因果分析或健康评分。",
             "医疗边界：不用于确诊、预测患病概率、开具处方、调整用药剂量或排除急症，不替代专业医生判断。",
             "使用建议：AI 摘录与草稿应结合原始报告核对，重要医疗资料建议另存独立备份。"
@@ -179,6 +190,16 @@
           ]
         },
         {
+          "title": "v1.6.0: Finding records, comparing results, and checking drafts (December 17, 2026)",
+          "items": [
+            "Find a record without remembering its title. Local Search in the AI Assistant matches terms such as LDL against departments, lab markers, providers, symptoms, triggers, and notes, among other fields.",
+            "Compare like with like. Local code groups verified, exact values by marker, unit, and testing lab. It shows the earliest and latest values, changes since the previous and first measurements, and where the result falls relative to the reference range. The summary counts unverified or inexact values it excluded.",
+            "Choose what to share. When attaching records, you can deselect individual entries. Every change rebuilds the preview and the numerical summary and invalidates the previous approval. Both the API key and ChatGPT/Codex options require you to confirm the revised content before sending it.",
+            "Prepare for a visit. Choose a standard summary, concise bullet points, or questions for your next visit. The preference stays on your device. The overview separates follow-ups due today from those due in the next seven days. It also flags active medication records whose end dates have passed or are approaching for review, not as instructions to stop treatment.",
+            "Check AI drafts locally. The app flags potential allergen conflicts, prescribed diet restrictions, possible diagnostic or medication advice, and unresolved urgent symptom flags in the record. It also checks excerpts against TXT files or pasted text and marks any missing verbatim match. This text check does not apply to images or PDFs. The checks leave the original draft intact and cannot replace clinical judgment."
+          ]
+        },
+        {
           "title": "What changed in v1.5.0",
           "items": [
             "December 1 UI and workflow overhaul: split daily tracking into Daily Journal, Recent Review, and Meal Reference tabs, added a same-day Symptoms & Medications card backed by existing medical records (not a daily pill-tracking checklist), and pinned unresolved emergency alerts outside section tabs.",
@@ -200,7 +221,8 @@
         {
           "title": "Current scope and limitations",
           "items": [
-            "Status: source version v1.5.0 (verified public commit da23a51 with SQLite schema v4 and zero new runtime dependencies unchanged) with GitHub Actions passing. December 1 update notes report 158 Node tests, 241 Python 3.9/3.12 unit tests, and responsive checks across 1280x860, 800x860, 390x844, and 320x700 viewports (not rerun during this blog update).",
+            "Compatibility: v1.6.0 keeps the existing pages, SQLite schema v4, and ZIP backup formats v1–v4. Existing records open without migration or new runtime dependencies.",
+            "Verification: commit bae23e9 passed GitHub Actions. The project release notes report 169 passing Node tests and 250 passing Python tests. The project tests were not rerun for this blog update.",
             "Ongoing verification: export variations across real devices and real-model output quality require continued testing. Viewing activity and meals on the same day supports personal review, not causal inference or health scoring.",
             "Medical boundary: not intended for diagnosis, disease risk prediction, prescribing, dose adjustment, or emergency exclusion, and does not replace professional medical judgment.",
             "Recommendation: verify AI extracts and drafts against original reports and keep independent backups of important medical records."
@@ -229,7 +251,7 @@
           "urlKey": "health-journal-changelog"
         }
       ],
-      "sourceNote": "2026-12-01 核对公开提交 da23a51c8149f2c3d11efdda3d3cf583ba228072 及成功 CI 46613171107，版本仍为 v1.5.0；158 项 Node 测试、241 项 Python 测试与 4 尺寸响应式验证结果由更新说明提供，博客任务未重跑项目测试，未读取私人档案。 / Verified public commit da23a51c8149f2c3d11efdda3d3cf583ba228072 and passing CI run 46613171107 on 2026-12-01 (version v1.5.0); the 158 Node tests, 241 Python tests, and 4-viewport check results are attributed to the release notes and were not rerun here."
+      "sourceNote": "2026-12-17 核对公开提交 bae23e9e1189b4b3bdea4446232813d132fbcde6 的 pyproject.toml、CHANGELOG.md 与成功 CI 50040451944，版本为 v1.6.0。169 项 Node 和 250 项 Python 测试结果来自作者提供的更新日志，博客维护时未重跑项目测试。 / Verified v1.6.0 against pyproject.toml, CHANGELOG.md and GitHub Actions run 50040451944 for commit bae23e9 on 2026-12-17. Test counts are from the author's notes, not a separate test run."
     },
     {
       "slug": "project-manager",
@@ -1181,6 +1203,13 @@
       "text": "论文 OCSD 被 AAAI 2027 录用！OCSD 从后续环境观测中提炼监督信号，通过观测校准的自蒸馏改进 Agent 强化学习中的 token 级更新。",
       "textEn": "Our paper OCSD has been accepted to AAAI 2027! OCSD distills supervision from future environment observations using observation-calibrated self-distillation to refine token-level updates in agentic reinforcement learning.",
       "entrySlug": "ocsd"
+    },
+    {
+      "id": "health-journal-v160",
+      "date": "2026-12-17",
+      "text": "知己 · 健康手记更新至 v1.6.0：查化验结果时，本机会按指标、单位和检测机构分组，算出与上次相比的变化。向 AI 提问前可逐条选择档案，整理报告后还能核对摘录是否与原文一致。",
+      "textEn": "Health Journal v1.6.0 groups lab results by marker, unit, and lab and calculates changes on your device. You can choose which records to send to AI and check draft excerpts against the original report text.",
+      "entrySlug": "health-journal"
     }
   ]
 }
