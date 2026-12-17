@@ -397,6 +397,43 @@ test('paper lists show concise inline venues and a single bottom resource row', 
   }
 });
 
+test('a newer update for the same paper cannot silently replace a pinned announcement', () => {
+  const input = structuredClone(content);
+  input.updates.push({ id: 'ocsd-followup', date: '2026-12-16', entrySlug: 'ocsd', text: '代码更新', textEn: 'Code update' });
+  const before = structuredClone(input);
+  const model = createSiteModel(input);
+  assert.equal(model.homeUpdates[0].id, 'ocsd-aaai-2027');
+  assert.equal(model.homeUpdates.filter(update => update.entrySlug === 'ocsd').length, 1);
+  assert.equal(model.orderedUpdates[0].id, 'ocsd-followup');
+  assert.deepEqual(input, before);
+  input.updates.find(update => update.id === 'ocsd-aaai-2027').pinned = false;
+  assert.equal(createSiteModel(input).homeUpdates[0].id, 'ocsd-followup');
+});
+
+test('same-day interleaved papers honor paper priority without a cyclic comparator', () => {
+  const input = structuredClone(content);
+  const first = structuredClone(input.entries.find(entry => entry.slug === 'ocsd'));
+  const second = structuredClone(input.entries.find(entry => entry.slug === 'futurebridge-opd'));
+  const project = structuredClone(input.entries.find(entry => entry.slug === 'project-manager'));
+  for (const entry of [first, second, project]) entry.publishedAt = '2026-12-16';
+  project.updatedAt = '2026-12-16';
+  input.paperOrder = [first.slug, second.slug];
+  input.updates = [];
+  input.featuredEntry = null;
+  const permutations = [
+    [first, project, second], [second, project, first],
+    [first, second, project], [second, first, project],
+    [project, first, second], [project, second, first],
+  ];
+  for (const entries of permutations) {
+    input.entries = entries;
+    const model = createSiteModel(input);
+    assert.deepEqual(model.orderedEntries.filter(entry => entry.topic === 'papers').map(entry => entry.slug), input.paperOrder);
+    assert.equal(model.orderedEntries.findIndex(entry => entry.slug === project.slug), 2 - entries.indexOf(project));
+    assert.deepEqual(model.entriesForTopic('papers').map(entry => entry.slug), input.paperOrder);
+  }
+});
+
 test('pinned news stays first on homepage even when newer updates arrive while history stays chronological', async () => {
   const input = structuredClone(content);
   input.updates.push({

@@ -1,6 +1,6 @@
 # 博客维护与交接手册
 
-> 最近更新：2026-12-01  
+> 最近更新：2026-12-16  
 > 适用站点：[杨逸的技术博客](https://yiy1x.github.io/) · [English](https://yiy1x.github.io/en/)  
 > 源码仓库：[yiy1x/yiy1x.github.io](https://github.com/yiy1x/yiy1x.github.io)
 
@@ -89,7 +89,7 @@ npm test
 python3 -m http.server 8876 --bind 127.0.0.1 --directory site
 ```
 
-当前测试覆盖 86 个中英文页面校验（`verify-site.mjs`）及 30 项单元/集成测试（`analytics.test.mjs`、`content.test.mjs`、`notes.test.mjs`）。修改 `notes-ui.js` 或其他模块后，顺手运行 `node --check <file>` 检查语法。
+当前测试覆盖 86 个中英文页面校验（`verify-site.mjs`）及 36 项单元/集成测试（`analytics.test.mjs`、`content.test.mjs`、`notes.test.mjs`、`notes-ui.test.mjs`）。修改 `notes-ui.js` 或其他模块后，顺手运行 `node --check <file>` 检查语法。
 
 ### 5.2 近期总结的关键避坑经验
 
@@ -99,7 +99,9 @@ python3 -m http.server 8876 --bind 127.0.0.1 --directory site
 4. **不要全量 `git add .` 或盲推陈旧工作树**：本地若存在多个预览/发布副本，先比对远端 `main` HEAD，只提交本次确认的源文件；提交成功后必须跟踪 [GitHub Actions](https://github.com/yiy1x/yiy1x.github.io/actions) 直到 `build` 和 `deploy` 双双 `success`。
 5. **线上核验不污染访问统计**：浏览器检查线上页面时，一律在网址末尾加上 `#no-analytics`（如 `https://yiy1x.github.io/#no-analytics`），避免把测试访问计入 GoatCounter。每次样式改动尽量同时检查桌面端（`1200×840`）和移动端（`390×844`）是否存在横向溢出（特别留意英文长芯片/长链接的 `flex-wrap` 与 `overflow-wrap`）。
 6. **`<details>` 异步 `toggle` 与隐私模式存储**：编写 `notes-ui.js` 时，`<details>` 的 `toggle` 事件是异步派发的，批量展开/收起需注意防重入；所有 `sessionStorage` 读写必须包裹 `try/catch`，避免严格隐私模式下抛错中断目录高亮、代码复制和图片灯箱。
-7. **旧仓库与历史保护**：不动历史归档仓库 `yiy1x.github.io-archive-2023`，不删除旧论文、旧动态或已发布 URL。
+7. **URL 锚点解码与剪贴板降级**：`notes-ui.js` 解码 `location.hash` 或目录 `href` 时必须包 `try/catch`，避免异常百分号编码抛出 `URIError` 中断目录联动；代码复制回退到 `document.execCommand('copy')` 时需用 `try/finally` 确保清理临时 `textarea`，并按实际返回值反馈成功或失败。
+8. **置顶动态与同日混排边界**：`routes.mjs` 筛选首页动态时必须先让 `pinned: true` 优先参与 `entrySlug` 去重，防止同一篇论文/项目的新动态静默顶掉置顶记录；同日期跨类排序先按严格全序排列，再只在论文槽位内按 `paperOrder` / 作者顺位整理，避免比较函数违反传递性。
+9. **旧仓库与历史保护**：不动历史归档仓库 `yiy1x.github.io-archive-2023`，不删除旧论文、旧动态或已发布 URL。
 
 ---
 

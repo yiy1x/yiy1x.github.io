@@ -269,7 +269,16 @@ export function createSiteModel(input, notesLibrary = { notes: [], folders: new 
     if (placementDifference) return placementDifference;
     const dateDifference = entryDate(second).localeCompare(entryDate(first));
     if (dateDifference) return dateDifference;
-    if (first.topic === 'papers' && second.topic === 'papers') {
+    return entryOrder.get(second.slug) - entryOrder.get(first.slug);
+  });
+  for (let start = 0; start < orderedEntries.length;) {
+    let end = start + 1;
+    while (end < orderedEntries.length && !comparePlacement(orderedEntries[start], orderedEntries[end]) && entryDate(orderedEntries[start]) === entryDate(orderedEntries[end])) end += 1;
+    const paperSlots = [];
+    for (let index = start; index < end; index += 1) {
+      if (orderedEntries[index].topic === 'papers') paperSlots.push(index);
+    }
+    const sameDayPapers = paperSlots.map(index => orderedEntries[index]).sort((first, second) => {
       const firstRank = paperRanks.get(first.slug);
       const secondRank = paperRanks.get(second.slug);
       if (firstRank !== undefined || secondRank !== undefined) return (firstRank ?? paperRanks.size) - (secondRank ?? paperRanks.size);
@@ -277,9 +286,11 @@ export function createSiteModel(input, notesLibrary = { notes: [], folders: new 
       const secondAuthor = authorPriority(second);
       const priorityDifference = firstAuthor[0] - secondAuthor[0] || firstAuthor[1] - secondAuthor[1];
       if (priorityDifference) return priorityDifference;
-    }
-    return entryOrder.get(second.slug) - entryOrder.get(first.slug);
-  });
+      return entryOrder.get(second.slug) - entryOrder.get(first.slug);
+    });
+    paperSlots.forEach((index, position) => { orderedEntries[index] = sameDayPapers[position]; });
+    start = end;
+  }
   const orderedPapers = allOrderedCandidates.filter(entry => entry.topic === 'papers').sort((first, second) => {
     const firstRank = paperRanks.get(first.slug);
     const secondRank = paperRanks.get(second.slug);
@@ -321,19 +332,19 @@ export function createSiteModel(input, notesLibrary = { notes: [], folders: new 
     if (update.url !== undefined && update.entrySlug !== undefined) throw new Error('An update must not have both an entry and an external URL');
   }
   const orderedUpdates = [...content.updates].reverse().sort((first, second) => second.date.localeCompare(first.date));
+  const homeCandidates = [
+    ...orderedUpdates.filter(update => update.pinned),
+    ...orderedUpdates.filter(update => !update.pinned),
+  ];
   const seenHomeEntries = new Set();
-  const eligibleHomeUpdates = orderedUpdates.filter(update => {
+  const homeUpdates = homeCandidates.filter(update => {
     if (update.showOnHome === false) return false;
     if (update.entrySlug) {
       if (seenHomeEntries.has(update.entrySlug)) return false;
       seenHomeEntries.add(update.entrySlug);
     }
     return true;
-  });
-  const homeUpdates = [
-    ...eligibleHomeUpdates.filter(update => update.pinned),
-    ...eligibleHomeUpdates.filter(update => !update.pinned),
-  ].slice(0, 5);
+  }).slice(0, 5);
 
   function route(key) {
     const result = routes.get(key);

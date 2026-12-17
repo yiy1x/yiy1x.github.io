@@ -4,6 +4,7 @@
     ? {
         copy: 'Copy',
         copied: 'Copied',
+        copyFailed: 'Copy failed',
         close: 'Close',
         prev: 'Previous',
         next: 'Next',
@@ -15,6 +16,7 @@
     : {
         copy: '复制',
         copied: '已复制',
+        copyFailed: '复制失败',
         close: '关闭',
         prev: '上一张',
         next: '下一张',
@@ -180,20 +182,27 @@
     button.addEventListener('click', async () => {
       const code = button.closest('.code-block')?.querySelector('pre code')?.textContent;
       if (code == null) return;
+      let copied = false;
       try {
         await navigator.clipboard.writeText(code);
+        copied = true;
       } catch {
         const area = document.createElement('textarea');
-        area.value = code;
-        area.style.position = 'fixed';
-        area.style.opacity = '0';
-        document.body.appendChild(area);
-        area.select();
-        document.execCommand('copy');
-        area.remove();
+        try {
+          area.value = code;
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          copied = document.execCommand('copy') === true;
+        } catch {
+          copied = false;
+        } finally {
+          area.remove();
+        }
       }
-      button.textContent = labels.copied;
-      button.classList.add('is-copied');
+      button.textContent = copied ? labels.copied : labels.copyFailed;
+      button.classList.toggle('is-copied', copied);
       clearTimeout(button._copyTimer);
       button._copyTimer = setTimeout(() => {
         button.textContent = labels.copy;
@@ -271,10 +280,18 @@
 
   const tocNav = document.querySelector('.sidebar-toc');
   if (tocNav) {
+    function decodeHash(hash) {
+      try {
+        return decodeURIComponent(hash.slice(1));
+      } catch {
+        return '';
+      }
+    }
+
     const links = [...tocNav.querySelectorAll('a.toc-link[href^="#"]')];
     const items = links
       .map(link => {
-        const id = decodeURIComponent(link.getAttribute('href').slice(1));
+        const id = decodeHash(link.getAttribute('href'));
         const heading = document.getElementById(id);
         return heading ? { id, link, heading } : null;
       })
@@ -334,7 +351,7 @@
     }
 
     if (items.length) {
-      const hashId = location.hash ? decodeURIComponent(location.hash.slice(1)) : '';
+      const hashId = decodeHash(location.hash);
       const matched = hashId ? items.find(item => item.id === hashId) : null;
       setActive(matched || items[0], false);
       if (!matched) computeActive();
@@ -343,7 +360,7 @@
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     window.addEventListener('resize', scheduleUpdate, { passive: true });
     window.addEventListener('hashchange', () => {
-      const hashId = location.hash ? decodeURIComponent(location.hash.slice(1)) : '';
+      const hashId = decodeHash(location.hash);
       const matched = items.find(item => item.id === hashId);
       if (matched) setActive(matched);
     });
