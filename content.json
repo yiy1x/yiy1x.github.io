@@ -195,121 +195,71 @@
       "publishedAt": "2026-11-22",
       "updatedAt": "2026-12-17",
       "sourceCheckedAt": "2026-12-17",
-      "summary": "Health Journal is a local tool for organizing personal records and preparing for appointments. In v1.6.0, you can search by department, lab marker, or note and compare verified results without calling a model. If you use AI, you choose the records to share and confirm each request. The tool does not diagnose or recommend medication changes.",
-      "summaryZh": "知己是一款在本机整理健康资料、准备复诊的工具。v1.6.0 支持按科室、指标名或备注查找档案，不用调用模型就能对照历次化验结果。需要 AI 协助时，可以逐条选择要附上的记录，每次发送前都要确认。知己不提供诊断或用药建议。",
+      "summary": "Health Journal is a local personal health archive for organizing daily routines, meals, and medical records on your own machine. Now at v1.6.0, it lets you search across departments and lab markers, compare historical lab changes locally, and hand-pick which records to include whenever you ask AI for help.",
+      "summaryZh": "知己是一个运行在自己电脑上的健康档案工具，用来集中整理日常饮食、作息和历次就诊资料。目前更新至 v1.6.0，支持直接按科室或指标名搜索档案、由本机程序对比历次化验变化，并在借助 AI 整理资料时逐条挑选要发送的记录。",
       "sections": [
         {
-          "title": "解决什么问题",
-          "items": [
-            "就诊记录、检查报告、用药信息和近期作息往往分散在相册、聊天记录和纸质单据里。知己将这些内容集中在本地档案中，方便平时记录变化，也便于复诊前整理就医摘要。",
-            "默认创建空白档案，供个人离线使用。设备导出数据、个人自述、原始报告与 AI 草稿分别标注来源，未记录的日期保持留空，不做猜测。"
+          "title": "为什么做它",
+          "paragraphs": [
+            "看病和体检留下的资料通常散在各处：纸质化验单、手机相册里的处方、聊天记录里的医嘱，还有平时随手记的作息与症状。真到复诊时，往往很难在一两分钟内跟医生讲清最近的变化。知己就是为了解决这件事——把个人健康记录安安稳稳放在本机，平时随手记，复诊前能快速拉出时间线和就医摘要。"
           ]
         },
         {
-          "title": "主要特点",
+          "title": "核心功能",
           "items": [
-            "当天记录与多天回顾分离：日常记录拆分为「每日手记 / 近期回顾 / 餐单参考」。宽屏下「每日手记」左侧展示紧凑四餐卡片（支持行内记餐、近 7 天常用词条快捷填入与照片缩略图），右侧展示 2×2 活动四格与同日「症状与用药」小卡；宽度不超过 960px 时自动切换为饮食 / 活动 / 症状用药三段视图并保留未保存草稿。",
-            "Apple 健康导入：流式解析官方 ZIP/XML 导出文件，覆盖 18 类日常指标。支持先预览再勾选指标和日期入库；多天趋势图、筛选、回顾 TXT 导出与导入批次管理统一归入「近期回顾」，不同设备来源不直接相加，缺失数据保持留空。",
-            "医疗档案与原件分栏对照：将原先 12 个平铺入口收拢为「日常记录」与「医疗档案」两大板块，动作统一命名为「上传资料」与「手动记录」。支持本地 JPG/PNG/TXT 原件直接预览，手动摘录关联原件时自动开启左右分栏对照视图，同时提供化验指标趋势参考区间带与单次刻度条。",
-            "可选 AI 助理与 DeepSeek 适配：内置 DeepSeek 官方预设（deepseek-flash 支持图文，deepseek-v4-pro 面向纯文字），同时支持 OpenAI、百炼、硅基流动、自定义 API 及本地 Codex。每次发送前都会展示外发内容并等待确认，生成结果仅作为草稿。",
-            "本地备份与手机资料版：桌面端采用 SQLite 与附件目录保存数据，支持 schema v4 与备份恢复；手机端提供独立的加密资料版，方便外出拍照归档，再与桌面端手动互传。"
+            "日常手记与作息对照：把三餐照片、当天症状、在用药物和 Apple 健康导出的步数、睡眠、心率按天放在一起看；当天记录与多天回顾分开展示，回顾一段时间的状态时更直观。",
+            "医疗档案与原件摘录：集中管理就诊记录、化验指标、用药和随访提醒。录入病历时可以左右分栏对照本地报告原件，化验趋势图会自动标出参考区间。",
+            "本机多字段搜索与指标对比：不必记住报告标题，输入科室、指标名、诱因或备注就能直接搜到记录。历次化验数值的变化由本机程序按相同指标、单位和检测机构直接算出，避免把数学计算交给大模型。",
+            "可控的 AI 助理：支持 DeepSeek、OpenAI、百炼、硅基流动、自定义接口和本地 Codex，可按需切换整理风格。每次发给模型前都能逐条勾选或剔除要附带的档案，并先预览确认；生成的草稿还会经过本机核查，自动标出可能的过敏原冲突、越界表述或与文本原文不一致的摘录。",
+            "离线备份与手机资料版：桌面端保存在本地数据库与附件目录，支持打包备份和恢复；外出看病不便用电脑时，可以用独立的手机加密资料版随手拍照归档，事后再手动传回电脑。"
           ]
         },
         {
-          "title": "v1.6.0：查档案、比数值、核对草稿（2026-12-17）",
+          "title": "版本演进",
           "items": [
-            "查找记录：在「AI 助理 → 本地查阅」里，不必记住报告标题。输入「心内科」「LDL」或「海鲜」，就能从科室、指标、就诊机构、主诉、诱因和备注等字段中查找相关记录。",
-            "比较化验结果：本机程序只比较指标名、单位和检测机构都相同的已核对精确值，列出最早值、最近值、与上次和首次相比的差值及参考范围状态。待核对或带不等号的数值不参与计算，汇总会注明排除了多少条。",
-            "选择发给 AI 的内容：附上档案摘录时，可以逐条取消勾选。每次改选都会重新生成预览和指标汇总，之前的确认随即失效。无论使用 API Key 还是 ChatGPT/Codex，都要核对新预览并再次确认才能发送。",
-            "准备复诊：回答风格可以选「标准整理」「简洁要点」或「复诊提问优先」，选择保存在本机。「随访与待办」区分今天到期和未来 7 天内到期的事项。仍标为在用、但结束日期已过或临近的用药记录会提示核对，不代表应当停药。",
-            "核对 AI 草稿：本机会提示可能的过敏原冲突、特殊饮食医嘱、疑似诊断或调药措辞，以及档案中尚未缓解的危险症状。对 TXT 和粘贴的报告文字，还会逐条核对摘录，找不到相同原文时标明「原文未精确匹配」。图片和 PDF 不做这项逐字核对。提醒不改写原始草稿，也不能替代医生判断。"
+            "v1.6.0（2026-12-17）：升级本机多字段检索与确定性化验指标对比；AI 发送确认支持逐条勾选档案并新增回答风格选择；上线本机草稿核查与首页到期提醒。",
+            "v1.5.0（2026-11–12）：整合日常手记、Apple 健康导入与三页签视图，精简侧边栏导航，新增原件分栏摘录、化验参考区间带与 DeepSeek 官方接口适配。更细的修复记录可在下方「版本记录」中查看。"
           ]
         },
         {
-          "title": "v1.5.0 更新内容",
+          "title": "实现方式与使用边界",
           "items": [
-            "12 月 1 日界面与交互重构：日常手记拆分为「每日手记 / 近期回顾 / 餐单参考」三页签，当天记录与多天回顾各司其职；活动区下方集成复用底层档案的「症状与用药」小卡（非服药打卡，不做漏服推断），急症提醒固定置于分区切换之外始终可见。",
-            "医疗档案减负与可视化：空档案提供新手起步清单，动作命名统一为「上传资料 / 手动记录」；合并重复文件列表，新增原件左右分栏对照摘录、化验趋势参考区间带与单次指标刻度条，并收拢重复横幅提示为页面底部安静的折叠说明（保留全部关键安全确认）。",
-            "信息架构精简与 DeepSeek 适配：根据试用反馈将 12 个侧边栏入口收拢为「日常记录」和「医疗档案」，新增 DeepSeek 官方预设，规范化纯文字消息格式、JSON 输出与 402/404/422 报错提示。",
-            "日常手记与 Apple 健康导入：整合 Apple 健康 ZIP/XML 导入与独立记餐功能，支持照片关联与按日回顾（不涉及 Apple ID 或 iCloud，也不是实时 HealthKit 同步）。",
-            "11 月 30 日稳定性修复（24ddd76）：消除原件合并时的嵌套数据库连接，把 AI 草稿纳入原件引用计数，并为 ZIP 备份恢复增加流式解压字节上限；支持连续导入 Apple 健康数据、服务商切换自动重置旧配置、补齐手机窄屏全入口导航与 emoji 截断安全。"
-          ]
-        },
-        {
-          "title": "技术与隐私",
-          "items": [
-            "技术栈：Python 标准库、SQLite 与原生 HTML/CSS/JavaScript，无前端构建步骤，仅在本地运行。",
-            "数据存储：桌面端文字和设备样本保存在本地 SQLite，照片存于附件目录，而非浏览器缓存；桌面数据库、ZIP 备份与互传包未做应用层加密，建议开启系统磁盘加密并定期备份；手机资料库与手机备份均已加密。",
-            "网络边界：日常记录、检索与趋势查看完全离线；仅在主动触发 AI 分析并确认外发内容后，才会向所选模型接口发送数据。手机端目前不调用模型。",
-            "博客边界：个人博客仅展示项目介绍与源码链接，不托管健康档案，也不运行医疗后端。"
-          ]
-        },
-        {
-          "title": "当前阶段与限制",
-          "items": [
-            "兼容性：v1.6.0 沿用原有页面、SQLite schema v4 和 ZIP 备份格式 v1–v4，旧档案可以直接打开，无需安装新的运行时依赖。",
-            "验证情况：提交 bae23e9 已通过 GitHub Actions。据项目更新日志，169 项 Node 测试和 250 项 Python 测试均通过。博客维护时未另行运行项目测试。",
-            "待持续验证：不同真机导出的 Apple 健康数据差异以及真实模型的整理质量，仍需在更多实际场景下检验；将活动与饮食同日呈现仅用于回顾，不构成因果分析或健康评分。",
-            "医疗边界：不用于确诊、预测患病概率、开具处方、调整用药剂量或排除急症，不替代专业医生判断。",
-            "使用建议：AI 摘录与草稿应结合原始报告核对，重要医疗资料建议另存独立备份。"
+            "本地优先、轻量运行：基于 Python 标准库、SQLite 和原生前端页面构建，无需额外第三方运行时依赖，不托管在公网，也不向本博客上传任何数据。",
+            "隐私与安全边界：日常记录、检索和趋势查看完全离线，只有在主动使用 AI 并逐次确认预览后才会向所选模型发送数据。桌面数据建议配合系统磁盘加密并定期备份；手机资料版内置本地加密。",
+            "医疗定位说明：知己只用于个人资料整理和复诊前准备，不提供疾病诊断、处方开具或用药调整建议，重要医疗决定请始终以原始报告和医生意见为准。当前公开版本为 v1.6.0（提交 bae23e9）。"
           ]
         }
       ],
       "sectionsEn": [
         {
-          "title": "What it solves",
-          "items": [
-            "Lab results, prescriptions, symptoms, and daily routines are often scattered across chat logs, photo albums, and paper printouts. Health Journal gathers them in a local archive so changes are easy to review and summarize before a follow-up visit.",
-            "It starts blank for single-user offline use. Device exports, personal notes, original reports, and AI drafts retain distinct labels, and unrecorded dates remain blank rather than estimated."
+          "title": "Why I built it",
+          "paragraphs": [
+            "Medical records tend to end up everywhere—paper lab slips, photos of prescriptions, scattered chat notes, and daily habits. When a follow-up appointment arrives, piecing together what changed over the past few months is harder than it should be. Health Journal keeps everything in one local archive so you can jot down everyday context and pull together a clean visit summary whenever you need it."
           ]
         },
         {
-          "title": "Key features",
+          "title": "Core features",
           "items": [
-            "Separated daily logging and multi-day review: splits daily tracking into Daily Journal, Recent Review, and Meal Reference. On wide screens, Daily Journal pairs compact meal cards (with inline logging, 7-day quick terms, and photo thumbnails) beside a 2x2 activity grid and a same-day Symptoms & Medications card; below 960px, a three-section switcher keeps unsaved meal drafts intact.",
-            "Apple Health import: streams official ZIP/XML exports covering 18 daily metrics with preview and selective saving. Multi-day charts, filters, TXT review export, and import batch management live in Recent Review, without summing across distinct device sources.",
-            "Medical records with split-pane transcription: consolidates 12 flat sidebar links into Daily Log and Medical Records, clarifies actions as Upload Documents and Manual Entry, previews local JPG/PNG/TXT files inline, opens side-by-side transcription next to linked originals, and displays lab reference range bands and single-value scales.",
-            "Opt-in AI with DeepSeek support: includes an official DeepSeek preset (deepseek-flash for text and images, deepseek-v4-pro for text) alongside OpenAI, Bailian, SiliconFlow, custom APIs, and local Codex. Every cloud request displays its payload for confirmation, and generated output remains a draft.",
-            "Local backups and encrypted mobile vault: desktop data is stored in local SQLite and an attachments folder with schema v4 backup and restore; the standalone mobile vault encrypts records in the browser for capturing documents away from the desk and transferring them manually."
+            "Daily journal alongside Apple Health: view meals, photos, symptoms, active medications, and imported Apple Health metrics (steps, sleep, heart rate, distance) side by side by date, with daily logging separated from multi-day reviews.",
+            "Medical records and side-by-side transcription: organize visits, lab markers, prescriptions, and follow-ups in one place. Transcribe records in a split-pane view next to local report originals, with reference range bands plotted directly on lab trend charts.",
+            "Local search and deterministic lab comparisons: search by department, lab marker, trigger, or note without remembering exact titles. Changes across measurements are computed locally for matching markers, units, and labs rather than leaving arithmetic to a language model.",
+            "Opt-in AI assistant with local checks: works with DeepSeek, OpenAI, Bailian, SiliconFlow, custom endpoints, and local Codex, with selectable response styles. Before any cloud request, you can deselect individual records and review the exact payload; generated drafts are checked locally for potential allergen conflicts, clinical overreach, or unverified text excerpts.",
+            "Offline backups and encrypted mobile vault: desktop records live in a local SQLite database and attachments folder with portable backup and restore. A standalone encrypted mobile vault makes it easy to capture documents on the go and transfer them back manually."
           ]
         },
         {
-          "title": "v1.6.0: Finding records, comparing results, and checking drafts (December 17, 2026)",
+          "title": "Release highlights",
           "items": [
-            "Find a record without remembering its title. Local Search in the AI Assistant matches terms such as LDL against departments, lab markers, providers, symptoms, triggers, and notes, among other fields.",
-            "Compare like with like. Local code groups verified, exact values by marker, unit, and testing lab. It shows the earliest and latest values, changes since the previous and first measurements, and where the result falls relative to the reference range. The summary counts unverified or inexact values it excluded.",
-            "Choose what to share. When attaching records, you can deselect individual entries. Every change rebuilds the preview and the numerical summary and invalidates the previous approval. Both the API key and ChatGPT/Codex options require you to confirm the revised content before sending it.",
-            "Prepare for a visit. Choose a standard summary, concise bullet points, or questions for your next visit. The preference stays on your device. The overview separates follow-ups due today from those due in the next seven days. It also flags active medication records whose end dates have passed or are approaching for review, not as instructions to stop treatment.",
-            "Check AI drafts locally. The app flags potential allergen conflicts, prescribed diet restrictions, possible diagnostic or medication advice, and unresolved urgent symptom flags in the record. It also checks excerpts against TXT files or pasted text and marks any missing verbatim match. This text check does not apply to images or PDFs. The checks leave the original draft intact and cannot replace clinical judgment."
+            "v1.6.0 (2026-12-17): added multi-field local search, deterministic lab summaries, per-record selection before AI requests, response style preferences, local draft safety checks, and upcoming follow-up/medication review cues.",
+            "v1.5.0 (2026-11–12): introduced Apple Health ZIP/XML imports, separated daily logging from multi-day reviews, streamlined navigation, added split-pane transcription and lab reference bands, and added official DeepSeek API support. See the Changelog below for detailed fixes."
           ]
         },
         {
-          "title": "What changed in v1.5.0",
+          "title": "Architecture and boundaries",
           "items": [
-            "December 1 UI and workflow overhaul: split daily tracking into Daily Journal, Recent Review, and Meal Reference tabs, added a same-day Symptoms & Medications card backed by existing medical records (not a daily pill-tracking checklist), and pinned unresolved emergency alerts outside section tabs.",
-            "Streamlined medical records and lab visuals: added an onboarding checklist for empty archives, unified Upload Documents and Manual Entry actions, deduplicated file lists, added side-by-side document transcription, lab trend reference bands, and single-value scales, and replaced repetitive banners with quiet footer disclosures while keeping all safety confirmations.",
-            "Navigation consolidation and DeepSeek support: grouped 12 sidebar items into Daily Log and Medical Records, added the official DeepSeek preset with normalized plain-text payloads, JSON output, and specific HTTP 402/404/422 guidance.",
-            "Apple Health import and standalone meal logging: streams official ZIP/XML exports alongside daily meals and photos without Apple ID, iCloud access, or live HealthKit sync.",
-            "November 30 stability fixes (24ddd76): removed nested SQLite connections during attachment merging, counted AI drafts in attachment references, enforced streaming byte limits on ZIP restores, enabled consecutive imports, cleared stale provider settings on switch, and hardened mobile navigation and emoji title truncation."
-          ]
-        },
-        {
-          "title": "Technology and privacy",
-          "items": [
-            "Stack: Python standard library, SQLite, and vanilla HTML/CSS/JavaScript with no frontend build step, running locally.",
-            "Storage: desktop records and device samples live in local SQLite and photos in an attachments directory rather than browser cache. Desktop databases, ZIP backups, and transfer packages are not application-layer encrypted (OS disk encryption and regular backups are recommended); the mobile vault and its backups are encrypted.",
-            "Network boundary: routine logging, search, and trends work offline. Data is sent to a model provider only when an AI action is initiated and confirmed; the mobile vault makes no model calls.",
-            "Blog boundary: this blog only presents the project overview and links to the source repository; it hosts no health data or backend service."
-          ]
-        },
-        {
-          "title": "Current scope and limitations",
-          "items": [
-            "Compatibility: v1.6.0 keeps the existing pages, SQLite schema v4, and ZIP backup formats v1–v4. Existing records open without migration or new runtime dependencies.",
-            "Verification: commit bae23e9 passed GitHub Actions. The project release notes report 169 passing Node tests and 250 passing Python tests. The project tests were not rerun for this blog update.",
-            "Ongoing verification: export variations across real devices and real-model output quality require continued testing. Viewing activity and meals on the same day supports personal review, not causal inference or health scoring.",
-            "Medical boundary: not intended for diagnosis, disease risk prediction, prescribing, dose adjustment, or emergency exclusion, and does not replace professional medical judgment.",
-            "Recommendation: verify AI extracts and drafts against original reports and keep independent backups of important medical records."
+            "Lightweight and local-first: built with the Python standard library, SQLite, and vanilla HTML/CSS/JavaScript with zero runtime dependencies. This blog only hosts the project overview, never user data or a backend service.",
+            "Privacy and storage: logging, search, and trends run completely offline; data is sent to a model provider only after you initiate an AI request and confirm the preview. Full-disk encryption and regular backups are recommended on desktop, while the mobile vault encrypts data in the browser.",
+            "Medical boundary: designed strictly for personal organization and visit preparation—not for diagnosis, prescribing, or adjusting medication. Always rely on original reports and qualified clinicians. Current public release: v1.6.0 (commit bae23e9)."
           ]
         }
       ],

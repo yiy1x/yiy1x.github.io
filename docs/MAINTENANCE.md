@@ -24,7 +24,7 @@
 1. **准备素材**：可直接复用 `docs/templates/project.md`、`docs/templates/paper.md` 或 `docs/templates/note.md` 模板提供一段中文 Markdown（或论文 arXiv / 会议链接），写明「新增」还是「更新已有条目」、仓库/论文链接、核心变化与日期，不需要手写 JSON。
 2. **登记外部链接**：所有外链统一写入 `content.json` 的顶层 `links`，通过 `urlKey` / `githubKey` / `authorSourceKey` 引用，不在文章正文中硬编码重复 URL。
 3. **编辑条目（`content.json`）**：
-   - **项目**：中英文独立展示，分别填写 `title` / `titleEn`、`summaryZh` / `summary`、`brief`（首页一句速览）、`sections` / `sectionsEn`、`resources[].label` / `labelEn`。保留首次发布日期 `publishedAt`，后续实质更新只改 `updatedAt` 与 `sourceCheckedAt`。
+   - **项目**：中英文独立展示，分别填写 `title` / `titleEn`、`summaryZh` / `summary`、`brief`（首页一句速览）、`sections` / `sectionsEn`、`resources[].label` / `labelEn`。保留首次发布日期 `publishedAt`，后续实质更新只改 `updatedAt` 与 `sourceCheckedAt`。正文按常青产品介绍编写：同一能力不跨节重复，避免堆砌历史小修补流水账与内部工程细节，隐私与医疗边界集中在末尾一节说清。
    - **论文**：保留英文原名、完整作者表与英文详情。用 `isSelf: true` 加粗 **Yi Yang**；有原文依据时标 `equalContribution`（`*`）和 `corresponding`（`†`）。**不恢复**占位置的共一/通讯图例行，**不放** OpenReview 或 ORCID 链接。刚录用、尚未公开 arXiv 或代码链接的论文可暂留 `resources: []` 且省略 `publication.urlKey` 与 `authorSourceKey`，在 `sourceNote` 注明依据，待链接公开后再补。
    - **论文状态变更**（如预印本中稿）：只改该条目的 `publication` 字段，首页「研究与实践」、主题总览、论文页、详情页会自动同步更新。
 4. **按需更新动态（`updates`）**：
