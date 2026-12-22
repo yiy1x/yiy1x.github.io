@@ -45,6 +45,7 @@
   ],
   "featuredEntry": "ocsd",
   "paperOrder": [
+    "aepo",
     "ocsd",
     "futurebridge-opd",
     "multilcr",
@@ -95,6 +96,89 @@
     }
   ],
   "entries": [
+    {
+      "slug": "aepo",
+      "brief": {
+        "title": "AEPO",
+        "summary": "Using action-context grouping and echo-loop penalization for more accurate credit assignment in multi-turn LLM agents.",
+        "summaryZh": "结合动作上下文分组与重复回路惩罚，改进多轮大模型 Agent 的信用分配与策略优化。"
+      },
+      "topic": "papers",
+      "title": "Action Context Grouping and Echo Penalization for Agent Policy Optimization",
+      "originalTitle": "Action Context Grouping and Echo Penalization for Agent Policy Optimization",
+      "authors": [
+        {
+          "name": "Cong Qin",
+          "equalContribution": true
+        },
+        {
+          "name": "Jiaye Lin",
+          "equalContribution": true,
+          "corresponding": true
+        },
+        {
+          "name": "Yi Yang",
+          "isSelf": true,
+          "equalContribution": true
+        },
+        {
+          "name": "Yangyi Fang",
+          "equalContribution": true
+        },
+        {
+          "name": "Xiaoliang Fu",
+          "equalContribution": true
+        },
+        {
+          "name": "Chishui Chen"
+        },
+        {
+          "name": "Lichao Ma"
+        },
+        {
+          "name": "Chaowen Hu"
+        },
+        {
+          "name": "Jiawen Kang"
+        },
+        {
+          "name": "Jiaxing Song"
+        },
+        {
+          "name": "Lu Pan"
+        },
+        {
+          "name": "Ke Zeng"
+        }
+      ],
+      "relation": "自己的论文",
+      "publishedAt": "2026-12-18",
+      "publication": {
+        "status": "accepted",
+        "venue": "ICLR",
+        "year": 2027
+      },
+      "sourceCheckedAt": "2026-12-22",
+      "summary": "Action Echo Policy Optimization (AEPO) addresses spatial degeneracy and temporal blindness in observation-centered stepwise group relative reinforcement learning for multi-turn LLM agents. It combines step-level Action-Conditioned Spatial Disambiguation (ACSD) via action-similarity soft baselines with trajectory-level echo-loop penalization to improve credit assignment without dense history-matching sparsity.",
+      "summaryZh": "AEPO 针对多轮大模型 Agent 步级群体相对强化学习中的空间退化（模糊观测混淆不同状态）与时间盲视（忽略重复回路冗余），结合步级动作条件空间消歧（ACSD）与轨迹级回声循环惩罚，在不引入稠密历史匹配稀疏性的前提下改进信用分配。",
+      "sections": [
+        {
+          "title": "Publication",
+          "paragraphs": [
+            "Accepted by ICLR 2027. Public paper and code links will be added once released."
+          ]
+        },
+        {
+          "title": "Overview",
+          "paragraphs": [
+            "Observation-centered stepwise group relative reinforcement learning trains multi-turn LLM agents efficiently, but grouping states solely by raw environmental observations introduces two credit assignment biases: spatial degeneracy, where ambiguous observations confound structurally distinct states, and temporal blindness, where discounted future returns fail to explicitly penalize repetitive behavioral loops (the Echo Trap).",
+            "Action Echo Policy Optimization (AEPO) addresses both bottlenecks without the sample sparsity of dense history matching. At the step level, Action-Conditioned Spatial Disambiguation (ACSD) builds a soft weighted baseline using action-text similarities to isolate spatial noise; at the trajectory level, Difficulty-Aware Echo Penalty penalizes repetitive behavioral loops for more accurate credit assignment."
+          ]
+        }
+      ],
+      "resources": [],
+      "sourceNote": "Accepted by ICLR 2027 per author confirmation on 2026-12-18; author order, 5 co-first markers, and corresponding author marker (Jiaye Lin) provided by author on 2026-12-22; title and method overview verified against the ICLR 2027 Submission 58309 public abstract. Paper and code links pending public release."
+    },
     {
       "slug": "health-journal",
       "brief": {
@@ -1210,6 +1294,14 @@
       "text": "知己 · 健康手记更新至 v1.6.0：查化验结果时，本机会按指标、单位和检测机构分组，算出与上次相比的变化。向 AI 提问前可逐条选择档案，整理报告后还能核对摘录是否与原文一致。",
       "textEn": "Health Journal v1.6.0 groups lab results by marker, unit, and lab and calculates changes on your device. You can choose which records to send to AI and check draft excerpts against the original report text.",
       "entrySlug": "health-journal"
+    },
+    {
+      "id": "aepo-iclr-2027",
+      "date": "2026-12-18",
+      "pinned": true,
+      "text": "论文 AEPO 被 ICLR 2027 录用！AEPO 结合动作上下文分组与回声循环惩罚，缓解多轮大模型 Agent 强化学习中的空间退化与重复回路问题，改进信用分配。",
+      "textEn": "Our paper AEPO has been accepted to ICLR 2027! AEPO combines action-context grouping and echo-loop penalization to address spatial degeneracy and repetitive loops for more accurate credit assignment in multi-turn LLM agents.",
+      "entrySlug": "aepo"
     }
   ]
 }

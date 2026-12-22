@@ -181,7 +181,7 @@ export function createSiteModel(input, notesLibrary = { notes: [], folders: new 
     if (entry.topic === 'papers' || entry.authors !== undefined) {
       array(entry.authors, 'entry.authors');
       if (!entry.authors.length) throw new Error('A paper must have at least one author');
-      resolveLink(entry, 'authorSource');
+      resolveLink(entry, 'authorSource', true);
       for (const author of entry.authors) {
         record(author, 'author');
         text(author.name, 'author.name');

@@ -1,6 +1,6 @@
 # 博客维护与交接手册
 
-> 最近更新：2026-12-16  
+> 最近更新：2026-12-22  
 > 适用站点：[杨逸的技术博客](https://yiy1x.github.io/) · [English](https://yiy1x.github.io/en/)  
 > 源码仓库：[yiy1x/yiy1x.github.io](https://github.com/yiy1x/yiy1x.github.io)
 
@@ -25,7 +25,7 @@
 2. **登记外部链接**：所有外链统一写入 `content.json` 的顶层 `links`，通过 `urlKey` / `githubKey` / `authorSourceKey` 引用，不在文章正文中硬编码重复 URL。
 3. **编辑条目（`content.json`）**：
    - **项目**：中英文独立展示，分别填写 `title` / `titleEn`、`summaryZh` / `summary`、`brief`（首页一句速览）、`sections` / `sectionsEn`、`resources[].label` / `labelEn`。保留首次发布日期 `publishedAt`，后续实质更新只改 `updatedAt` 与 `sourceCheckedAt`。
-   - **论文**：保留英文原名、完整作者表与英文详情。用 `isSelf: true` 加粗 **Yi Yang**；有原文依据时标 `equalContribution`（`*`）和 `corresponding`（`†`）。**不恢复**占位置的共一/通讯图例行，**不放** OpenReview 或 ORCID 链接。
+   - **论文**：保留英文原名、完整作者表与英文详情。用 `isSelf: true` 加粗 **Yi Yang**；有原文依据时标 `equalContribution`（`*`）和 `corresponding`（`†`）。**不恢复**占位置的共一/通讯图例行，**不放** OpenReview 或 ORCID 链接。刚录用、尚未公开 arXiv 或代码链接的论文可暂留 `resources: []` 且省略 `publication.urlKey` 与 `authorSourceKey`，在 `sourceNote` 注明依据，待链接公开后再补。
    - **论文状态变更**（如预印本中稿）：只改该条目的 `publication` 字段，首页「研究与实践」、主题总览、论文页、详情页会自动同步更新。
 4. **按需更新动态（`updates`）**：
    - 关联站内文章的动态填写 `entrySlug`（自动继承分类，不再填 `topicId`）。
@@ -52,7 +52,7 @@
    - **置底例外**：`listPlacement: "last"` 的条目（当前仅 `personal-blog`）始终排在最后，其介绍动态设 `showOnHome: false` 仅留在「全部动态」。
    - **纯时间倒序穿插**：每条论文、项目和精选笔记均按自身真实日期倒序排列（项目/笔记优先用 `updatedAt`，否则 `publishedAt`；论文优先用 `publishedAt`，否则 `publication.year-month`），不再把论文捆成一整块。同日期论文优先按 `paperOrder`、再按「一作 > 共一 > 其他作者」排；同日期项目按后加入者在前。
 2. **「论文」子页（`model.orderedPapers` / `model.entriesForTopic('papers')`）**：
-   - `paperOrder` 内的论文严格保持指定顺序（当前为 `ocsd → futurebridge-opd → multilcr → skill-or-skip → lawshift → lawre → qr-ljp`），未列入 `paperOrder` 的新论文自动按时间倒序与作者顺位参与排列。
+   - `paperOrder` 内的论文严格保持指定顺序（当前为 `aepo → ocsd → futurebridge-opd → multilcr → skill-or-skip → lawshift → lawre → qr-ljp`），未列入 `paperOrder` 的新论文自动按时间倒序与作者顺位参与排列。
 
 ---
 

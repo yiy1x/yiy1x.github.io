@@ -51,6 +51,7 @@ test('health journal uses shared bilingual routes and project news without chang
   assert.notEqual(update.showOnHome, false);
   assert.deepEqual(model.entriesForTopic('papers').map(entry => entry.slug), content.paperOrder);
   assert.deepEqual(model.orderedEntries.map(entry => entry.slug), [
+    'aepo',
     'health-journal',
     'ocsd',
     'project-manager',
@@ -339,10 +340,21 @@ test('Health Journal v1.6.0 leads recent work without replacing the pinned paper
   assert.equal(health.sourceCheckedAt, health.updatedAt);
   assert.equal(manager.updatedAt, '2026-12-01');
   const ocsd = model.entry('ocsd');
+  const aepo = model.entry('aepo');
+  assert.equal(aepo.publication.status, 'accepted');
+  assert.equal(aepo.publication.venue, 'ICLR');
+  assert.equal(aepo.publication.year, 2027);
+  assert.equal(aepo.authors.length, 12);
+  assert.deepEqual(aepo.authors.filter(author => author.equalContribution).map(author => author.name), [
+    'Cong Qin', 'Jiaye Lin', 'Yi Yang', 'Yangyi Fang', 'Xiaoliang Fu',
+  ]);
+  assert.deepEqual(aepo.authors.filter(author => author.corresponding).map(author => author.name), ['Jiaye Lin']);
+  assert.deepEqual(aepo.authors.filter(author => author.isSelf).map(author => author.name), ['Yi Yang']);
   assert.equal(ocsd.publication.status, 'accepted');
   assert.equal(ocsd.publication.venue, 'AAAI');
   assert.equal(ocsd.publication.year, 2027);
-  assert.equal(model.orderedEntries[0].slug, health.slug);
+  assert.equal(model.orderedEntries[0].slug, aepo.slug);
+  assert.equal(model.orderedEntries[1].slug, health.slug);
   const projectSlugs = model.orderedEntries.filter(entry => entry.topic === 'projects').map(entry => entry.slug);
   assert.equal(projectSlugs[0], health.slug);
   assert.equal(projectSlugs[1], manager.slug);
@@ -368,10 +380,12 @@ test('Health Journal v1.6.0 leads recent work without replacing the pinned paper
     release.id, 'health-journal-2026-12-01', 'health-journal-v150', 'health-journal-introduction',
   ]);
   assert.equal(model.homeUpdates.filter(update => update.entrySlug === health.slug).length, 1);
-  assert.equal(model.homeUpdates[0].id, 'ocsd-aaai-2027');
+  assert.equal(model.homeUpdates[0].id, 'aepo-iclr-2027');
   assert.equal(model.homeUpdates[0].pinned, true);
-  assert.equal(model.homeUpdates[1].id, release.id);
-  assert.equal(model.homeUpdates[2].id, 'project-manager-2026-12-01');
+  assert.equal(model.homeUpdates[1].id, 'ocsd-aaai-2027');
+  assert.equal(model.homeUpdates[1].pinned, true);
+  assert.equal(model.homeUpdates[2].id, release.id);
+  assert.equal(model.homeUpdates[3].id, 'project-manager-2026-12-01');
   assert.ok(!model.homeUpdates.some(update => update.id === 'ocsd-arxiv-preprint'));
   assert.ok(!model.homeUpdates.some(update => update.id === 'health-journal-introduction'));
   assert.ok(!model.homeUpdates.some(update => update.id === 'health-journal-v150'));
@@ -395,6 +409,7 @@ test('paper lists show concise inline venues and a single bottom resource row', 
   for (const page of ['topics/papers/index.html', 'en/topics/papers/index.html', 'archive/index.html']) {
     const html = await readFile(new URL(`site/${page}`, import.meta.url), 'utf8');
     assert.ok(!html.includes('class="publication-status"'), `${page} should not render a middle venue pill row`);
+    assert.ok(html.includes('<span class="entry-venue" lang="en"> (ICLR 2027)</span>'), page);
     assert.ok(html.includes('class="venue-link">AAAI 2027</a>'), page);
     assert.ok(html.includes('class="venue-link">arXiv</a>'), page);
     assert.ok(html.includes('class="venue-link">EMNLP 2026</a>'), page);
@@ -412,12 +427,15 @@ test('a newer update for the same paper cannot silently replace a pinned announc
   input.updates.push({ id: 'ocsd-followup', date: '2099-01-01', entrySlug: 'ocsd', text: '代码更新', textEn: 'Code update' });
   const before = structuredClone(input);
   const model = createSiteModel(input);
-  assert.equal(model.homeUpdates[0].id, 'ocsd-aaai-2027');
+  assert.equal(model.homeUpdates[0].id, 'aepo-iclr-2027');
+  assert.equal(model.homeUpdates[1].id, 'ocsd-aaai-2027');
   assert.equal(model.homeUpdates.filter(update => update.entrySlug === 'ocsd').length, 1);
   assert.equal(model.orderedUpdates[0].id, 'ocsd-followup');
   assert.deepEqual(input, before);
   input.updates.find(update => update.id === 'ocsd-aaai-2027').pinned = false;
-  assert.equal(createSiteModel(input).homeUpdates[0].id, 'ocsd-followup');
+  const unpinnedModel = createSiteModel(input);
+  assert.equal(unpinnedModel.homeUpdates[0].id, 'aepo-iclr-2027');
+  assert.equal(unpinnedModel.homeUpdates[1].id, 'ocsd-followup');
 });
 
 test('same-day interleaved papers honor paper priority without a cyclic comparator', () => {
@@ -453,8 +471,9 @@ test('pinned news stays first on homepage even when newer updates arrive while h
     textEn: 'Future update',
   });
   const model = createSiteModel(input);
-  assert.equal(model.homeUpdates[0].id, 'ocsd-aaai-2027');
-  assert.equal(model.homeUpdates[1].id, 'future-news');
+  assert.equal(model.homeUpdates[0].id, 'aepo-iclr-2027');
+  assert.equal(model.homeUpdates[1].id, 'ocsd-aaai-2027');
+  assert.equal(model.homeUpdates[2].id, 'future-news');
   assert.equal(model.orderedUpdates[0].id, 'future-news');
   const invalidHiddenPin = structuredClone(content);
   invalidHiddenPin.updates.find(update => update.id === 'ocsd-aaai-2027').showOnHome = false;
