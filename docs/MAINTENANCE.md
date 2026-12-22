@@ -21,7 +21,7 @@
 
 ### 2.1 新增或更新项目 / 论文
 
-1. **准备素材**：只需提供一段中文 Markdown（或论文 arXiv / 会议链接），写明「新增」还是「更新已有条目」、仓库/论文链接、核心变化与日期，不需要手写 JSON。
+1. **准备素材**：可直接复用 `docs/templates/project.md`、`docs/templates/paper.md` 或 `docs/templates/note.md` 模板提供一段中文 Markdown（或论文 arXiv / 会议链接），写明「新增」还是「更新已有条目」、仓库/论文链接、核心变化与日期，不需要手写 JSON。
 2. **登记外部链接**：所有外链统一写入 `content.json` 的顶层 `links`，通过 `urlKey` / `githubKey` / `authorSourceKey` 引用，不在文章正文中硬编码重复 URL。
 3. **编辑条目（`content.json`）**：
    - **项目**：中英文独立展示，分别填写 `title` / `titleEn`、`summaryZh` / `summary`、`brief`（首页一句速览）、`sections` / `sectionsEn`、`resources[].label` / `labelEn`。保留首次发布日期 `publishedAt`，后续实质更新只改 `updatedAt` 与 `sourceCheckedAt`。
