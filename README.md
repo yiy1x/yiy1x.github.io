@@ -33,9 +33,9 @@ See [the maintenance & handoff guide](docs/MAINTENANCE.md) for the full editoria
 - JSON projects and notes use `title` / `titleEn`, `sections` / `sectionsEn`, `brief.title` / `brief.titleEn`, and `resources[].label` / `labelEn` for separate Chinese and English pages. Markdown notes may have Chinese-only bodies, explicitly identified on the English route. Paper titles and detail bodies remain English in both locales; slugs and resource URLs are shared.
 - `updates` contains dated, bilingual news. An `entrySlug` automatically supplies its category; external or plain-text updates may use `topicId`.
 - News uses newest dates first; for matching dates, later entries in `updates` appear first on both the homepage and the full history. Append new updates rather than changing IDs or duplicating records to reorder them.
-- `showOnHome: false` keeps a news item in the complete history but excludes it from the homepage's five-item preview.
-- `pinned: true` silently pins an eligible news item to the top of the homepage's five-item preview regardless of newer updates (without adding extra label text beside the date), while `/updates/` remains purely chronological. Remove `pinned` to unpin.
-- On the homepage's five-item preview, each linked `entrySlug` appears at most once. Pinned updates take precedence during deduplication, even over newer news for the same entry; otherwise the newest eligible update wins. Multiple pins for one entry select the newest pin. Removing a pin restores normal selection; all historical updates remain under `/updates/`.
+- `showOnHome: false` keeps a news item in the complete history but excludes it from the homepage's eight-item preview.
+- `pinned: true` silently pins an eligible news item to the top of the homepage's eight-item preview regardless of newer updates (without adding extra label text beside the date), while `/updates/` remains purely chronological. Remove `pinned` to unpin.
+- On the homepage's eight-item preview, each linked `entrySlug` appears at most once. Pinned updates take precedence during deduplication, even over newer news for the same entry; otherwise the newest eligible update wins. Multiple pins for one entry select the newest pin. Removing a pin restores normal selection; all historical updates remain under `/updates/`.
 - `i18n.mjs` contains interface translations; `routes.mjs` provides shared bilingual routes. The language switch preserves the current article or topic.
 
 ## Project news policy

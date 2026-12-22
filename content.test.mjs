@@ -160,14 +160,17 @@ test('news keeps latest same-day additions first without losing history or mutat
     { id: 'second-a', date: '2026-11-22', text: '较晚添加', textEn: 'Later addition' },
     { id: 'archive-only', date: '2026-11-23', text: '仅历史', textEn: 'History only', showOnHome: false },
     { id: 'month-only', date: '2026-10', text: '月份记录', textEn: 'Month-only date' },
+    { id: 'autumn', date: '2026-09-15', text: '九月记录', textEn: 'September record' },
+    { id: 'summer', date: '2026-08-10', text: '八月记录', textEn: 'August record' },
+    { id: 'spring', date: '2026-05-01', text: '五月记录', textEn: 'May record' },
     { id: 'older', date: '2025-12-31', text: '旧记录', textEn: 'Older record' },
     { id: 'new-year', date: '2027-01-01', text: '跨年', textEn: 'New year' },
     { id: 'newest', date: '2027-01-02', text: '最新', textEn: 'Newest' },
   ];
   const before = structuredClone(input);
   const model = createSiteModel(input);
-  assert.deepEqual(model.orderedUpdates.map(update => update.id), ['newest', 'new-year', 'archive-only', 'second-a', 'first-z', 'month-only', 'older']);
-  assert.deepEqual(model.homeUpdates.map(update => update.id), ['newest', 'new-year', 'second-a', 'first-z', 'month-only']);
+  assert.deepEqual(model.orderedUpdates.map(update => update.id), ['newest', 'new-year', 'archive-only', 'second-a', 'first-z', 'month-only', 'autumn', 'summer', 'spring', 'older']);
+  assert.deepEqual(model.homeUpdates.map(update => update.id), ['newest', 'new-year', 'second-a', 'first-z', 'month-only', 'autumn', 'summer', 'spring']);
   assert.deepEqual(input, before);
   assert.ok(Object.isFrozen(model.orderedUpdates));
   assert.ok(Object.isFrozen(model.homeUpdates));
@@ -210,7 +213,7 @@ test('personal blog introduces this site with shared resources and distinct lang
   assert.ok(model.orderedUpdates.indexOf(update) < model.orderedUpdates.findIndex(item => item.id === 'project-manager-introduction'));
   assert.equal(update.showOnHome, false);
   assert.ok(!model.homeUpdates.includes(update));
-  assert.equal(model.homeUpdates.length, 5);
+  assert.equal(model.homeUpdates.length, 8);
   assert.equal(model.content.entries.filter(item => item.slug === entry.slug).length, 1);
   assert.equal(model.orderedUpdates.filter(item => item.id === update.id).length, 1);
 });

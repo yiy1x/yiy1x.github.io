@@ -344,7 +344,7 @@ export function createSiteModel(input, notesLibrary = { notes: [], folders: new 
       seenHomeEntries.add(update.entrySlug);
     }
     return true;
-  }).slice(0, 5);
+  }).slice(0, 8);
 
   function route(key) {
     const result = routes.get(key);
