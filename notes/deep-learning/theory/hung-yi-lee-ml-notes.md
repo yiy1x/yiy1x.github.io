@@ -4,7 +4,7 @@ title: 李宏毅机器学习笔记
 titleEn: Hung-yi Lee Machine Learning Notes
 date: 2024-04-29
 summary: 李宏毅机器学习课程中优化方法、CNN 与 self-attention 的学习记录。
-summaryEn: "Original Chinese study notes: Hung-yi Lee Machine Learning Notes."
+summaryEn: Course notes covering optimization techniques, CNNs, and self-attention from Hung-yi Lee's ML lectures.
 sourceLabel: 原载于 CSDN
 sourceLabelEn: Originally on CSDN
 sourceUrl: https://blog.csdn.net/weixin_49119476/article/details/138314932

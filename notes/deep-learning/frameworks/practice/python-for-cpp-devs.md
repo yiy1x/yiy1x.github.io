@@ -1,10 +1,10 @@
 ---
 slug: python-for-cpp-devs
-title: 【python】C++选手的python学习笔记
+title: 面向 C++ 选手的 Python 学习笔记
 titleEn: Python Notes for a C++ Programmer
 date: 2024-05-09
 summary: 从 C++ 转向 Python 时记录的语法、容器、函数和常用操作。
-summaryEn: "Original Chinese study notes: Python Notes for a C++ Programmer."
+summaryEn: Syntax, containers, functions, and everyday idioms when moving from C++ to Python.
 sourceLabel: 原载于 CSDN
 sourceLabelEn: Originally on CSDN
 sourceUrl: https://blog.csdn.net/weixin_49119476/article/details/138620112

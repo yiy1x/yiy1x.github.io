@@ -1,10 +1,10 @@
 ---
 slug: css3-notes
-title: Web开发（二）CSS3基础与进阶
+title: Web 开发（二）：CSS3 基础与进阶
 titleEn: "Web Development II: CSS3 Basics and Beyond"
 date: 2025-01-15
 summary: CSS 选择器、文字与背景属性、显示模式及综合案例笔记。
-summaryEn: "Original Chinese study notes: Web Development II: CSS3 Basics and Beyond."
+summaryEn: Notes on CSS selectors, typography, background properties, display modes, and layout examples.
 sourceLabel: 原载于 CSDN
 sourceLabelEn: Originally on CSDN
 sourceUrl: https://blog.csdn.net/weixin_49119476/article/details/145169216

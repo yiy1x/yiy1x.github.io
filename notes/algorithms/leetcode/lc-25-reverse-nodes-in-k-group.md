@@ -1,10 +1,10 @@
 ---
 slug: lc-25-reverse-nodes-in-k-group
-title: 【LeetCode】Leetcode25. K 个一组翻转链表
+title: LeetCode 25. K 个一组翻转链表
 titleEn: LeetCode 25. Reverse Nodes in k-Group
 date: 2024-08-02
 summary: 分组翻转链表的实现，以及 C++ 指针参数传递的排查记录。
-summaryEn: "Original Chinese study notes: LeetCode 25. Reverse Nodes in k-Group."
+summaryEn: Grouped linked-list reversal implementation and debugging notes on C++ pointer parameters.
 sourceLabel: 原载于 CSDN
 sourceLabelEn: Originally on CSDN
 sourceUrl: https://blog.csdn.net/weixin_49119476/article/details/140873595

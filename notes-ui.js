@@ -30,7 +30,7 @@
   const backdrop = document.querySelector('.sidebar-backdrop');
   const openButtons = [...document.querySelectorAll('[data-sidebar-open]')];
   const closeButtons = [...document.querySelectorAll('[data-sidebar-close]')];
-  const narrowQuery = window.matchMedia('(max-width: 679px)');
+  const narrowQuery = window.matchMedia('(max-width: 780px)');
   const storageKey = 'notesSidebarCollapsed';
 
   function readSession(key) {

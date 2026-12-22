@@ -1,10 +1,10 @@
 ---
 slug: lc-452-minimum-arrows-balloons
-title: 【LeetCode】Leetcode452. 用最少数量的箭引爆气球
-titleEn: LeetCode 452. Minimum Number of Arrows
+title: LeetCode 452. 用最少数量的箭引爆气球
+titleEn: LeetCode 452. Minimum Number of Arrows to Burst Balloons
 date: 2024-07-26
 summary: 区间排序与贪心选择的推导和 C++ 实现。
-summaryEn: "Original Chinese study notes: LeetCode 452. Minimum Number of Arrows."
+summaryEn: Interval sorting, greedy selection derivation, and C++ implementation.
 sourceLabel: 原载于 CSDN
 sourceLabelEn: Originally on CSDN
 sourceUrl: https://blog.csdn.net/weixin_49119476/article/details/140718474

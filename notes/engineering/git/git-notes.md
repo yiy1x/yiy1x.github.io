@@ -1,10 +1,10 @@
 ---
 slug: git-notes
-title: git学习笔记
+title: Git 学习笔记
 titleEn: Git Study Notes
 date: 2024-12-27
 summary: 廖雪峰 Git 教程学习笔记，包含命令、操作过程与原始截图。
-summaryEn: "Original Chinese study notes: Git Study Notes."
+summaryEn: Study notes from Liao Xuefeng's Git tutorial with commands, workflows, and screenshots.
 sourceLabel: 原载于 CSDN
 sourceLabelEn: Originally on CSDN
 sourceUrl: https://blog.csdn.net/weixin_49119476/article/details/144770317

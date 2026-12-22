@@ -98,7 +98,10 @@ export function parseFrontmatter(raw) {
 }
 
 function normalizeTitleText(value) {
-  return String(value || '').replace(/[\s\u3000]+/g, '').toLowerCase();
+  return String(value || '')
+    .replace(/^【[^】]+】\s*/, '')
+    .replace(/[\s\u3000：:（）()·—-]+/g, '')
+    .toLowerCase();
 }
 
 export function renderMarkdown(source, { resolveImage = value => value, pageTitle = '' } = {}) {
@@ -111,14 +114,29 @@ export function renderMarkdown(source, { resolveImage = value => value, pageTitl
     if (pageTitle && state.tokens.length >= 3 && state.tokens[0].type === 'heading_open' && state.tokens[0].tag === 'h1') {
       const firstInline = state.tokens[1];
       const firstText = (firstInline.children || []).filter(child => ['text', 'code_inline'].includes(child.type)).map(child => child.content).join('');
-      if (normalizeTitleText(firstText) === normalizeTitleText(pageTitle)) {
+      const h1Count = state.tokens.filter(token => token.type === 'heading_open' && token.tag === 'h1').length;
+      if (normalizeTitleText(firstText) === normalizeTitleText(pageTitle) || h1Count === 1) {
         state.tokens.splice(0, 3);
+      }
+    }
+    let headingShift = 0;
+    if (pageTitle) {
+      const rawLevels = state.tokens
+        .filter(token => token.type === 'heading_open')
+        .map(token => Number(token.tag.slice(1)));
+      if (rawLevels.length) {
+        const minLevel = Math.min(...rawLevels);
+        if (minLevel === 1) headingShift = 1;
+        else if (minLevel > 2) headingShift = 2 - minLevel;
       }
     }
     for (let index = 0; index < state.tokens.length; index += 1) {
       const token = state.tokens[index];
       if (token.type !== 'heading_open') continue;
-      const level = Math.max(2, Number(token.tag.slice(1)));
+      const rawLevel = Number(token.tag.slice(1));
+      const level = pageTitle
+        ? Math.min(6, Math.max(2, rawLevel + headingShift))
+        : Math.max(2, rawLevel);
       token.tag = `h${level}`;
       state.tokens[index + 2].tag = token.tag;
       const inline = state.tokens[index + 1];
@@ -170,7 +188,9 @@ export function renderMarkdown(source, { resolveImage = value => value, pageTitl
         if (!safeLink(attributes.src) || attributes.src.startsWith('mailto:')) throw new Error('Unsafe image URL');
         const src = resolveImage(attributes.src);
         images.push(src);
-        return { tagName: 'img', attribs: { src, alt: attributes.alt || '', ...(attributes.title ? { title: attributes.title } : {}), loading: 'lazy', decoding: 'async' } };
+        const rawAlt = (attributes.alt || '').trim();
+        const cleanAlt = /^(?:在这里插入图片描述|img|image-\d+)$/i.test(rawAlt) ? '' : rawAlt;
+        return { tagName: 'img', attribs: { src, alt: cleanAlt, ...(attributes.title ? { title: attributes.title } : {}), loading: 'lazy', decoding: 'async' } };
       },
     },
   });

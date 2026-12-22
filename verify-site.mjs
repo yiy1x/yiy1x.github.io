@@ -32,9 +32,12 @@ for (const route of model.routes) {
   assert.ok(html.includes(`data-page-key="${route.key}"`), route.path);
   assert.ok(html.includes(`<html lang="${route.locale}"`), route.path);
   assert.equal((html.match(/<h1\b/g) || []).length, 1, route.path);
-  const isNotesWorkspace = (route.kind === 'note' || route.kind === 'note-folder' || (route.kind === 'topic' && route.topicId === 'notes')) && model.notes.length > 0;
+  const isNoteDetail = route.kind === 'note' && model.notes.length > 0;
+  const noteRecord = isNoteDetail ? model.note(route.noteSlug) : null;
+  const noteHeadings = noteRecord ? ((route.locale === 'en' && noteRecord.htmlEn) ? noteRecord.headingsEn : noteRecord.headings) : [];
+  const hasTocSidebar = isNoteDetail && noteHeadings.length >= 1;
   const friends = html.match(/<aside class="side-block friend-links"[^>]*>([\s\S]*?)<\/aside>/)?.[1];
-  if (isNotesWorkspace) {
+  if (hasTocSidebar) {
     assert.ok(html.includes('id="notes-explorer-heading"'), route.path);
   } else if (model.content.friendLinks.length) {
     assert.ok(friends, route.path);
@@ -56,7 +59,7 @@ for (const route of model.routes) {
   } else {
     assert.ok(!html.includes('class="analytics-notice"'), route.path);
   }
-  if (isNotesWorkspace) {
+  if (isNoteDetail) {
     expectedScripts.push(`<script defer src="${model.asset(route.key, 'notes-ui.js')}?v=${notesUiVersion}"></script>`);
   }
   assert.deepEqual(scripts, expectedScripts, route.path);

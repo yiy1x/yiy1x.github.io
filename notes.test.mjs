@@ -53,19 +53,28 @@ test('markdown parser handles headings, TOC ids, fenced code, blockquotes, lists
   assert.ok(!renderMarkdown('[bad](javascript:alert(1))').html.includes('href="javascript:'));
 });
 
-test('rendered notes pages include explorer tree and Chinese-only notice on English route', async () => {
+test('rendered notes pages use editorial topic directory on lists and contextual TOC on reading pages', async () => {
   const zhNotesHome = await readFile(resolve(root, 'site/topics/notes/index.html'), 'utf8');
-  assert.ok(zhNotesHome.includes('class="notes-sidebar"'));
-  assert.ok(!zhNotesHome.includes('class="folder-count"'));
+  assert.ok(!zhNotesHome.includes('class="notes-sidebar"'));
+  assert.ok(zhNotesHome.includes('class="note-topic-index"'));
+  assert.ok(zhNotesHome.includes('id="about-heading"'));
   assert.ok(zhNotesHome.includes('深度学习'));
-  assert.ok(zhNotesHome.includes('git学习笔记'));
-  assert.ok(zhNotesHome.includes('data-tree-toggle'));
+  assert.ok(zhNotesHome.includes('Git 学习笔记'));
+  assert.ok(!zhNotesHome.includes('【PyTorch】'));
+  assert.ok(!zhNotesHome.includes('【LeetCode】'));
+  assert.ok(!zhNotesHome.includes('subtopic-nested'));
   const { document: notesDoc } = parseHTML(zhNotesHome);
-  const branches = [...notesDoc.querySelectorAll('.notes-sidebar details.explorer-branch')];
-  assert.ok(branches.length >= 10);
-  assert.ok(branches.every(branch => branch.hasAttribute('open')));
-  assert.equal(notesDoc.querySelectorAll('.notes-sidebar .explorer-folder summary a').length, 0);
-  assert.equal(notesDoc.querySelectorAll('.notes-sidebar .explorer-files a').length, library.notes.length);
+  assert.equal(notesDoc.querySelectorAll('.note-stream li[data-note-key]').length, library.notes.length);
+  assert.equal(notesDoc.querySelectorAll('.note-topic-index .topic-index-row').length, 3);
+  const zhFrameworks = await readFile(resolve(root, 'site/topics/notes/deep-learning/frameworks/index.html'), 'utf8');
+  assert.ok(zhFrameworks.includes('class="folder-filter-bar"'));
+  assert.ok(zhFrameworks.includes('class="entry-list entry-list-plain note-stream"'));
+  const zhLeetcode = await readFile(resolve(root, 'site/topics/notes/algorithms/leetcode/index.html'), 'utf8');
+  assert.ok(zhLeetcode.includes('class="folder-filter-bar"'));
+  assert.ok(zhLeetcode.includes('class="entry-list note-stream"'));
+  assert.ok(!zhLeetcode.includes('entry-list-plain'));
+  const enNotesHome = await readFile(resolve(root, 'site/en/topics/notes/index.html'), 'utf8');
+  assert.ok(!enNotesHome.includes('Original Chinese study notes:'));
   const zhHome = await readFile(resolve(root, 'site/index.html'), 'utf8');
   assert.ok(zhHome.includes('class="update-row"'));
   assert.ok(zhHome.includes('class="entry-type update-topic"'));
@@ -103,6 +112,7 @@ test('all fifteen original notes retain code, images, dates and source links', a
       const rendered = [...article.querySelectorAll('pre code')].map(code => code.textContent.replace(/\n+$/, ''));
       assert.deepEqual(rendered, blocks.map(code => code.replace(/\n+$/, '')), `Code changed: ${note.slug}`);
       assert.equal(article.querySelectorAll('img').length, note.imageCount, note.slug);
+      assert.ok(!article.innerHTML.includes('在这里插入图片描述'), `placeholder alt left in ${note.slug}`);
       assert.equal(document.querySelectorAll('h1').length, 1, note.slug);
       assert.equal(document.querySelector('article .article-meta time').getAttribute('datetime'), note.date);
       assert.ok(document.querySelector(`article a[href="${note.sourceUrl}"]`));
@@ -130,9 +140,19 @@ test('notes apply Shiki build-time highlighting, deduplicate leading H1, and ren
   assert.ok(pytorchHtml.includes('notes-ui.js'));
   const { document } = parseHTML(pytorchHtml);
   assert.notEqual(document.querySelector('.markdown-body h2')?.textContent?.trim(), document.querySelector('h1')?.textContent?.trim());
+  assert.ok(!pytorchHtml.includes('toc-section'));
+  const andrewHtml = await readFile(resolve(root, 'site/posts/andrew-ng-ml-notes/index.html'), 'utf8');
+  const { document: andrewDoc } = parseHTML(andrewHtml);
+  assert.equal(andrewDoc.querySelectorAll('.markdown-body h2').length, 2);
+  assert.equal(andrewDoc.querySelectorAll('.markdown-body h3').length, 13);
+  const pat1020Html = await readFile(resolve(root, 'site/posts/pat-b-1020/index.html'), 'utf8');
+  const { document: patDoc } = parseHTML(pat1020Html);
+  assert.equal(patDoc.querySelectorAll('.markdown-body h2').length, 5);
   const bertHtml = await readFile(resolve(root, 'site/posts/bert-config-mismatch/index.html'), 'utf8');
   assert.ok(!bertHtml.includes('class="sidebar-toc"'));
-  assert.ok(bertHtml.includes('class="explorer-tree"'));
+  assert.ok(!bertHtml.includes('class="notes-sidebar"'));
+  assert.ok(bertHtml.includes('id="about-heading"'));
+  assert.ok(bertHtml.includes('notes-ui.js'));
 });
 
 test('Markdown supports full heading depth, nested lists, tables and offline math without running HTML', () => {

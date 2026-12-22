@@ -4,7 +4,7 @@ title: 吴恩达机器学习笔记
 titleEn: Andrew Ng Machine Learning Notes
 date: 2024-04-29
 summary: 吴恩达机器学习课程的学习记录与课程截图。
-summaryEn: "Original Chinese study notes: Andrew Ng Machine Learning Notes."
+summaryEn: Study notes and lecture screenshots from Andrew Ng's 2022 Machine Learning course.
 sourceLabel: 原载于 CSDN
 sourceLabelEn: Originally on CSDN
 sourceUrl: https://blog.csdn.net/weixin_49119476/article/details/138317667

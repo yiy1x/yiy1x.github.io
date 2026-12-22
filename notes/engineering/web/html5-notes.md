@@ -1,10 +1,10 @@
 ---
 slug: html5-notes
-title: Web开发（一）HTML5
+title: Web 开发（一）：HTML5
 titleEn: "Web Development I: HTML5"
 date: 2025-01-13
 summary: HTML 基础标签、表格、表单、语义与页面实例。
-summaryEn: "Original Chinese study notes: Web Development I: HTML5."
+summaryEn: HTML fundamentals covering core tags, tables, forms, semantic markup, and page examples.
 sourceLabel: 原载于 CSDN
 sourceLabelEn: Originally on CSDN
 sourceUrl: https://blog.csdn.net/weixin_49119476/article/details/145116018

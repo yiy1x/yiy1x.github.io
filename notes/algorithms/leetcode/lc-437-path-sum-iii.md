@@ -1,10 +1,10 @@
 ---
 slug: lc-437-path-sum-iii
-title: 【LeetCode】Leetcode437. 路径总和 III
+title: LeetCode 437. 路径总和 III
 titleEn: LeetCode 437. Path Sum III
 date: 2025-10-24
 summary: 双重 DFS 与前缀和解法的思路、代码和参考资料。
-summaryEn: "Original Chinese study notes: LeetCode 437. Path Sum III."
+summaryEn: Notes, code, and references comparing double DFS and prefix-sum approaches.
 sourceLabel: 原载于 CSDN
 sourceLabelEn: Originally on CSDN
 sourceUrl: https://blog.csdn.net/weixin_49119476/article/details/153829685

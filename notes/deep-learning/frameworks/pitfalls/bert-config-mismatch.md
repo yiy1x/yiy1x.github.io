@@ -1,11 +1,10 @@
 ---
 slug: bert-config-mismatch
-title: "RuntimeError: Error(s) in loading state_dict for BertModel: size
-  mismatch for bert.embeddings.word_e"
-titleEn: BertModel Word Embedding Size Mismatch
+title: BertModel 加载报错排查：词表维度不匹配（size mismatch）
+titleEn: Troubleshooting BertModel Word Embedding Size Mismatch
 date: 2024-10-14
 summary: Legal-BERT 加载时的词表维度报错、处理过程与当时的原因推测。
-summaryEn: "Original Chinese study notes: BertModel Word Embedding Size Mismatch."
+summaryEn: Debugging a vocabulary size mismatch when loading Legal-BERT and fixing bert_config.json.
 sourceLabel: 原载于 CSDN
 sourceLabelEn: Originally on CSDN
 sourceUrl: https://blog.csdn.net/weixin_49119476/article/details/142929771

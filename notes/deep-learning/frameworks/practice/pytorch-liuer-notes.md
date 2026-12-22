@@ -1,10 +1,10 @@
 ---
 slug: pytorch-liuer-notes
-title: 【PyTorch】刘二大人的Pytorch深度学习实践学习笔记
+title: 刘二大人 PyTorch 深度学习实践笔记
 titleEn: "PyTorch Practice: Liu Er Course Notes"
 date: 2024-07-11
 summary: 刘二大人 PyTorch 深度学习实践课程的原始学习记录、代码与配图。
-summaryEn: "Original Chinese study notes: PyTorch Practice: Liu Er Course Notes."
+summaryEn: Course notes, code snippets, and diagrams from Liu Er's PyTorch deep learning tutorials.
 sourceLabel: 原载于 CSDN
 sourceLabelEn: Originally on CSDN
 sourceUrl: https://blog.csdn.net/weixin_49119476/article/details/140361184

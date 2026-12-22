@@ -96,20 +96,18 @@ function noteSummaryFor(note, locale) {
   return locale === 'en' ? note.summaryEn : note.summary;
 }
 
-function isNotesWorkspaceRoute(route) {
-  return route.kind === 'note' || route.kind === 'note-folder' || (route.kind === 'topic' && route.topicId === 'notes');
-}
-
 const CHEVRON_ICON = '<svg class="folder-chevron" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>';
 const SIDEBAR_OPEN_ICON = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.6"/><path d="M6 2.5v11"/></svg>';
 const SIDEBAR_CLOSE_ICON = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.6"/><path d="M6 2.5v11"/><path d="M10.5 6.2 8.7 8l1.8 1.8"/></svg>';
 
-function renderExplorerNodes(nodes, pageKey, activeFolderPath, activeNoteSlug, depth = 0) {
+function renderExplorerNodes(nodes, pageKey, activeFolderPath, activeNoteSlug, { expandAll = false, depth = 0 } = {}) {
   const { locale } = model.route(pageKey);
   const labels = copyFor(locale);
   return `<ul class="explorer-tree">${nodes.map(folder => {
     const isActiveFolder = activeFolderPath === folder.path && !activeNoteSlug;
-    const childrenHtml = folder.children.length ? renderExplorerNodes(folder.children, pageKey, activeFolderPath, activeNoteSlug, depth + 1) : '';
+    const isAncestor = Boolean(activeFolderPath && (activeFolderPath === folder.path || activeFolderPath.startsWith(`${folder.path}/`)));
+    const shouldOpen = expandAll || isAncestor;
+    const childrenHtml = folder.children.length ? renderExplorerNodes(folder.children, pageKey, activeFolderPath, activeNoteSlug, { expandAll, depth: depth + 1 }) : '';
     const filesHtml = folder.notes.length
       ? `<ul class="explorer-files">${folder.notes.map(note => {
         const isCurrent = activeNoteSlug === note.slug;
@@ -119,30 +117,8 @@ function renderExplorerNodes(nodes, pageKey, activeFolderPath, activeNoteSlug, d
         return `<li class="${isCurrent ? 'is-active' : ''}"><a href="${escapeHtml(model.href(pageKey, targetKey))}" data-route-key="${escapeHtml(targetKey)}" title="${escapeHtml(title)}"${isCurrent ? ' aria-current="page"' : ''}><span class="explorer-file-label">${escapeHtml(title)}</span>${badge}</a></li>`;
       }).join('')}</ul>`
       : '';
-    return `<li class="explorer-folder"><details class="explorer-branch" data-folder-path="${escapeHtml(folder.path)}" open><summary${isActiveFolder ? ' class="is-current-folder"' : ''}>${CHEVRON_ICON}<span class="explorer-folder-label">${escapeHtml(folderLabel(folder, locale))}</span></summary>${childrenHtml}${filesHtml}</details></li>`;
+    return `<li class="explorer-folder"><details class="explorer-branch" data-folder-path="${escapeHtml(folder.path)}"${shouldOpen ? ' open' : ''}><summary${isActiveFolder ? ' class="is-current-folder"' : ''}>${CHEVRON_ICON}<span class="explorer-folder-label">${escapeHtml(folderLabel(folder, locale))}</span></summary>${childrenHtml}${filesHtml}</details></li>`;
   }).join('')}</ul>`;
-}
-
-function notesExplorer(pageKey) {
-  const route = model.route(pageKey);
-  const labels = copyFor(route.locale);
-  const activeFolderPath = route.folderPath || '';
-  const activeNoteSlug = route.noteSlug || '';
-  const notesRootKey = model.localize(topicKey('notes'), route.locale);
-  const isRoot = route.kind === 'topic' && route.topicId === 'notes';
-  return `<aside class="notes-sidebar" id="notes-sidebar" aria-labelledby="notes-explorer-heading">
-    <div class="sidebar-header">
-      <h2 id="notes-explorer-heading">${labels.notesExplorer}<span class="sidebar-count"> · ${model.notes.length}</span></h2>
-      <div class="sidebar-actions">
-        <button type="button" class="sidebar-tree-toggle" data-tree-toggle aria-label="${escapeHtml(labels.collapseAllFoldersTitle)}" title="${escapeHtml(labels.collapseAllFoldersTitle)}">${escapeHtml(labels.collapseAllFolders)}</button>
-        <button type="button" class="sidebar-collapse-btn" data-sidebar-close aria-label="${escapeHtml(labels.collapseSidebar)}" title="${escapeHtml(labels.collapseSidebar)}">${SIDEBAR_CLOSE_ICON}</button>
-      </div>
-    </div>
-    <div class="sidebar-nav-root">
-      <a class="explorer-all" href="${escapeHtml(model.href(pageKey, notesRootKey))}" data-route-key="${escapeHtml(notesRootKey)}"${isRoot ? ' aria-current="page"' : ''}>${labels.allNotes}</a>
-    </div>
-    ${renderExplorerNodes(model.noteTree, pageKey, activeFolderPath, activeNoteSlug)}
-  </aside><div class="sidebar-backdrop" data-sidebar-close hidden></div>`;
 }
 
 function buildOutlineTree(headings) {
@@ -170,7 +146,7 @@ function renderOutlineNodes(nodes, depth = 0) {
       return `<li class="toc-item">${linkHtml}</li>`;
     }
     if (depth === 0) {
-      return `<li class="toc-item toc-section">${linkHtml}${renderOutlineNodes(node.children, depth + 1)}</li>`;
+      return `<li class="toc-item">${linkHtml}${renderOutlineNodes(node.children, depth + 1)}</li>`;
     }
     return `<li class="toc-item"><details class="toc-branch"><summary>${CHEVRON_ICON}${linkHtml}</summary>${renderOutlineNodes(node.children, depth + 1)}</details></li>`;
   }).join('')}</ul>`;
@@ -193,7 +169,7 @@ function noteOutlineSidebar(pageKey, headings) {
     <details class="sidebar-switch">
       <summary>${CHEVRON_ICON}<span>${labels.switchNotes}</span></summary>
       <div class="sidebar-switch-body">
-        ${renderExplorerNodes(model.noteTree, pageKey, route.folderPath || '', route.noteSlug || '')}
+        ${renderExplorerNodes(model.noteTree, pageKey, route.folderPath || '', route.noteSlug || '', { expandAll: false })}
       </div>
     </details>
   </aside><div class="sidebar-backdrop" data-sidebar-close hidden></div>`;
@@ -208,46 +184,49 @@ function notesTopbar(pageKey, breadcrumbInner, buttonLabel = null) {
 function noteListItems(notes, pageKey, showFolder = true) {
   const { locale } = model.route(pageKey);
   const labels = copyFor(locale);
-  return `<ul class="note-list">${notes.map(note => {
+  const listClass = showFolder ? 'entry-list entry-list-plain note-stream' : 'entry-list note-stream';
+  return `<ul class="${listClass}">${notes.map(note => {
     const targetKey = model.localize(noteKey(note.slug), locale);
     const folder = model.noteFolders.get(note.folderPath);
     const folderTargetKey = model.localize(noteFolderKey(note.folderPath), locale);
     const badge = locale === 'en' && note.chineseOnly ? `<span class="lang-badge">${labels.noteLangBadge}</span>` : '';
-    const folderText = folder && folder.parentPath && model.noteFolders.get(folder.parentPath)?.parentPath
-      ? `${folderLabel(model.noteFolders.get(folder.parentPath), locale)} / ${folderLabel(folder, locale)}`
-      : folder ? folderLabel(folder, locale) : '';
-    const folderChip = showFolder && folder
-      ? `<a class="note-folder-chip" href="${escapeHtml(model.href(pageKey, folderTargetKey))}" data-route-key="${escapeHtml(folderTargetKey)}">${escapeHtml(folderText)}</a>`
+    const topicTag = showFolder && folder
+      ? `<a class="entry-type note-topic-tag" href="${escapeHtml(model.href(pageKey, folderTargetKey))}" data-route-key="${escapeHtml(folderTargetKey)}">${escapeHtml(folderLabel(folder, locale))}</a>`
       : '';
-    const stats = [labels.readingTime.replace('{minutes}', String(note.readingMinutes || 1))];
-    if (note.imageCount > 0) stats.push(labels.imageCount.replace('{count}', String(note.imageCount)));
-    const statsHtml = `<span class="note-stats">${escapeHtml(stats.join(' · '))}</span>`;
-    return `<li data-note-key="${noteKey(note.slug)}"><div class="note-row-head"><a class="note-title" href="${escapeHtml(model.href(pageKey, targetKey))}" data-route-key="${escapeHtml(targetKey)}">${escapeHtml(noteTitleFor(note, locale))}</a>${badge}<div class="note-row-meta">${folderChip}${statsHtml}<time datetime="${escapeHtml(note.date)}">${escapeHtml(note.date)}</time></div></div><p class="note-summary">${escapeHtml(noteSummaryFor(note, locale))}</p></li>`;
+    const readingTime = labels.readingTime.replace('{minutes}', String(note.readingMinutes || 1));
+    return `<li data-note-key="${noteKey(note.slug)}">${topicTag}<a class="entry-title note-title" href="${escapeHtml(model.href(pageKey, targetKey))}" data-route-key="${escapeHtml(targetKey)}">${escapeHtml(noteTitleFor(note, locale))}</a>${badge}<p class="entry-summary">${escapeHtml(noteSummaryFor(note, locale))}</p><p class="note-item-meta"><time datetime="${escapeHtml(note.date)}">${escapeHtml(note.date)}</time><span class="meta-sep" aria-hidden="true">·</span><span>${escapeHtml(readingTime)}</span></p></li>`;
   }).join('')}</ul>`;
 }
 
-function renderSubtopicPills(children, pageKey) {
-  const { locale } = model.route(pageKey);
-  return `<div class="subtopic-pills">${children.map(child => {
-    const target = model.localize(noteFolderKey(child.path), locale);
-    const nested = child.children.length
-      ? `<span class="subtopic-nested">(${child.children.map(grand => {
-        const grandTarget = model.localize(noteFolderKey(grand.path), locale);
-        return `<a href="${escapeHtml(model.href(pageKey, grandTarget))}" data-route-key="${escapeHtml(grandTarget)}">${escapeHtml(folderLabel(grand, locale))} ${grand.totalCount}</a>`;
-      }).join(' / ')})</span>`
-      : '';
-    return `<span class="subtopic-group"><a class="subtopic-pill" href="${escapeHtml(model.href(pageKey, target))}" data-route-key="${escapeHtml(target)}"><span>${escapeHtml(folderLabel(child, locale))}</span><span class="pill-count">${child.totalCount}</span></a>${nested}</span>`;
-  }).join('')}</div>`;
-}
-
-function renderFolderIndex(folders, pageKey) {
+function renderTopicDirectory(folders, pageKey) {
   const { locale } = model.route(pageKey);
   const labels = copyFor(locale);
-  return `<ul class="folder-index">${folders.map(folder => {
+  return `<nav class="note-topic-index" aria-label="${escapeHtml(labels.browseByTopic)}">${folders.map(folder => {
     const folderTarget = model.localize(noteFolderKey(folder.path), locale);
-    const subHtml = folder.children.length ? renderSubtopicPills(folder.children, pageKey) : '';
-    return `<li class="folder-row"><div class="folder-row-head"><h3><a href="${escapeHtml(model.href(pageKey, folderTarget))}" data-route-key="${escapeHtml(folderTarget)}">${escapeHtml(folderLabel(folder, locale))}</a></h3><span class="folder-row-count">${labels.noteCount.replace('{count}', String(folder.totalCount))}</span></div><p class="folder-row-desc">${escapeHtml(folderDescription(folder, locale))}</p>${subHtml}</li>`;
-  }).join('')}</ul>`;
+    const childPills = folder.children.map(child => {
+      const childTarget = model.localize(noteFolderKey(child.path), locale);
+      return `<a class="subtopic-pill" href="${escapeHtml(model.href(pageKey, childTarget))}" data-route-key="${escapeHtml(childTarget)}"><span>${escapeHtml(folderLabel(child, locale))}</span><span class="pill-count">${child.totalCount}</span></a>`;
+    }).join('');
+    return `<div class="topic-index-row"><a class="topic-index-parent" href="${escapeHtml(model.href(pageKey, folderTarget))}" data-route-key="${escapeHtml(folderTarget)}"><span>${escapeHtml(folderLabel(folder, locale))}</span><span class="topic-index-count">${folder.totalCount}</span></a><div class="topic-index-children">${childPills}</div></div>`;
+  }).join('')}</nav>`;
+}
+
+function renderFolderFilterBar(folder, pageKey) {
+  const { locale } = model.route(pageKey);
+  const labels = copyFor(locale);
+  const group = folder.children.length > 0
+    ? folder
+    : (folder.parentPath ? model.noteFolders.get(folder.parentPath) : null);
+  if (!group || !group.children.length) return '';
+  const groupTarget = model.localize(noteFolderKey(group.path), locale);
+  const isGroupCurrent = group.path === folder.path;
+  const allPill = `<a class="subtopic-pill${isGroupCurrent ? ' is-current' : ''}" href="${escapeHtml(model.href(pageKey, groupTarget))}" data-route-key="${escapeHtml(groupTarget)}"${isGroupCurrent ? ' aria-current="page"' : ''}><span>${escapeHtml(labels.allInTopic)}</span><span class="pill-count">${group.totalCount}</span></a>`;
+  const childPills = group.children.map(child => {
+    const childTarget = model.localize(noteFolderKey(child.path), locale);
+    const isCurrent = child.path === folder.path;
+    return `<a class="subtopic-pill${isCurrent ? ' is-current' : ''}" href="${escapeHtml(model.href(pageKey, childTarget))}" data-route-key="${escapeHtml(childTarget)}"${isCurrent ? ' aria-current="page"' : ''}><span>${escapeHtml(folderLabel(child, locale))}</span><span class="pill-count">${child.totalCount}</span></a>`;
+  }).join('');
+  return `<nav class="folder-filter-bar" aria-label="${escapeHtml(labels.subfolders)}">${allPill}${childPills}</nav>`;
 }
 
 function page({ pageKey, title, body, description, sidebarHtml = '' }) {
@@ -255,15 +234,15 @@ function page({ pageKey, title, body, description, sidebarHtml = '' }) {
   const labels = copyFor(route.locale);
   const name = route.locale === 'en' ? content.name : content.nameZh;
   const siteTitle = route.locale === 'en' ? content.titleEn : content.title;
-  const notesWorkspace = isNotesWorkspaceRoute(route) && model.notes.length > 0;
   const isNoteDetail = route.kind === 'note';
+  const hasTocSidebar = isNoteDetail && Boolean(sidebarHtml);
   const friends = content.friendLinks.length ? `<aside class="side-block friend-links" aria-labelledby="friend-links-heading"><h2 id="friend-links-heading">${labels.friendLinks}</h2><ul>${content.friendLinks.map(friend => `<li>${externalLink(friend.url, friend.label)}</li>`).join('')}</ul></aside>` : '';
   const canonicalPath = model.route(model.localize(pageKey, route.locale)).path;
   const analyticsTag = analytics ? `<script defer src="${escapeHtml(model.asset(pageKey, 'analytics.js'))}" data-analytics-origin="${escapeHtml(analytics.origin)}" data-analytics-endpoint="${escapeHtml(analytics.endpoint)}" data-analytics-script="${ANALYTICS_SCRIPT_URL}" data-analytics-path="${analyticsPath(canonicalPath)}"></script>` : '';
-  const notesUiTag = notesWorkspace ? `<script defer src="${escapeHtml(`${model.asset(pageKey, 'notes-ui.js')}?v=${notesUiVersion}`)}"></script>` : '';
+  const notesUiTag = isNoteDetail ? `<script defer src="${escapeHtml(`${model.asset(pageKey, 'notes-ui.js')}?v=${notesUiVersion}`)}"></script>` : '';
   const bodyClasses = [];
   if (route.kind === 'home') bodyClasses.push('home-page');
-  if (notesWorkspace) bodyClasses.push('notes-workspace');
+  if (hasTocSidebar) bodyClasses.push('notes-workspace');
   if (isNoteDetail) bodyClasses.push('note-detail-page');
   const bodyClass = bodyClasses.length ? ` class="${bodyClasses.join(' ')}"` : '';
   return `<!doctype html>
@@ -289,9 +268,9 @@ function page({ pageKey, title, body, description, sidebarHtml = '' }) {
     ${navigation(pageKey)}
     <div class="layout">
       ${recentUpdates(pageKey)}
-      ${notesWorkspace ? (sidebarHtml || notesExplorer(pageKey)) : ''}
+      ${hasTocSidebar ? sidebarHtml : ''}
       <main id="content" tabindex="-1">${body}</main>
-      ${notesWorkspace ? '' : `<div class="sidebar">
+      ${hasTocSidebar ? '' : `<div class="sidebar">
         <aside class="side-block about" aria-labelledby="about-heading">
           <h2 id="about-heading">${labels.about}</h2>
           <p>${escapeHtml(name)} · ${labels.affiliation}</p>
@@ -415,11 +394,11 @@ for (const locale of LOCALES) {
     const key = route.key;
     const translated = topicLabels(route.topicId, locale);
     if (route.topicId === 'notes' && model.notes.length > 0) {
-      const body = `${notesTopbar(key, `${link(key, PAGE_KEYS.HOME, labels.home)} / ${escapeHtml(translated.name)}`)}
+      const body = `<p class="breadcrumb">${link(key, PAGE_KEYS.HOME, labels.home)} / ${escapeHtml(translated.name)}</p>
       <h1>${escapeHtml(translated.name)}</h1>
-      <p class="page-intro">${escapeHtml(translated.description)} ${labels.noteDirectoryHint}</p>
-      <section class="notes-section"><h2>${labels.subfolders}</h2>${renderFolderIndex(model.noteTree, key)}</section>
-      <section class="notes-section"><h2>${labels.recentNotes}</h2>${noteListItems(model.notes.slice(0, 5), key, true)}</section>`;
+      <p class="page-intro">${escapeHtml(translated.description)}</p>
+      ${renderTopicDirectory(model.noteTree, key)}
+      ${noteListItems(model.notes, key, true)}`;
       addPage(key, translated.name, body, translated.description);
       continue;
     }
@@ -439,14 +418,12 @@ for (const locale of LOCALES) {
     }
     crumbLinks.push(escapeHtml(folderLabel(folder, locale)));
     const descendantNotes = model.notes.filter(note => note.folderPath === folder.path || note.folderPath.startsWith(`${folder.path}/`));
-    const subfoldersHtml = folder.children.length
-      ? `<section class="notes-section"><h2>${labels.subfolders}</h2>${renderFolderIndex(folder.children, key)}</section>`
-      : '';
-    const body = `${notesTopbar(key, crumbLinks.join(' / '))}
+    const filterBar = renderFolderFilterBar(folder, key);
+    const body = `<p class="breadcrumb">${crumbLinks.join(' / ')}</p>
     <h1>${escapeHtml(folderLabel(folder, locale))}</h1>
     <p class="page-intro">${escapeHtml(folderDescription(folder, locale))}</p>
-    ${subfoldersHtml}
-    <section class="notes-section"><h2>${labels.notesInFolder}</h2>${descendantNotes.length ? noteListItems(descendantNotes, key, folder.children.length > 0) : `<p>${labels.empty}</p>`}</section>`;
+    ${filterBar}
+    ${descendantNotes.length ? noteListItems(descendantNotes, key, folder.children.length > 0) : `<p>${labels.empty}</p>`}`;
     addPage(key, folderLabel(folder, locale), body, folderDescription(folder, locale) || notesTopic.description);
   }
 
@@ -474,19 +451,22 @@ for (const locale of LOCALES) {
       ? `<p class="note-lang-notice">${labels.noteChineseOnly}</p>`
       : '';
     const sourceHtml = note.sourceUrl
-      ? `　·　<a href="${escapeHtml(note.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml((locale === 'en' ? note.sourceLabelEn : note.sourceLabel) || labels.noteOriginalSource)}</a>`
+      ? `<a class="note-source-link" href="${escapeHtml(note.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml((locale === 'en' ? note.sourceLabelEn : note.sourceLabel) || labels.noteOriginalSource)}</a>`
       : '';
-    const statsParts = [labels.readingTime.replace('{minutes}', String(note.readingMinutes || 1))];
-    if (note.imageCount > 0) statsParts.push(labels.imageCount.replace('{count}', String(note.imageCount)));
-    const statsMeta = `　·　<span class="meta-stats">${escapeHtml(statsParts.join(' · '))}</span>`;
+    const readingTime = labels.readingTime.replace('{minutes}', String(note.readingMinutes || 1));
     const siblingNotes = model.noteFolders.get(note.folderPath)?.notes || [];
     const siblingIndex = siblingNotes.findIndex(item => item.slug === note.slug);
     const prevNote = siblingIndex > 0 ? siblingNotes[siblingIndex - 1] : null;
     const nextNote = siblingIndex >= 0 && siblingIndex + 1 < siblingNotes.length ? siblingNotes[siblingIndex + 1] : null;
-    const body = `${notesTopbar(key, crumbLinks.join(' / '), headings.length >= 1 ? labels.articleToc : labels.openSidebar)}
+    const topbarHtml = sidebarHtml
+      ? notesTopbar(key, crumbLinks.join(' / '), labels.articleToc)
+      : `<p class="breadcrumb">${crumbLinks.join(' / ')}</p>`;
+    const folderTargetKey = model.localize(noteFolderKey(note.folderPath), locale);
+    const folderTag = `<a class="entry-type note-topic-tag" href="${escapeHtml(model.href(key, folderTargetKey))}" data-route-key="${escapeHtml(folderTargetKey)}">${escapeHtml(folderLabel(model.noteFolders.get(note.folderPath), locale))}</a>`;
+    const body = `${topbarHtml}
     <article class="note-article" data-note-key="${noteKey(note.slug)}">
       <h1>${escapeHtml(noteTitleFor(note, locale))}</h1>
-      <div class="article-meta">${link(key, noteFolderKey(note.folderPath), folderLabel(model.noteFolders.get(note.folderPath), locale))}　<time datetime="${note.date}">${note.date}</time>${note.updatedAt ? `　${labels.updated} <time datetime="${note.updatedAt}">${note.updatedAt}</time>` : ''}${statsMeta}${sourceHtml}</div>
+      <div class="article-meta note-meta"><div class="note-meta-primary">${folderTag}<time datetime="${note.date}">${note.date}</time>${note.updatedAt ? `<span class="meta-sep" aria-hidden="true">·</span><span>${labels.updated} <time datetime="${note.updatedAt}">${note.updatedAt}</time></span>` : ''}<span class="meta-sep" aria-hidden="true">·</span><span class="meta-stats">${escapeHtml(readingTime)}</span></div>${sourceHtml}</div>
       ${langNotice}
       <div class="article-body markdown-body" lang="${translatedBody ? 'en' : 'zh-CN'}">${renderedBody}</div>
     </article>
