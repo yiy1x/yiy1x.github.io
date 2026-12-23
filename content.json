@@ -14,6 +14,11 @@
     "health-journal-daily-doc": "https://github.com/yiy1x/health-journal/blob/main/docs/DAILY_JOURNAL.md",
     "health-journal-apple-doc": "https://github.com/yiy1x/health-journal/blob/main/docs/APPLE_HEALTH.md",
     "health-journal-changelog": "https://github.com/yiy1x/health-journal/blob/main/CHANGELOG.md",
+    "wanxiang-archive-demo": "https://yiy1x.github.io/wanxiang-archive/",
+    "wanxiang-archive-code": "https://github.com/yiy1x/wanxiang-archive",
+    "wanxiang-archive-gameplay-doc": "https://github.com/yiy1x/wanxiang-archive/blob/main/docs/GAMEPLAY-1.3.md",
+    "wanxiang-archive-numerics-doc": "https://github.com/yiy1x/wanxiang-archive/blob/main/docs/NUMERICS-RESEARCH.md",
+    "wanxiang-archive-public-doc": "https://github.com/yiy1x/wanxiang-archive/blob/main/docs/PUBLIC-EDITION.md",
     "project-manager-code": "https://github.com/yiy1x/project-manager",
     "project-manager-timeline-doc": "https://github.com/yiy1x/project-manager/blob/main/docs/timeline-guide.md",
     "project-manager-maintenance": "https://github.com/yiy1x/project-manager/blob/main/docs/maintenance.md",
@@ -182,6 +187,119 @@
       ],
       "resources": [],
       "sourceNote": "Accepted by ICLR 2027 per author confirmation on 2026-12-18; author order, 5 co-first markers, and corresponding author marker (Jiaye Lin) provided by author on 2026-12-22; title and method overview verified against the ICLR 2027 Submission 58309 public abstract. Paper and code links pending public release."
+    },
+    {
+      "slug": "wanxiang-archive",
+      "brief": {
+        "title": "万象档案",
+        "titleEn": "Wanxiang Archive",
+        "summary": "A solo text RPG for self-directed learning: turn questions into quests and build a personal knowledge archive, career ranks, and achievements through real notes and practice.",
+        "summaryZh": "把日常自学做成单人文字 RPG：把想弄懂的问题变成委托，靠查证、实践和复习积累图鉴、职业与成就。"
+      },
+      "topic": "projects",
+      "title": "万象档案",
+      "titleEn": "Wanxiang Archive",
+      "originalTitle": "Wanxiang Archive",
+      "relation": "个人项目",
+      "publishedAt": "2026-12-22",
+      "updatedAt": "2026-12-23",
+      "sourceCheckedAt": "2026-12-23",
+      "summary": "Wanxiang Archive is a browser-based solo text RPG that turns self-directed learning and longer research topics into an ongoing archive of quests. Start from a single question, work through investigation, practice, and review to advance across career ranks and achievements, and revisit everything you learned in a personal knowledge codex.",
+      "summaryZh": "万象档案是一个运行在浏览器里的单人文字学习 RPG，用来把平时零散的自学和长期研究变成可积累的探索记录。输入一个想弄懂的问题就能领取委托，通过查资料、动手实践和回看旧笔记推进主副职业、点亮成就，所有收获都会留在个人知识图鉴里随时重读。",
+      "sections": [
+        {
+          "title": "为什么做它",
+          "paragraphs": [
+            "平时想学的东西跨度很大，小到刚见到的一个新工具，大到一个值得跟踪几个月的研究方向。把它们放进待办清单，勾掉之后往往什么都没留下来；可如果自己手工设计打卡和积分规则，用不了几天又会像在填表。万象档案想把这件事变得更有反馈感：用文字游戏的委托、职业和成就来串起自学过程，但每一点成长都必须落在一份以后值得翻回去看的笔记和证据上。"
+          ]
+        },
+        {
+          "title": "核心功能",
+          "items": [
+            "一句话发起探索：输入想弄懂的主题，就能按任务类型（见闻、解析、实作等）生成带步骤与经验预览的委托，不需要自己定分值或从空白表单开始。默认用本地规则离线出题，也支持导入外部聊天助手拟好的任务方案。",
+            "五阶段推进长课题：面对复杂的研究主题，可以开启分阶段专题，依次完成划定范围、检索原始资料、比较方法与证据、梳理取舍和总结结论。看板默认聚焦当前这一步，中途切换其他探索时进度完整保留。",
+            "凭证据解锁成就与职业：系统内置八阶主职业、四个副职业、四项自动结算的属性以及六十枚成就，没有连续签到要求或断签惩罚。记录收获时可以自由记笔记，也可以按结构化问题整理结论与来源，靠真实成果去点亮成就和触发晋升，而非单靠打卡凑经验。",
+            "知识图鉴与跨主题融合：已完成的探索会沉淀进个人知识图鉴，方便按主题重读，或在隔一段时间后先凭记忆复盘再对照原文查漏补缺。积累了两份相关笔记后，还可以发起融合探索，把旧知识串起来做一次新的对比或实践验证。",
+            "离线存档与加密备份：无需注册，打开网页就能直接上手，首次加载后可离线记录并支持安装到手机或桌面主屏。进度保存在当前浏览器中，支持导出加密备份文件并在导入时先预览变化、避免重复计分，也可以按需开启自有 GitHub 私有仓库的加密同步。"
+          ]
+        },
+        {
+          "title": "版本演进",
+          "items": [
+            "v1.6.0（2026-12-23）：上线无需注册的公开作品版，本机存档升级至 IndexedDB 并支持旧进度自动校验迁移；优化加密备份的导入预览与去重合并，并将私有库同步收进高级设置。",
+            "v1.0–v1.5（2026-12-22）：跑通委托接取、结算回执、新手引导、四项属性与 60 枚成就的主流程，并将委托簿收拢为单焦点推进视图。更细的数值设计与验证记录可在下方文档中查看。"
+          ]
+        },
+        {
+          "title": "实现方式与使用边界",
+          "items": [
+            "轻量纯前端、即开即用：基于原生 HTML、CSS 与 JavaScript 构建，前端无第三方运行时依赖，通过 GitHub Pages 独立发布，支持手机与电脑浏览器访问及渐进式网页应用安装（非应用商店原生安装包）；本博客只展示项目介绍，不运行游戏后端。",
+            "数据存储与可选 AI 边界：本机进度默认存在浏览器 IndexedDB 中且未加密，请勿记录敏感隐私并在清理浏览器数据前导出加密备份；公开站不内置模型账号，自行接入外部模型后每次调用都会先确认发送内容。",
+            "适用范围与已知限制：工具用于辅助个人安排自学和沉淀笔记，不代查论文、不判断结论正误，也不对学习效果作保证；公开演示站暂未开启托管账号同步（换设备可用加密备份或自有 GitHub 私有库）。公开仓库不含个人学习档案，目前暂未附加开源许可证。"
+          ]
+        }
+      ],
+      "sectionsEn": [
+        {
+          "title": "Why I built it",
+          "paragraphs": [
+            "What I want to learn spans a wide range—from figuring out a new developer tool in twenty minutes to following a research thread over several months. Ordinary to-do lists leave nothing behind once a box is checked, while designing your own point system quickly turns into busywork. Wanxiang Archive uses the structure of a text RPG—quests, ranks, and achievements—so self-study feels rewarding, with every milestone anchored to notes and evidence worth rereading later."
+          ]
+        },
+        {
+          "title": "Core features",
+          "items": [
+            "Start from a single prompt: enter any topic you want to explore to preview structured steps and rewards by quest type (quick notes, analysis, hands-on practice), without pricing tasks yourself or starting from a blank form. Works offline with local rules by default, and also imports quest plans drafted with an external chat assistant.",
+            "Five-stage research projects: break longer topics into five clear stages—defining scope, gathering primary sources, comparing methods and evidence, weighing trade-offs, and writing conclusions. The board stays focused on the active step, while letting you switch explorations anytime without losing progress.",
+            "Evidence-backed ranks and achievements: includes an eight-tier main career track, four sub-professions, four automatically computed attributes, and sixty achievements, with no daily streak requirements or penalties for taking breaks. Log outcomes as free-form notes or guided answers so promotions and badges reflect real work rather than check-in grinding.",
+            "Knowledge codex and cross-topic synthesis: finished quests stay organized in a searchable codex for rereading and spaced recall checks. Once two related topics are completed, you can launch a synthesis quest to connect prior notes and test how ideas work together.",
+            "Offline storage and encrypted backups: opens directly in the browser with no sign-up required, caches for offline use after the first load, and installs cleanly to mobile or desktop home screens. Progress saves locally with password-encrypted backup export, diff preview and deduplication on import, plus optional encrypted sync to your own private GitHub repository."
+          ]
+        },
+        {
+          "title": "Release highlights",
+          "items": [
+            "v1.6.0 (2026-12-23): launched the no-signup public edition, upgraded local storage to IndexedDB with automatic verified migration, added diff previews and deduplicated merging for encrypted backups, and tucked private-repo sync into advanced settings.",
+            "v1.0–v1.5 (2026-12-22): built the core loop across quest creation, settlement summaries, onboarding, four attributes, and sixty achievements, and streamlined the quest board into a single-focus view. See the docs below for gameplay rules and validation records."
+          ]
+        },
+        {
+          "title": "Architecture and boundaries",
+          "items": [
+            "Lightweight vanilla frontend: written in plain HTML, CSS, and JavaScript with zero third-party runtime dependencies and deployed independently on GitHub Pages. Works across mobile and desktop browsers as an installable progressive web app (not a native app-store package); this blog only hosts the overview, never a game backend.",
+            "Storage and optional AI boundaries: local progress lives unencrypted in browser IndexedDB, so avoid sensitive personal data and export an encrypted backup before clearing site data. The public site includes no built-in model account; if you connect your own model endpoint, every request asks for confirmation before sending context.",
+            "Scope and known limits: built for personal study tracking and note review—it does not search papers automatically, verify factual correctness, or claim proven learning gains. Hosted multi-user account sync is not enabled on the public demo (transfer devices via encrypted backups or your own private GitHub repo). The public repo contains no personal learning records and currently carries no open-source license."
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "label": "在线体验 · 万象档案",
+          "labelEn": "Live demo · Wanxiang Archive",
+          "urlKey": "wanxiang-archive-demo"
+        },
+        {
+          "label": "GitHub · 源码与使用说明",
+          "labelEn": "GitHub · Source and documentation",
+          "urlKey": "wanxiang-archive-code"
+        },
+        {
+          "label": "玩法指南 · 职业、属性与成就",
+          "labelEn": "Gameplay guide · Ranks, attributes, and achievements",
+          "urlKey": "wanxiang-archive-gameplay-doc"
+        },
+        {
+          "label": "设计研究 · 机制与成长数值",
+          "labelEn": "Design notes · Mechanics and progression curves",
+          "urlKey": "wanxiang-archive-numerics-doc"
+        },
+        {
+          "label": "存档、备份与同步说明",
+          "labelEn": "Storage, encrypted backups, and sync guide",
+          "urlKey": "wanxiang-archive-public-doc"
+        }
+      ],
+      "sourceNote": "2026-12-23 只读核对公开仓库 yiy1x/wanxiang-archive（公开无开源许可；v1.6.0 发布提交 ddc24a1、主分支最新提交 634ef8223020beb68c01c44a8c084841172d5509、CI 51248697043 通过）、三份公开文档及线上地址 https://yiy1x.github.io/wanxiang-archive/（HTTP 200）。测试范围（109 项单元/协议测试及多轮合成回归）来自作者素材与仓库 docs/VERIFICATION.md，博客维护时未重跑项目测试。 / Verified public repo yiy1x/wanxiang-archive (v1.6.0 commit ddc24a1, main HEAD 634ef82, passing CI run 51248697043, no license attached), linked public docs, and live Pages URL (HTTP 200) on 2026-12-23; test counts come from author release notes and docs/VERIFICATION.md and were not rerun here."
     },
     {
       "slug": "health-journal",
@@ -1248,6 +1366,13 @@
       "text": "论文 AEPO 被 ICLR 2027 录用！AEPO 结合动作上下文分组与回声循环惩罚，缓解多轮大模型 Agent 强化学习中的空间退化与重复回路问题，改进信用分配。",
       "textEn": "Our paper AEPO has been accepted to ICLR 2027! AEPO combines action-context grouping and echo-loop penalization to address spatial degeneracy and repetitive loops for more accurate credit assignment in multi-turn LLM agents.",
       "entrySlug": "aepo"
+    },
+    {
+      "id": "wanxiang-archive-v160",
+      "date": "2026-12-23",
+      "text": "万象档案（v1.6.0）上线：一款运行在浏览器里的单人文字学习 RPG，把零散问题和长课题变成可推进的委托，通过查证、实践与复盘积累个人知识图鉴、解锁职业与成就，打开网页即可直接体验。",
+      "textEn": "Launched Wanxiang Archive (v1.6.0), a browser-based solo text RPG for self-directed learning: turn ad-hoc questions and deeper topics into structured quests, build a reusable knowledge archive, and unlock ranks and achievements as you go.",
+      "entrySlug": "wanxiang-archive"
     }
   ]
 }

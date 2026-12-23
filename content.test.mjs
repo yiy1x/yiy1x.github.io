@@ -51,6 +51,7 @@ test('health journal uses shared bilingual routes and project news without chang
   assert.notEqual(update.showOnHome, false);
   assert.deepEqual(model.entriesForTopic('papers').map(entry => entry.slug), content.paperOrder);
   assert.deepEqual(model.orderedEntries.map(entry => entry.slug), [
+    'wanxiang-archive',
     'aepo',
     'health-journal',
     'ocsd',
@@ -335,8 +336,14 @@ test('project update dates are validated without changing original publication d
 
 test('Health Journal v1.6.0 leads recent work without replacing the pinned paper or previous releases', async () => {
   const model = createSiteModel(content);
+  const wanxiang = model.entry('wanxiang-archive');
   const health = model.entry('health-journal');
   const manager = model.entry('project-manager');
+  assert.equal(wanxiang.publishedAt, '2026-12-22');
+  assert.equal(wanxiang.updatedAt, '2026-12-23');
+  assert.equal(wanxiang.sourceCheckedAt, wanxiang.updatedAt);
+  assert.equal(wanxiang.resources[0].url, 'https://yiy1x.github.io/wanxiang-archive/');
+  assert.equal(wanxiang.resources[1].url, 'https://github.com/yiy1x/wanxiang-archive');
   assert.equal(health.publishedAt, '2026-11-22');
   assert.equal(manager.publishedAt, '2026-11-22');
   assert.equal(health.updatedAt, '2026-12-17');
@@ -356,11 +363,13 @@ test('Health Journal v1.6.0 leads recent work without replacing the pinned paper
   assert.equal(ocsd.publication.status, 'accepted');
   assert.equal(ocsd.publication.venue, 'AAAI');
   assert.equal(ocsd.publication.year, 2027);
-  assert.equal(model.orderedEntries[0].slug, aepo.slug);
-  assert.equal(model.orderedEntries[1].slug, health.slug);
+  assert.equal(model.orderedEntries[0].slug, wanxiang.slug);
+  assert.equal(model.orderedEntries[1].slug, aepo.slug);
+  assert.equal(model.orderedEntries[2].slug, health.slug);
   const projectSlugs = model.orderedEntries.filter(entry => entry.topic === 'projects').map(entry => entry.slug);
-  assert.equal(projectSlugs[0], health.slug);
-  assert.equal(projectSlugs[1], manager.slug);
+  assert.equal(projectSlugs[0], wanxiang.slug);
+  assert.equal(projectSlugs[1], health.slug);
+  assert.equal(projectSlugs[2], manager.slug);
   const recent = model.orderedUpdates.find(update => update.id === 'health-journal-v150');
   assert.equal(recent.entrySlug, health.slug);
   assert.equal(recent.date, '2026-11-25');
@@ -379,6 +388,13 @@ test('Health Journal v1.6.0 leads recent work without replacing the pinned paper
     assert.match(text, /v1\.6\.0/);
     assert.doesNotMatch(text, /169|250|测试通过|tests passing|GitHub Actions/i);
   }
+  const wanxiangUpdate = model.orderedUpdates.find(update => update.id === 'wanxiang-archive-v160');
+  assert.equal(wanxiangUpdate.entrySlug, wanxiang.slug);
+  assert.equal(wanxiangUpdate.date, wanxiang.updatedAt);
+  assert.equal(wanxiangUpdate.topicId, 'projects');
+  for (const text of [wanxiangUpdate.text, wanxiangUpdate.textEn, wanxiang.summaryZh, wanxiang.summary]) {
+    assert.doesNotMatch(text, /109|165|355|测试通过|tests passing|GitHub Actions/i);
+  }
   assert.deepEqual(model.orderedUpdates.filter(update => update.entrySlug === health.slug).map(update => update.id), [
     release.id, 'health-journal-2026-12-01', 'health-journal-v150', 'health-journal-introduction',
   ]);
@@ -387,8 +403,9 @@ test('Health Journal v1.6.0 leads recent work without replacing the pinned paper
   assert.equal(model.homeUpdates[0].pinned, true);
   assert.equal(model.homeUpdates[1].id, 'ocsd-aaai-2027');
   assert.equal(model.homeUpdates[1].pinned, true);
-  assert.equal(model.homeUpdates[2].id, release.id);
-  assert.equal(model.homeUpdates[3].id, 'project-manager-2026-12-01');
+  assert.equal(model.homeUpdates[2].id, wanxiangUpdate.id);
+  assert.equal(model.homeUpdates[3].id, release.id);
+  assert.equal(model.homeUpdates[4].id, 'project-manager-2026-12-01');
   assert.ok(!model.homeUpdates.some(update => update.id === 'ocsd-arxiv-preprint'));
   assert.ok(!model.homeUpdates.some(update => update.id === 'health-journal-introduction'));
   assert.ok(!model.homeUpdates.some(update => update.id === 'health-journal-v150'));
@@ -401,9 +418,9 @@ test('Health Journal v1.6.0 leads recent work without replacing the pinned paper
   assert.equal(maintenance.date, '2026-11-22');
   assert.match(maintenance.text, /11 月 25 日/);
   for (const [prefix, label] of [['', '更新于'], ['en/', 'Updated']]) {
-    for (const { slug, updatedAt: updated } of [health, manager]) {
+    for (const { slug, publishedAt: published, updatedAt: updated } of [wanxiang, health, manager]) {
       const html = await readFile(new URL(`site/${prefix}posts/${slug}/index.html`, import.meta.url), 'utf8');
-      assert.ok(html.includes('<time datetime="2026-11-22">2026-11-22</time>'));
+      assert.ok(html.includes(`<time datetime="${published}">${published}</time>`));
       assert.ok(html.includes(`${label} <time datetime="${updated}">${updated}</time>`));
     }
   }
