@@ -1,10 +1,48 @@
 # 博客维护与交接手册
 
-> 最近更新：2026-12-22  
+> 最近更新：2026-12-23  
 > 适用站点：[杨逸的技术博客](https://yiy1x.github.io/) · [English](https://yiy1x.github.io/en/)  
 > 源码仓库：[yiy1x/yiy1x.github.io](https://github.com/yiy1x/yiy1x.github.io)
 
-本文面向后续新开对话的维护者（或作者本人），集中记录站点架构、内容与排序规则、已定型的视觉规范、常见踩坑与发布检查流程。
+本文面向换电脑或新开对话的 AI 助手与维护者，集中记录**项目介绍与当前内容全貌、换机上手流程、作者的个人偏好与长期约定、日常更新方法、统一排序机制、已定型视觉规范、常见踩坑与发布校验**。仓库根目录的 [`AGENTS.md`](../AGENTS.md) 也已指向本文。
+
+---
+
+## 0. 项目介绍与当前内容全貌
+
+这是杨逸（南京大学）的个人中英文静态技术博客，用自写的轻量 Node.js 静态生成器（`build.mjs` + `routes.mjs` + `i18n.mjs` + `notes.mjs` + `markdown.mjs`）编译生成纯静态站点，通过 GitHub Actions 自动校验并发布到 GitHub Pages，不需要数据库或后端服务。
+
+- **当前站点规模**（截至 2026-12-23）：共生成 **90 个中英文校验页面**，通过 **36 项自动化测试**。
+- **已收录项目（4 个，中英文独立展示）**：
+  1. `wanxiang-archive`（万象档案 / Wanxiang Archive，`v1.6.0`，`2026-12-22` 发布 / `2026-12-23` 更新）
+  2. `health-journal`（知己 · 健康手记 / Health Journal，`v1.6.0`，`2026-11-22` 发布 / `2026-12-17` 更新）
+  3. `project-manager`（项目总管 / Project Manager，`2026-11-22` 发布 / `2026-12-01` 更新）
+  4. `personal-blog`（个人技术博客 / Personal Technical Blog，`2026-11-25` 发布，`listPlacement: "last"` 固定置底）
+- **已收录论文（8 篇，保留英文原名与英文详情）**：`aepo`（ICLR 2027）→ `ocsd`（AAAI 2027）→ `futurebridge-opd`（arXiv）→ `multilcr`（EMNLP 2026）→ `skill-or-skip`（Findings of EMNLP 2026）→ `lawshift`（NeurIPS 2025）→ `lawre`（IJCNN 2026）→ `qr-ljp`（ACM TKDD 2026）。
+- **已收录技术笔记（15 篇）**：维护在 `notes/`（含 `notes/_meta.json` 与 `notes/assets/` 本地 WebP/PNG 配图），分「深度学习」「工程与工具」「算法与刷题」三个一级主题。
+- **首页置顶动态（2 条，静默置顶）**：`aepo-iclr-2027`（第 1）→ `ocsd-aaai-2027`（第 2）。
+- **友情链接**：`eaglebear2002.github.io`（挂在右侧「关于」下方）。
+- **核心仓库文件**：
+  - `content.json`：论文、项目、全局外链（`links`）、友情链接（`friendLinks`）、动态（`updates`）与论文排序（`paperOrder`）的唯一数据源。
+  - `notes/`：Markdown 技术笔记库与本地配图；详见 [docs/NOTES.md](NOTES.md)。
+  - `build.mjs` / `routes.mjs` / `i18n.mjs` / `markdown.mjs` / `notes.mjs` / `styles.css` / `notes-ui.js`：站点构建器、路由排序、双语界面文案与笔记交互脚本。
+  - `verify-site.mjs` / `content.test.mjs` / `notes.test.mjs` / `notes-ui.test.mjs` / `analytics.test.mjs`：全站回归测试。
+  - `docs/templates/`：对外收集素材的标准模板（`project.md` / `paper.md` / `note.md`）。
+
+### 换电脑 / 新环境快速上手
+
+需要 **Node.js 22+** 与已登录账号 `yiy1x` 的 Git / GitHub CLI（`gh auth status`）：
+
+```sh
+git clone https://github.com/yiy1x/yiy1x.github.io.git
+cd yiy1x.github.io
+npm ci --ignore-scripts
+npm run build
+npm test
+python3 -m http.server 8876 --bind 127.0.0.1 --directory site
+```
+
+打开 `http://127.0.0.1:8876/`（中文）或 `http://127.0.0.1:8876/en/`（English）本地预览；不要手工修改 `site/`，所有改动都在源文件完成并经 `npm run build && npm test` 全绿后再提交推送至 `main`。
 
 ---
 
@@ -17,9 +55,40 @@
 
 ---
 
-## 2. 日常新增与更新流程
+## 2. 作者的个人偏好与长期约定（换模型必读）
 
-### 2.1 新增或更新项目 / 论文
+以下规则均由作者在多轮打磨中明确确认，后续维护应直接遵守，不要擅自改回旧风格：
+
+### 2.1 文风与「去 AI 味」标准
+
+- **自然、克制的人话**：像开发者平静地向同行或朋友介绍自己的作品，不要口号腔、公关腔、AI 汇报腔，也不要刻意过度口语化；**不要**写剧本式小剧场或「点 A 按钮再点 B 按钮」的操作流水账（若其他项目交来的素材 AI 味很重，应先重写润色再上架）。
+- **项目详情页固定四段式常青结构**：整体控制在 **1,200–1,600 中文字**左右（可参照现有「知己 · 健康手记」「项目总管」「万象档案」「个人技术博客」）：
+  1. `为什么做它` / `Why I built it`（1 段自然人话，讲真实痛点）
+  2. `核心功能` / `Core features`（或博客项目用 `核心设计`；4–5 条，讲能干什么、怎么用）
+  3. `版本演进` / `迭代演进` / `日常维护`（2–3 条极简里程碑，不堆逐次小修补流水账，细节引导去 GitHub 文档看）
+  4. `实现方式与使用边界` / `Architecture and boundaries`（固定 3 条：技术栈与运行方式 / 数据隐私与外发边界 / 适用范围、已知限制与许可说明）
+- **零重复、不堆内部工程细节**：同一能力只在一个地方讲清，不把数据库锁、像素断点、HTTP 校验头、内部函数名、具体测试条数塞进对外正文；安全/隐私/医疗边界集中在文末讲一次，不要每段重复免责声明。
+- **最近动态绝对不附测试计数**：首页动态只写**做了什么与带来什么变化**，绝不出现「（xxx 项测试通过）」「CI 全绿」这类 AI 汇报表述；验证提交号与测试详情统一记入 `content.json` 的 `sourceNote`（不展示在网页上）或引向项目仓库文档。
+- **录用动态与置顶口径**：论文录用喜讯使用感叹号（如 `论文 AEPO 被 ICLR 2027 录用！`），置顶动态（`pinned: true`）在界面上保持静默简洁，**不额外显示「置顶」字样**。
+
+### 2.2 个人署名、双语与论文口径
+
+- **署名与固定导语**：中文标题「杨逸的技术博客」，英文 `yi yang's technical blog`；右侧「关于」署名 `杨逸 · 南京大学` / `yi yang · Nanjing University`，简介固定为「关注 AI Agent 与大模型后训练，也探索 AI 在日常生活与开发中的实用工具。在这里记录论文、项目与技术笔记。」，**只放 GitHub 链接，不放 OpenReview 或 ORCID**；下方挂「友情链接」。论文页导语为「已发表论文与在研预印本，涵盖 AI Agent、大模型后训练与法律人工智能。」。
+- **双语分离原则**：项目中英文完全独立，英文页严禁残留任何中文字符（`content.test.mjs` 会强制校验）；论文保留英文原名、完整作者表与英文详情；技术笔记允许单篇仅写中文。
+- **论文作者与去向格式**：完整英文作者表，加粗 `Yi Yang`，按依据标 `*`（共一）与 `†`（通讯）；**不恢复**占位置的 `* Equal contribution · † Corresponding author` 图例行，**不放** OpenReview 或 ORCID 链接。会议/期刊轻挂在标题后括号内（如 `(ICLR 2027)`、`(AAAI 2027)`、`(EMNLP 2026)`、`(NeurIPS 2025)`——**去掉 `D&B`**；arXiv 简写为 `(arXiv)` **不带年份**），底部单行放紧凑资源胶囊（`PDF` / `GitHub` / `Dataset`），不要两排胶囊堆叠。
+
+### 2.3 交互与协作习惯
+
+- **结构/视觉改动先商量再动手**：调整页面布局、排序规则或新板块设计时，先给简洁的方案对比与建议，待作者确认后再改；纯文案润色或明确指示的上架任务可直接改完、本地校验并上线。
+- **不越权改未要求动的条目**：不要擅自改动其他项目的 `updatedAt` 或打乱首页排序；核对公开仓库时若顺手发现更新或可改进项，在回复末尾顺带提一句即可。
+- **历史只增不删**：不删除任何历史论文、旧动态、已发布 URL，也不触碰旧归档仓库 `yiy1x.github.io-archive-2023`。
+- **给其他项目发交接模板**：当作者要把另一个新项目或项目更新同步过来时，直接把仓库里的 [`docs/templates/project.md`](templates/project.md) 发给对面，等对方返回 Markdown 素材后再润色入库。
+
+---
+
+## 3. 日常新增与更新流程
+
+### 3.1 新增或更新项目 / 论文
 
 1. **准备素材**：可直接复用 `docs/templates/project.md`、`docs/templates/paper.md` 或 `docs/templates/note.md` 模板提供一段中文 Markdown（或论文 arXiv / 会议链接），写明「新增」还是「更新已有条目」、仓库/论文链接、核心变化与日期，不需要手写 JSON。
 2. **登记外部链接**：所有外链统一写入 `content.json` 的顶层 `links`，通过 `urlKey` / `githubKey` / `authorSourceKey` 引用，不在文章正文中硬编码重复 URL。
@@ -32,9 +101,10 @@
    - 遵循 **7 个日历日合并窗口**：同一项目 7 天内的小维护直接追加到最近一条相关动态的文案中（保留原 `id` 与原日期，写清补充日期）；超出窗口或重要新版本则向 `updates` 末尾追加新记录。
    - 首页动态最多展示 8 条，且 `routes.mjs` 会自动按 `entrySlug` 去重——**同一项目/论文在首页只保留最新 1 条**，历史动态完整留在 `/updates/`。
    - **首页动态置顶（`pinned: true`）**：需要长期固定在首页「最近动态」最上方的重要喜讯（例如论文中稿）可加 `"pinned": true`，它会自动排在首页未置顶动态之前（界面保持简洁，不额外加「置顶」字样）；「全部动态（`/updates/`）」仍按纯时间倒序展示。后续取消置顶时只需删掉 `pinned: true` 即可。
-   - **动态文案风格**：用自然克制的人话交代做了什么、达到什么结果即可，**不要在最近动态里附加「（xxx 项测试通过）」「CI 全绿」这类像 AI 汇报的测试计数**（验证范围与测试详情统一留在文章详情页的「验证情况」一节）。
+   - **动态文案风格**：用自然克制的人话交代做了什么、达到什么结果即可，**不要在最近动态或项目正文中附加「（xxx 项测试通过）」「CI 全绿」这类像 AI 汇报的测试计数**（验证提交号与测试来源统一记在 `content.json` 的 `sourceNote` 或引向项目仓库文档）。
+5. **同步回归测试（`content.test.mjs`）**：新增项目/论文或改变置顶动态时，同步更新 `content.test.mjs` 中的 `orderedEntries`、`projectSlugs`、`homeUpdates` 及新条目校验断言，再执行 `npm run build && npm test`。
 
-### 2.2 新增或调整技术笔记
+### 3.2 新增或调整技术笔记
 
 详细规范见 [docs/NOTES.md](NOTES.md)。核心要点：
 
@@ -44,7 +114,7 @@
 
 ---
 
-## 3. 统一排序机制（`routes.mjs`）
+## 4. 统一排序机制（`routes.mjs`）
 
 全站由 `routes.mjs` 统一计算排序，跨类页面按真实时间穿插，论文子页保留指定展示顺序：
 
@@ -56,7 +126,7 @@
 
 ---
 
-## 4. 已定型的布局与视觉规范（改样式前必读）
+## 5. 已定型的布局与视觉规范（改样式前必读）
 
 这套视觉体系已经过数轮打磨并确认，后续维护应严格保持一致，避免风格漂移：
 
@@ -76,9 +146,9 @@
 
 ---
 
-## 5. 本地构建、校验与常见踩坑
+## 6. 本地构建、校验与常见踩坑
 
-### 5.1 标准验证命令
+### 6.1 标准验证命令
 
 需要 Node.js 22+：
 
@@ -89,9 +159,9 @@ npm test
 python3 -m http.server 8876 --bind 127.0.0.1 --directory site
 ```
 
-当前测试覆盖 86 个中英文页面校验（`verify-site.mjs`）及 36 项单元/集成测试（`analytics.test.mjs`、`content.test.mjs`、`notes.test.mjs`、`notes-ui.test.mjs`）。修改 `notes-ui.js` 或其他模块后，顺手运行 `node --check <file>` 检查语法。
+当前测试覆盖 **90 个中英文页面校验**（`verify-site.mjs`）及 **36 项单元/集成测试**（`analytics.test.mjs`、`content.test.mjs`、`notes.test.mjs`、`notes-ui.test.mjs`）。修改 `notes-ui.js` 或其他模块后，顺手运行 `node --check <file>` 检查语法。
 
-### 5.2 近期总结的关键避坑经验
+### 6.2 近期总结的关键避坑经验
 
 1. **锁定官方 npm 源，严防私有镜像污染 `package-lock.json`**：安装或更新依赖时务必确保 `package-lock.json` 中所有 `resolved` 地址均为官方 `https://registry.npmjs.org`，否则 GitHub Actions 云端执行 `npm ci` 会因无法访问内部镜像而直接失败。
 2. **静态资源防缓存错位**：`build.mjs` 已在构建期为 `styles.css` 和 `notes-ui.js` 自动拼接 8 位 SHA-256 内容哈希（`?v=<hash>`），同时在 `verify-site.mjs` 中做了精确断言。如修改了脚本引入方式，需同步更新 `verify-site.mjs`，避免 GitHub Pages 10 分钟浏览器缓存导致新 HTML 配旧 CSS/JS。
@@ -105,16 +175,16 @@ python3 -m http.server 8876 --bind 127.0.0.1 --directory site
 
 ---
 
-## 6. 访问统计速查
+## 7. 访问统计速查
 
 - 配置入口：`analytics.json`（`siteCode: null` 即完全关闭）。当前私密后台为 [yiy1x.goatcounter.com](https://yiy1x.goatcounter.com/)，无 Cookie，按会话去重统计，本地预览与 `#no-analytics` 均不发请求。
 
 ---
 
-## 7. 开新对话时的交接开场白（可直接复制）
+## 8. 换电脑 / 开新对话的交接开场白（可直接复制）
 
-后续开新对话管理本博客时，把下面这段发给助手即可无缝接手：
+在另一台电脑克隆本仓库并开启新对话时，把下面这段直接发给大模型即可无缝接手：
 
-> 请先阅读博客仓库的 `docs/MAINTENANCE.md`、`docs/NOTES.md` 和 `README.md`，严格遵守里面的内容边界、统一排序规则、已定型的视觉规范和发布避坑要点。  
-> 这次任务是：【新增 / 更新一篇项目或论文 / 新增技术笔记 / 调整界面】，具体素材如下：【粘贴 Markdown 或链接】。  
-> 注意：不要改动其他项目源码仓库，不泄露本机路径或私密信息；修改后请运行 `npm run build && npm test` 校验，确认无误后再发布，线上检查请附带 `#no-analytics`。
+> 这是我的个人技术博客仓库 `yiy1x/yiy1x.github.io`（线上地址 `https://yiy1x.github.io/`）。请先完整阅读根目录的 `AGENTS.md` 以及 `docs/MAINTENANCE.md`、`docs/NOTES.md` 和 `README.md`，严格遵守里面的作者个人偏好、去 AI 味写作规范、统一排序规则、已定型视觉规范和发布避坑要点。  
+> 这次任务是：【新增 / 更新项目、新增 / 更新论文、新增技术笔记，或微调页面】，具体素材如下：【粘贴 Markdown 或链接】。  
+> 要求：只修改本博客仓库，不改动其他项目源码仓库，不泄露本机路径或私密信息；发布前先只读核对公开仓库或论文链接，跑通 `npm run build && npm test`，推送后跟踪 GitHub Actions 直到 `build` 与 `deploy` 双通过，线上浏览器核验请在 URL 末尾加 `#no-analytics`。
