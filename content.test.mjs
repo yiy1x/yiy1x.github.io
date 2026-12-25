@@ -354,9 +354,12 @@ test('Health Journal v1.6.0 leads recent work without replacing the pinned paper
   assert.equal(aepo.publication.status, 'accepted');
   assert.equal(aepo.publication.venue, 'ICLR');
   assert.equal(aepo.publication.year, 2027);
-  assert.equal(aepo.authors.length, 12);
+  assert.deepEqual(aepo.authors.map(author => author.name), [
+    'Cong Qin', 'Yi Yang', 'Yangyi Fang', 'Xiaoliang Fu', 'Chishui Chen', 'Lichao Ma',
+    'Chaowen Hu', 'Jiawen Kang', 'Jiaxing Song', 'Lu Pan', 'Ke Zeng', 'Jiaye Lin',
+  ]);
   assert.deepEqual(aepo.authors.filter(author => author.equalContribution).map(author => author.name), [
-    'Cong Qin', 'Jiaye Lin', 'Yi Yang', 'Yangyi Fang', 'Xiaoliang Fu',
+    'Cong Qin', 'Yi Yang', 'Yangyi Fang', 'Xiaoliang Fu',
   ]);
   assert.deepEqual(aepo.authors.filter(author => author.corresponding).map(author => author.name), ['Jiaye Lin']);
   assert.deepEqual(aepo.authors.filter(author => author.isSelf).map(author => author.name), ['Yi Yang']);

@@ -121,11 +121,6 @@
           "equalContribution": true
         },
         {
-          "name": "Jiaye Lin",
-          "equalContribution": true,
-          "corresponding": true
-        },
-        {
           "name": "Yi Yang",
           "isSelf": true,
           "equalContribution": true
@@ -158,6 +153,10 @@
         },
         {
           "name": "Ke Zeng"
+        },
+        {
+          "name": "Jiaye Lin",
+          "corresponding": true
         }
       ],
       "relation": "自己的论文",
@@ -167,7 +166,7 @@
         "venue": "ICLR",
         "year": 2027
       },
-      "sourceCheckedAt": "2026-12-22",
+      "sourceCheckedAt": "2026-12-26",
       "summary": "Action Echo Policy Optimization (AEPO) addresses spatial degeneracy and temporal blindness in observation-centered stepwise group relative reinforcement learning for multi-turn LLM agents. It combines step-level Action-Conditioned Spatial Disambiguation (ACSD) via action-similarity soft baselines with trajectory-level echo-loop penalization to improve credit assignment without dense history-matching sparsity.",
       "summaryZh": "AEPO 针对多轮大模型 Agent 步级群体相对强化学习中的空间退化（模糊观测混淆不同状态）与时间盲视（忽略重复回路冗余），结合步级动作条件空间消歧（ACSD）与轨迹级回声循环惩罚，在不引入稠密历史匹配稀疏性的前提下改进信用分配。",
       "sections": [
@@ -186,7 +185,7 @@
         }
       ],
       "resources": [],
-      "sourceNote": "Accepted by ICLR 2027 per author confirmation on 2026-12-18; author order, 5 co-first markers, and corresponding author marker (Jiaye Lin) provided by author on 2026-12-22; title and method overview verified against the ICLR 2027 Submission 58309 public abstract. Paper and code links pending public release."
+      "sourceNote": "Accepted by ICLR 2027 per author confirmation on 2026-12-18. The author confirmed the revised byline on 2026-12-26. The first four authors share first authorship. Jiaye Lin is listed last as the sole corresponding author. Title and method overview verified against the ICLR 2027 Submission 58309 public abstract. Paper and code links pending public release."
     },
     {
       "slug": "wanxiang-archive",
